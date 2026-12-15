@@ -414,7 +414,7 @@ async function runPartB_LiveRenderAll16Modules() {
   const noop = () => {};
   const targets: Array<{ name: string; el: React.ReactElement; usesPortal?: boolean }> = [
     { name: 'DashboardView', el: React.createElement(DashboardView, { onNavigate: noop }), usesPortal: true },
-    { name: 'InvoicesView', el: React.createElement(InvoicesView) },
+    { name: 'InvoicesView', el: React.createElement(InvoicesView), usesPortal: true },
     { name: 'VouchersView', el: React.createElement(VouchersView, { onNavigate: noop }), usesPortal: true },
     { name: 'AccountsView', el: React.createElement(AccountsView) },
     { name: 'PartiesView', el: React.createElement(PartiesView), usesPortal: true },
