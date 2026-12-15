@@ -372,8 +372,8 @@ testCase('4. Sidebar & Menu Tree cover all 16 ActiveModules with zero duplicate 
   const sectionIds = [...sidebarBlock.matchAll(/\{\s*id:\s*'([^']+)',\s*title:/g)].map((m) => m[1]);
   assert.deepEqual(sectionIds, ['analytics', 'finance', 'sales', 'inventory', 'workspace']);
 
-  const desktopGroupsMatch = appSrc.match(/const openSectionGroups = useState<Record<string, boolean>>\(\{([\s\S]*?)\}\);/);
-  const mobileGroupsMatch = appSrc.match(/const mobileOpenSectionGroups = useState<Record<string, boolean>>\(\{([\s\S]*?)\}\);/);
+  const desktopGroupsMatch = appSrc.match(/const \[openSectionGroups,\s*setOpenSectionGroups\] = useState<Record<string, boolean>>\(\{([\s\S]*?)\}\);/);
+  const mobileGroupsMatch = appSrc.match(/const \[mobileOpenSectionGroups,\s*setMobileOpenSectionGroups\] = useState<Record<string, boolean>>\(\{([\s\S]*?)\}\);/);
   assert.ok(desktopGroupsMatch && mobileGroupsMatch, 'Desktop and mobile sidebar group defaults must be explicit');
   for (const secId of sectionIds) {
     assert.match(desktopGroupsMatch[1], new RegExp(`${secId}: false`), `Desktop sidebar group '${secId}' should start collapsed`);
