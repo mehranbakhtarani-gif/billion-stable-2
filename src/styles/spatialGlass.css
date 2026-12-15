@@ -1,0 +1,1570 @@
+/* ============================================================================
+   Billion.co (Holoo Apex Corporate ERP)
+   Spatial Obsidian Acrylic Glass Design System
+   Supports Dark (html.dark / [data-theme="dark"]),
+            Light ([data-theme="light"]),
+            and Aura ([data-theme="aura"] — Warm Smoked Charcoal + Coral-Amber)
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. DESIGN TOKENS — LIGHT (FROSTED PORCELAIN), DARK (OBSIDIAN), AURA (SMOKED CHARCOAL)
+   ---------------------------------------------------------------------------- */
+
+:root,
+html[data-theme="light"],
+[data-theme="light"] {
+  --accent-primary: #22b8cf;
+  --accent-secondary: #7c6cf6;
+  --accent-primary-glow: rgba(34, 184, 207, 0.36);
+  --accent-secondary-glow: rgba(124, 108, 246, 0.34);
+
+  --spatial-canvas: #ebf0f7;
+  --spatial-canvas-aura-1: rgba(56, 189, 248, 0.08);
+  --spatial-canvas-aura-2: rgba(129, 140, 248, 0.07);
+  --spatial-canvas-aura-3: rgba(34, 211, 238, 0.05);
+
+  --spatial-card-bg: rgba(255, 255, 255, 0.94);
+  --spatial-card-bg-hover: rgba(255, 255, 255, 0.98);
+  --spatial-card-border: rgba(15, 23, 42, 0.075);
+  --spatial-card-border-hover: rgba(14, 165, 233, 0.28);
+  --spatial-card-specular: rgba(56, 189, 248, 0.72);
+  --spatial-card-shadow:
+    0 4px 18px -4px rgba(15, 23, 42, 0.06),
+    0 1px 2px rgba(15, 23, 42, 0.03);
+  --spatial-card-shadow-hover:
+    0 8px 24px -6px rgba(15, 23, 42, 0.09),
+    0 1px 3px rgba(14, 165, 233, 0.08);
+
+  --spatial-bar-bg: rgba(255, 255, 255, 0.9);
+  --spatial-bar-border: rgba(15, 23, 42, 0.08);
+  --spatial-bar-shadow: none;
+
+  --spatial-popover-bg: rgba(255, 255, 255, 0.96);
+  --spatial-popover-border: rgba(15, 23, 42, 0.09);
+  --spatial-popover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 16px 40px -8px rgba(15, 23, 42, 0.14);
+  --spatial-popover-text: #0f172a;
+  --spatial-popover-muted: #475569;
+
+  --spatial-rail-bg: #f5f8fc;
+  --spatial-rail-border: rgba(15, 23, 42, 0.075);
+  --spatial-rail-shadow: none;
+
+  --spatial-dock-bg: rgba(255, 255, 255, 0.95);
+  --spatial-dock-border: rgba(15, 23, 42, 0.07);
+  --spatial-dock-shadow:
+    0 8px 24px -6px rgba(15, 23, 42, 0.1),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+
+  --spatial-search-bg: rgba(232, 238, 246, 0.85);
+  --spatial-search-border: rgba(15, 23, 42, 0.09);
+
+  --spatial-glow-cyan: #0891b2;
+  --spatial-glow-violet: #6366f1;
+  --spatial-glow-border-color: rgba(14, 165, 233, 0.32);
+  --spatial-glow-border-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(99, 102, 241, 0.12),
+    0 6px 20px rgba(14, 165, 233, 0.1);
+
+  --spatial-cta-bg: linear-gradient(
+    90deg,
+    #38bdf8 0%,
+    #6366f1 52%,
+    #8b5cf6 100%
+  );
+  --spatial-cta-bg-hover: linear-gradient(
+    90deg,
+    #0ea5e9 0%,
+    #4f46e5 52%,
+    #7c3aed 100%
+  );
+  --spatial-cta-border: rgba(99, 102, 241, 0.28);
+  --spatial-cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 18px -4px rgba(99, 102, 241, 0.38),
+    0 3px 10px -3px rgba(56, 189, 248, 0.28);
+  --spatial-cta-color: #ffffff;
+
+  --chart-grid-stroke: rgba(15, 23, 42, 0.08);
+  --chart-axis-line: rgba(15, 23, 42, 0.12);
+  --chart-tick-color: #475569;
+  --fx-gridline-color: rgba(15, 23, 42, 0.085);
+
+  --spatial-blur-card: 16px;
+  --spatial-blur-bar: 18px;
+  --spatial-blur-popover: 22px;
+
+  /* Unified Tabs, Segmented Controls, Unit/Status Selectors & Filter Chips (Light) */
+  --seg-shell-bg: rgba(241, 245, 251, 0.45);
+  --seg-shell-border: rgba(15, 23, 42, 0.08);
+  --seg-shell-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --seg-inactive-bg: transparent;
+  --seg-inactive-border: rgba(15, 23, 42, 0.085);
+  --seg-inactive-border-hover: rgba(15, 23, 42, 0.2);
+  --seg-inactive-bg-hover: rgba(15, 23, 42, 0.035);
+  --seg-inactive-text: #475569;
+  --seg-inactive-text-hover: #0f172a;
+  --seg-active-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(224, 242, 254, 0.46) 58%,
+    rgba(238, 242, 255, 0.44) 100%
+  );
+  --seg-active-border: rgba(14, 165, 233, 0.42);
+  --seg-active-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 2px rgba(14, 165, 233, 0.1),
+    0 6px 18px -5px rgba(14, 165, 233, 0.26),
+    0 2px 6px -1px rgba(15, 23, 42, 0.08);
+  --seg-active-text: #0c4a6e;
+  --seg-active-blur: 14px;
+}
+
+/* Spatial Obsidian Dark Mode (Primary Reference Aesthetic — 57f821e2 Ground Truth) */
+html.dark:not([data-theme="aura"]),
+html[data-theme="dark"],
+[data-theme="dark"] {
+  --accent-primary: #38bdf8;
+  --accent-secondary: #a855f7;
+  --accent-primary-glow: rgba(56, 189, 248, 0.52);
+  --accent-secondary-glow: rgba(168, 85, 247, 0.48);
+
+  --spatial-canvas: #050a10;
+  --spatial-canvas-aura-1: rgba(34, 211, 238, 0.2);
+  --spatial-canvas-aura-2: rgba(14, 165, 233, 0.11);
+  --spatial-canvas-aura-3: rgba(20, 184, 166, 0.12);
+
+  --spatial-card-bg: rgba(14, 21, 33, 0.68);
+  --spatial-card-bg-hover: rgba(19, 29, 46, 0.76);
+  --spatial-card-border: rgba(255, 255, 255, 0.11);
+  --spatial-card-border-top: rgba(255, 255, 255, 0.18);
+  --spatial-card-border-hover: rgba(56, 189, 248, 0.38);
+  --spatial-card-specular: rgba(103, 232, 249, 0.85);
+  --spatial-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.04),
+    0 16px 38px -10px rgba(0, 0, 0, 0.72),
+    0 4px 14px rgba(0, 0, 0, 0.44);
+  --spatial-card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 22px 48px -10px rgba(0, 0, 0, 0.78),
+    0 0 26px -6px rgba(34, 211, 238, 0.22),
+    0 0 20px -8px rgba(129, 140, 248, 0.18);
+
+  --spatial-bar-bg: rgba(11, 17, 30, 0.72);
+  --spatial-bar-border: rgba(255, 255, 255, 0.1);
+  --spatial-bar-shadow:
+    inset 0 1px 0 rgba(165, 243, 252, 0.2),
+    0 14px 36px -10px rgba(0, 0, 0, 0.68),
+    0 0 28px -10px rgba(34, 211, 238, 0.22);
+
+  --spatial-popover-bg: rgba(11, 17, 32, 0.9);
+  --spatial-popover-border: rgba(255, 255, 255, 0.12);
+  --spatial-popover-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 24px 60px -10px rgba(0, 0, 0, 0.78),
+    0 0 32px -10px rgba(34, 211, 238, 0.18);
+  --spatial-popover-text: #f8fafc;
+  --spatial-popover-muted: #94a3b8;
+  --chart-grid-stroke: rgba(148, 163, 184, 0.14);
+  --chart-axis-line: transparent;
+  --chart-tick-color: #94a3b8;
+  --fx-gridline-color: transparent;
+
+  --spatial-rail-bg: rgba(13, 20, 35, 0.64);
+  --spatial-rail-border: rgba(255, 255, 255, 0.1);
+  --spatial-rail-shadow:
+    inset 0 1px 0 rgba(165, 243, 252, 0.18),
+    0 18px 42px -10px rgba(0, 0, 0, 0.7),
+    0 0 28px -12px rgba(34, 211, 238, 0.16);
+
+  --spatial-dock-bg: rgba(11, 17, 30, 0.84);
+  --spatial-dock-border: rgba(255, 255, 255, 0.12);
+  --spatial-dock-shadow:
+    inset 0 1px 0 rgba(165, 243, 252, 0.2),
+    0 16px 40px -6px rgba(0, 0, 0, 0.76),
+    0 0 26px -8px rgba(34, 211, 238, 0.2);
+
+  --spatial-search-bg: rgba(15, 23, 38, 0.62);
+  --spatial-search-border: rgba(255, 255, 255, 0.12);
+
+  --spatial-glow-cyan: #22d3ee;
+  --spatial-glow-violet: #818cf8;
+  --spatial-glow-border-color: rgba(56, 189, 248, 0.38);
+  --spatial-glow-border-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(129, 140, 248, 0.22),
+    0 0 24px rgba(34, 211, 238, 0.18);
+
+  --spatial-cta-bg: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.48) 0%,
+    rgba(99, 102, 241, 0.56) 55%,
+    rgba(139, 92, 246, 0.6) 100%
+  );
+  --spatial-cta-bg-hover: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.62) 0%,
+    rgba(99, 102, 241, 0.68) 55%,
+    rgba(167, 139, 250, 0.72) 100%
+  );
+  --spatial-cta-border: rgba(103, 232, 249, 0.52);
+  --spatial-cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 0 24px rgba(34, 211, 238, 0.28),
+    0 6px 18px rgba(99, 102, 241, 0.28);
+  --spatial-cta-color: #ffffff;
+
+  --spatial-blur-card: 26px;
+  --spatial-blur-bar: 26px;
+  --spatial-blur-popover: 26px;
+
+  /* Unified Tabs, Segmented Controls, Unit/Status Selectors & Filter Chips (Dark) */
+  --seg-shell-bg: rgba(10, 16, 29, 0.42);
+  --seg-shell-border: rgba(255, 255, 255, 0.075);
+  --seg-shell-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --seg-inactive-bg: transparent;
+  --seg-inactive-border: rgba(255, 255, 255, 0.08);
+  --seg-inactive-border-hover: rgba(103, 232, 249, 0.24);
+  --seg-inactive-bg-hover: rgba(255, 255, 255, 0.035);
+  --seg-inactive-text: #94a3b8;
+  --seg-inactive-text-hover: #e2e8f0;
+  --seg-active-bg: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(99, 102, 241, 0.17) 100%
+  );
+  --seg-active-border: rgba(103, 232, 249, 0.48);
+  --seg-active-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -1px 2px rgba(34, 211, 238, 0.14),
+    0 8px 22px -5px rgba(34, 211, 238, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.44);
+  --seg-active-text: #f0f9ff;
+  --seg-active-blur: 14px;
+}
+
+/* Aura Mode (Warm Matte Charcoal with Coral-Ember & Bone-Silver Accents — Dual Reference Ground Truth) */
+html[data-theme="aura"],
+[data-theme="aura"] {
+  --accent-primary: #e85435;
+  --accent-secondary: #dedad3;
+  --accent-primary-glow: rgba(232, 84, 53, 0.34);
+  --accent-secondary-glow: rgba(222, 218, 211, 0.26);
+
+  --spatial-canvas: #121316;
+  --spatial-canvas-aura-1: rgba(232, 84, 53, 0.16);
+  --spatial-canvas-aura-2: rgba(214, 65, 35, 0.07);
+  --spatial-canvas-aura-3: rgba(255, 255, 255, 0.02);
+
+  --spatial-card-bg: rgba(29, 31, 36, 0.92);
+  --spatial-card-bg-hover: rgba(35, 38, 44, 0.95);
+  --spatial-card-border: rgba(255, 255, 255, 0.095);
+  --spatial-card-border-hover: rgba(232, 84, 53, 0.35);
+  --spatial-card-specular: rgba(251, 146, 60, 0.82);
+  --spatial-card-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.52);
+  --spatial-card-shadow-hover:
+    0 12px 30px -10px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(232, 84, 53, 0.14);
+
+  --spatial-bar-bg: rgba(24, 26, 30, 0.94);
+  --spatial-bar-border: rgba(255, 255, 255, 0.085);
+  --spatial-bar-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+
+  --spatial-popover-bg: rgba(27, 29, 34, 0.96);
+  --spatial-popover-border: rgba(255, 255, 255, 0.11);
+  --spatial-popover-shadow: 0 20px 48px rgba(0, 0, 0, 0.68);
+  --spatial-popover-text: #f5f5f4;
+  --spatial-popover-muted: #a8a29e;
+  --chart-grid-stroke: rgba(168, 162, 158, 0.14);
+  --chart-axis-line: transparent;
+  --chart-tick-color: #a8a29e;
+  --fx-gridline-color: transparent;
+
+  --spatial-rail-bg: #181a1e;
+  --spatial-rail-border: rgba(255, 255, 255, 0.08);
+  --spatial-rail-shadow: none;
+
+  --spatial-dock-bg: rgba(24, 26, 30, 0.95);
+  --spatial-dock-border: rgba(255, 255, 255, 0.1);
+  --spatial-dock-shadow: 0 10px 28px rgba(0, 0, 0, 0.58);
+
+  --spatial-search-bg: rgba(255, 255, 255, 0.045);
+  --spatial-search-border: rgba(255, 255, 255, 0.105);
+
+  --spatial-glow-cyan: #e85435;
+  --spatial-glow-violet: #dedad3;
+  --spatial-glow-border-color: rgba(232, 84, 53, 0.42);
+  --spatial-glow-border-shadow: 0 0 0 1px rgba(232, 84, 53, 0.22);
+
+  --spatial-cta-bg: linear-gradient(180deg, #e85535 0%, #d64123 100%);
+  --spatial-cta-bg-hover: linear-gradient(180deg, #f06040 0%, #e04929 100%);
+  --spatial-cta-border: rgba(248, 134, 102, 0.46);
+  --spatial-cta-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 18px -4px rgba(232, 84, 53, 0.36);
+  --spatial-cta-color: #ffffff;
+
+  --spatial-blur-card: 12px;
+  --spatial-blur-bar: 16px;
+  --spatial-blur-popover: 18px;
+
+  /* Unified Tabs, Segmented Controls, Unit/Status Selectors & Filter Chips (Aura) */
+  --seg-shell-bg: rgba(22, 24, 29, 0.46);
+  --seg-shell-border: rgba(255, 255, 255, 0.07);
+  --seg-shell-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --seg-inactive-bg: transparent;
+  --seg-inactive-border: rgba(255, 255, 255, 0.075);
+  --seg-inactive-border-hover: rgba(232, 84, 53, 0.28);
+  --seg-inactive-bg-hover: rgba(255, 255, 255, 0.035);
+  --seg-inactive-text: #a8a29e;
+  --seg-inactive-text-hover: #f5f5f4;
+  --seg-active-bg: linear-gradient(
+    155deg,
+    rgba(232, 84, 53, 0.24) 0%,
+    rgba(194, 65, 36, 0.14) 58%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  --seg-active-border: rgba(248, 134, 102, 0.48);
+  --seg-active-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 2px rgba(232, 84, 53, 0.16),
+    0 8px 22px -5px rgba(232, 84, 53, 0.3),
+    0 2px 10px rgba(0, 0, 0, 0.48);
+  --seg-active-text: #fff7ed;
+  --seg-active-blur: 14px;
+}
+
+/* ----------------------------------------------------------------------------
+   2. CANVAS & ATMOSPHERIC DEPTH BACKDROP
+   ---------------------------------------------------------------------------- */
+
+html,
+body {
+  background-color: var(--spatial-canvas);
+}
+
+html.dark:not([data-theme="aura"]),
+html[data-theme="dark"],
+html.dark:not([data-theme="aura"]) body,
+html[data-theme="dark"] body {
+  background-color: #050a10;
+  background-image:
+    radial-gradient(64% 36% at 50% -4%, rgba(34, 211, 238, 0.22) 0%, rgba(14, 165, 233, 0.09) 42%, transparent 72%),
+    radial-gradient(46% 58% at -2% 52%, rgba(34, 211, 238, 0.24) 0%, rgba(14, 165, 233, 0.11) 42%, transparent 72%),
+    radial-gradient(46% 58% at 102% 52%, rgba(34, 211, 238, 0.24) 0%, rgba(14, 165, 233, 0.11) 42%, transparent 72%),
+    linear-gradient(180deg, #060e16 0%, #050a10 55%, #04070c 100%);
+  background-attachment: fixed;
+}
+
+html.dark:not([data-theme="aura"]) .apex-obsidian-workspace-frame,
+html[data-theme="dark"] .apex-obsidian-workspace-frame {
+  background-color: transparent;
+}
+
+html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]),
+html[data-theme="light"],
+html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) body,
+html[data-theme="light"] body {
+  background-color: #ebf0f7;
+  background-image:
+    radial-gradient(48% 60% at -2% 48%, rgba(56, 189, 248, 0.26) 0%, rgba(99, 102, 241, 0.11) 44%, transparent 72%),
+    radial-gradient(48% 60% at 102% 52%, rgba(139, 92, 246, 0.24) 0%, rgba(99, 102, 241, 0.11) 44%, transparent 72%),
+    radial-gradient(56% 36% at 50% -4%, rgba(129, 140, 248, 0.1), transparent 68%),
+    linear-gradient(180deg, #eff4fa 0%, #ebf0f7 58%, #e4ecf6 100%);
+  background-attachment: fixed;
+}
+
+html[data-theme="aura"],
+html[data-theme="aura"] body {
+  background-color: #121316;
+  background-image:
+    radial-gradient(46% 62% at -2% 50%, rgba(249, 115, 22, 0.24) 0%, rgba(232, 84, 53, 0.11) 44%, transparent 74%),
+    radial-gradient(46% 62% at 102% 50%, rgba(249, 115, 22, 0.24) 0%, rgba(232, 84, 53, 0.11) 44%, transparent 74%),
+    linear-gradient(180deg, #141619 0%, #121316 55%, #101114 100%);
+  background-attachment: fixed;
+}
+
+/* ----------------------------------------------------------------------------
+   3. CORE SPATIAL OBSIDIAN ACRYLIC GLASS CLASSES
+   ---------------------------------------------------------------------------- */
+
+.spatial-card {
+  position: relative;
+  background: var(--spatial-card-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-card)) saturate(145%);
+  backdrop-filter: blur(var(--spatial-blur-card)) saturate(145%);
+  border: 1px solid var(--spatial-card-border);
+  box-shadow: var(--spatial-card-shadow);
+  border-radius: 16px;
+  transition:
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spatial-card::before {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  top: 0;
+  height: 1.5px;
+  pointer-events: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--spatial-card-specular) 50%,
+    transparent 100%
+  );
+  opacity: 0.95;
+  z-index: 2;
+}
+
+.spatial-card:hover {
+  border-color: var(--spatial-card-border-hover);
+  box-shadow: var(--spatial-card-shadow-hover);
+}
+
+/* Iridescent Edge Glow */
+.spatial-glow-border {
+  position: relative;
+  border: 1px solid var(--spatial-glow-border-color);
+  box-shadow: var(--spatial-glow-border-shadow);
+}
+
+.spatial-glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.55) 0%,
+    rgba(129, 140, 248, 0.38) 50%,
+    rgba(34, 211, 238, 0.22) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+}
+
+html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) .spatial-glow-border::after {
+  opacity: 0.45;
+}
+
+html[data-theme="aura"] .spatial-glow-border::after,
+[data-theme="aura"] .spatial-glow-border::after {
+  background: linear-gradient(
+    135deg,
+    rgba(249, 115, 22, 0.52) 0%,
+    rgba(251, 113, 133, 0.34) 50%,
+    rgba(226, 232, 240, 0.2) 100%
+  );
+  opacity: 0.65;
+}
+
+/* Translucent Luminous Gradient CTA (Matches "ثبت سریع فاکتور (F2)") */
+.spatial-cta-gradient {
+  background: var(--spatial-cta-bg);
+  border: 1px solid var(--spatial-cta-border);
+  box-shadow: var(--spatial-cta-shadow);
+  color: var(--spatial-cta-color);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition:
+    background 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark:not([data-theme="aura"]) .spatial-cta-gradient,
+html[data-theme="dark"] .spatial-cta-gradient,
+[data-theme="dark"] .spatial-cta-gradient {
+  background: var(--spatial-cta-bg);
+  border: 1px solid var(--spatial-cta-border);
+  box-shadow: var(--spatial-cta-shadow);
+  color: var(--spatial-cta-color);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+}
+
+html.dark:not([data-theme="aura"]) .apex-mobile-fab-cta,
+html[data-theme="dark"] .apex-mobile-fab-cta,
+[data-theme="dark"] .apex-mobile-fab-cta {
+  background: linear-gradient(
+    95deg,
+    rgba(34, 211, 238, 0.28) 0%,
+    rgba(99, 102, 241, 0.36) 48%,
+    rgba(168, 85, 247, 0.44) 100%
+  );
+  border: 1px solid rgba(125, 211, 252, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(168, 85, 247, 0.42),
+    -8px 0 24px -4px rgba(34, 211, 238, 0.36),
+    8px 0 26px -4px rgba(168, 85, 247, 0.48),
+    0 10px 26px -6px rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme="aura"] .spatial-cta-gradient,
+[data-theme="aura"] .spatial-cta-gradient {
+  background: linear-gradient(180deg, #e85535 0%, #d64123 100%);
+  border: 1px solid rgba(248, 134, 102, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 18px -4px rgba(232, 84, 53, 0.36);
+  color: #ffffff;
+}
+
+.spatial-cta-gradient:hover {
+  background: var(--spatial-cta-bg-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 26px rgba(56, 189, 248, 0.28),
+    0 6px 20px rgba(129, 140, 248, 0.22);
+}
+
+html[data-theme="aura"] .spatial-cta-gradient:hover,
+[data-theme="aura"] .spatial-cta-gradient:hover {
+  background: linear-gradient(180deg, #f06040 0%, #e04929 100%);
+  border-color: rgba(253, 164, 138, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 8px 22px -4px rgba(232, 84, 53, 0.44);
+}
+
+.spatial-cta-gradient:active {
+  transform: scale(0.985);
+}
+
+/* ----------------------------------------------------------------------------
+   4. LEGACY CLASS OVERRIDES — UNIFIED SPATIAL ACRYLIC GLASS INHERITANCE
+   ---------------------------------------------------------------------------- */
+
+/* Override .apex-bento-glass to inherit exact .spatial-card styling */
+.apex-bento-glass {
+  position: relative;
+  background: var(--spatial-card-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-card)) saturate(145%);
+  backdrop-filter: blur(var(--spatial-blur-card)) saturate(145%);
+  border: 1px solid var(--spatial-card-border);
+  box-shadow: var(--spatial-card-shadow);
+  border-radius: 16px;
+}
+
+.apex-bento-glass::before {
+  content: '';
+  position: absolute;
+  inset-inline: 14px;
+  top: 0;
+  height: 1.5px;
+  pointer-events: none;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--spatial-card-specular) 50%,
+    transparent 100%
+  );
+  opacity: 0.92;
+  z-index: 2;
+}
+
+html.dark:not([data-theme="aura"]) .apex-bento-glass,
+html[data-theme="dark"] .apex-bento-glass,
+html.dark:not([data-theme="aura"]) .spatial-card,
+html[data-theme="dark"] .spatial-card,
+html.dark:not([data-theme="aura"]) .glisse-card,
+html[data-theme="dark"] .glisse-card,
+html.dark:not([data-theme="aura"]) .glisse-panel,
+html[data-theme="dark"] .glisse-panel,
+html.dark:not([data-theme="aura"]) .glisse-card-elevate,
+html[data-theme="dark"] .glisse-card-elevate,
+html.dark:not([data-theme="aura"]) .apex-law-card,
+html[data-theme="dark"] .apex-law-card,
+html.dark:not([data-theme="aura"]) .apex-hero-chart-surface,
+html[data-theme="dark"] .apex-hero-chart-surface {
+  background: var(--spatial-card-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-card)) saturate(175%) brightness(1.06);
+  backdrop-filter: blur(var(--spatial-blur-card)) saturate(175%) brightness(1.06);
+  border: 1px solid var(--spatial-card-border);
+  border-top-color: var(--spatial-card-border-top, rgba(165, 243, 252, 0.26));
+  box-shadow: var(--spatial-card-shadow);
+  border-radius: 16px;
+}
+
+.apex-bento-glass:not([data-hover-elevate="off"]):hover {
+  background: var(--spatial-card-bg-hover);
+  border-color: var(--spatial-card-border-hover);
+  box-shadow: var(--spatial-card-shadow-hover);
+}
+
+html[data-theme="aura"] .apex-bento-glass,
+[data-theme="aura"] .apex-bento-glass,
+html[data-theme="aura"] .spatial-card,
+[data-theme="aura"] .spatial-card,
+html[data-theme="aura"] .glisse-card,
+[data-theme="aura"] .glisse-card {
+  background: rgba(29, 31, 36, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  border-top-color: rgba(251, 146, 60, 0.28);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="aura"] .spatial-card::before,
+html[data-theme="aura"] .apex-bento-glass::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 146, 60, 0.85) 38%,
+    rgba(232, 84, 53, 0.9) 62%,
+    transparent 100%
+  );
+  box-shadow: 0 2px 14px 1px rgba(249, 115, 22, 0.38);
+  opacity: 0.95;
+}
+
+html.dark:not([data-theme="aura"]) .spatial-card::before,
+html[data-theme="dark"] .spatial-card::before,
+html.dark:not([data-theme="aura"]) .apex-bento-glass::before,
+html[data-theme="dark"] .apex-bento-glass::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(103, 232, 249, 0.9) 40%,
+    rgba(129, 140, 248, 0.78) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 2px 16px 1px rgba(34, 211, 238, 0.45);
+  opacity: 0.95;
+}
+
+html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) .spatial-card::before,
+html[data-theme="light"] .spatial-card::before,
+html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) .apex-bento-glass::before,
+html[data-theme="light"] .apex-bento-glass::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.85) 34%,
+    rgba(139, 92, 246, 0.8) 66%,
+    transparent 100%
+  );
+  box-shadow: 0 2px 14px 1px rgba(99, 102, 241, 0.25);
+  opacity: 0.95;
+}
+
+/* Override .apex-glass-bar (Header Chrome, Tabs Bar, Breadcrumb & Mobile Dock Shell) */
+.apex-glass-bar {
+  background: var(--spatial-bar-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-bar)) saturate(150%);
+  backdrop-filter: blur(var(--spatial-blur-bar)) saturate(150%);
+  border: 1px solid var(--spatial-bar-border);
+  box-shadow: var(--spatial-bar-shadow);
+}
+
+html.dark:not([data-theme="aura"]) .apex-glass-bar,
+html[data-theme="dark"] .apex-glass-bar {
+  background: var(--spatial-bar-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-bar)) saturate(175%) brightness(1.05);
+  backdrop-filter: blur(var(--spatial-blur-bar)) saturate(175%) brightness(1.05);
+  border: 1px solid var(--spatial-bar-border);
+  border-top-color: rgba(165, 243, 252, 0.22);
+  box-shadow: var(--spatial-bar-shadow);
+}
+
+.apex-glass-bar[data-bar-glass="frosted"] {
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+}
+
+html.dark:not([data-theme="aura"]) .apex-glass-bar[data-bar-glass="frosted"],
+html[data-theme="dark"] .apex-glass-bar[data-bar-glass="frosted"] {
+  background: rgba(12, 19, 34, 0.68);
+}
+
+/* Mobile Reference Layout: Frameless header & standalone search bar floating directly on obsidian canvas */
+@media (max-width: 767px) {
+  .apex-top-chrome.apex-glass-bar,
+  html.dark:not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar,
+  html[data-theme="dark"] .apex-top-chrome.apex-glass-bar,
+  html.dark:not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar[data-bar-glass="frosted"],
+  html[data-theme="dark"] .apex-top-chrome.apex-glass-bar[data-bar-glass="frosted"],
+  html.dark:not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar[data-bar-glass="classic"],
+  html[data-theme="dark"] .apex-top-chrome.apex-glass-bar[data-bar-glass="classic"] {
+    background: linear-gradient(180deg, rgba(5, 10, 16, 0.92) 0%, rgba(5, 10, 16, 0.76) 78%, transparent 100%);
+    border: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar,
+  html[data-theme="light"] .apex-top-chrome.apex-glass-bar {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  html[data-theme="aura"] .apex-top-chrome.apex-glass-bar {
+    background: linear-gradient(180deg, rgba(20, 21, 23, 0.94) 0%, rgba(20, 21, 23, 0.78) 80%, transparent 100%);
+    border: none;
+    box-shadow: none;
+  }
+}
+
+.apex-glass-bar[data-bar-glass="classic"] {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+html.dark:not([data-theme="aura"]) .apex-glass-bar[data-bar-glass="classic"],
+html[data-theme="dark"] .apex-glass-bar[data-bar-glass="classic"] {
+  background: rgba(10, 15, 28, 0.92);
+}
+
+html[data-theme="aura"] .apex-glass-bar,
+[data-theme="aura"] .apex-glass-bar {
+  background: rgba(24, 26, 30, 0.94);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme="aura"] .apex-glass-bar[data-bar-glass="frosted"],
+[data-theme="aura"] .apex-glass-bar[data-bar-glass="frosted"] {
+  background: rgba(24, 26, 30, 0.94);
+}
+
+html[data-theme="aura"] .apex-glass-bar[data-bar-glass="classic"],
+[data-theme="aura"] .apex-glass-bar[data-bar-glass="classic"] {
+  background: rgba(22, 24, 28, 0.96);
+}
+
+/* Override .apex-glass-popover (Menus, Modals, Command Palettes, Tooltips) */
+.apex-glass-popover {
+  background: var(--spatial-popover-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-popover)) saturate(160%);
+  backdrop-filter: blur(var(--spatial-blur-popover)) saturate(160%);
+  border: 1px solid var(--spatial-popover-border);
+  box-shadow: var(--spatial-popover-shadow);
+}
+
+html.dark:not([data-theme="aura"]) .apex-glass-popover,
+html[data-theme="dark"] .apex-glass-popover {
+  background: var(--spatial-popover-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-popover)) saturate(175%) brightness(1.04);
+  backdrop-filter: blur(var(--spatial-blur-popover)) saturate(175%) brightness(1.04);
+  border: 1px solid var(--spatial-popover-border);
+  border-top-color: rgba(165, 243, 252, 0.24);
+  box-shadow: var(--spatial-popover-shadow);
+}
+
+html[data-theme="aura"] .apex-glass-popover,
+[data-theme="aura"] .apex-glass-popover {
+  background: var(--spatial-popover-bg);
+  border-color: var(--spatial-popover-border);
+  box-shadow: var(--spatial-popover-shadow);
+}
+
+/* Glisse Modal & Dialog Surfaces — Unified Spatial Obsidian Acrylic Glass */
+.lg-modal-card.lg-glass,
+.lg-dialog-card.lg-glass {
+  background: var(--spatial-popover-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-popover)) saturate(160%);
+  backdrop-filter: blur(var(--spatial-blur-popover)) saturate(160%);
+  border: 1px solid var(--spatial-popover-border);
+  box-shadow: var(--spatial-popover-shadow);
+}
+
+html.dark:not([data-theme="aura"]) .lg-modal-card.lg-glass,
+html[data-theme="dark"] .lg-modal-card.lg-glass,
+html.dark:not([data-theme="aura"]) .lg-dialog-card.lg-glass,
+html[data-theme="dark"] .lg-dialog-card.lg-glass {
+  background: var(--spatial-popover-bg);
+  -webkit-backdrop-filter: blur(var(--spatial-blur-popover)) saturate(175%) brightness(1.04);
+  backdrop-filter: blur(var(--spatial-blur-popover)) saturate(175%) brightness(1.04);
+  border: 1px solid var(--spatial-popover-border);
+  border-top-color: rgba(165, 243, 252, 0.24);
+  box-shadow: var(--spatial-popover-shadow);
+}
+
+html[data-theme="aura"] .lg-modal-card.lg-glass,
+[data-theme="aura"] .lg-modal-card.lg-glass,
+html[data-theme="aura"] .lg-dialog-card.lg-glass,
+[data-theme="aura"] .lg-dialog-card.lg-glass {
+  background: var(--spatial-popover-bg);
+  border: 1px solid var(--spatial-popover-border);
+  box-shadow: var(--spatial-popover-shadow);
+}
+
+/* Override Supporting Spatial Shell Primitives */
+.apex-obsidian-rail {
+  background: var(--spatial-rail-bg);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--spatial-rail-border);
+  box-shadow: var(--spatial-rail-shadow);
+}
+
+html.dark:not([data-theme="aura"]) .apex-obsidian-rail,
+html[data-theme="dark"] .apex-obsidian-rail {
+  border-top-color: rgba(165, 243, 252, 0.22);
+}
+
+.apex-obsidian-footer-strip,
+.apex-floating-mobile-dock {
+  background: var(--spatial-dock-bg);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid var(--spatial-dock-border);
+  box-shadow: var(--spatial-dock-shadow);
+}
+
+html.dark:not([data-theme="aura"]) .apex-obsidian-footer-strip,
+html[data-theme="dark"] .apex-obsidian-footer-strip,
+html.dark:not([data-theme="aura"]) .apex-floating-mobile-dock,
+html[data-theme="dark"] .apex-floating-mobile-dock {
+  border-top-color: rgba(165, 243, 252, 0.22);
+}
+
+html[data-theme="aura"] .apex-floating-mobile-dock,
+[data-theme="aura"] .apex-floating-mobile-dock {
+  background: var(--spatial-dock-bg);
+  border-color: var(--spatial-dock-border);
+  box-shadow: var(--spatial-dock-shadow);
+}
+
+.apex-obsidian-search {
+  background: var(--spatial-search-bg);
+  border: 1px solid var(--spatial-search-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apex-obsidian-search:hover,
+.apex-obsidian-search:focus-visible {
+  border-color: var(--spatial-glow-border-color);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(34, 211, 238, 0.16);
+}
+
+html[data-theme="aura"] .apex-obsidian-search:hover,
+html[data-theme="aura"] .apex-obsidian-search:focus-visible {
+  border-color: rgba(251, 146, 60, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(249, 115, 22, 0.18);
+}
+
+.apex-obsidian-cta {
+  background: var(--spatial-cta-bg);
+  border: 1px solid var(--spatial-cta-border);
+  box-shadow: var(--spatial-cta-shadow);
+  color: var(--spatial-cta-color);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.apex-obsidian-cta:hover {
+  background: var(--spatial-cta-bg-hover);
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 24px rgba(56, 189, 248, 0.26),
+    0 6px 20px rgba(129, 140, 248, 0.22);
+}
+
+html[data-theme="aura"] .apex-obsidian-cta:hover {
+  border-color: rgba(254, 215, 170, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 24px rgba(249, 115, 22, 0.34);
+}
+
+/* ----------------------------------------------------------------------------
+   4B. SPATIAL GLASS TABLES, FORM INPUTS & BADGES (ALL 16 MODULES + MODALS)
+   ---------------------------------------------------------------------------- */
+
+/* Translucent Sticky Headers & Crisp Tabular Alignment across All Financial Data Tables */
+.glisse-table-surface,
+.spatial-card table,
+.apex-bento-glass table {
+  font-variant-numeric: tabular-nums;
+}
+
+html.dark:not([data-theme="aura"]) .glisse-table-surface thead,
+html[data-theme="dark"] .glisse-table-surface thead,
+html.dark:not([data-theme="aura"]) .spatial-card table thead,
+html[data-theme="dark"] .spatial-card table thead,
+html.dark:not([data-theme="aura"]) .apex-bento-glass table thead,
+html[data-theme="dark"] .apex-bento-glass table thead,
+html.dark:not([data-theme="aura"]) #main-accounting-viewport table thead,
+html[data-theme="dark"] #main-accounting-viewport table thead,
+html.dark:not([data-theme="aura"]) [role="dialog"] table thead,
+html[data-theme="dark"] [role="dialog"] table thead {
+  background: rgba(15, 23, 38, 0.78) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.dark:not([data-theme="aura"]) #main-accounting-viewport table thead tr,
+html[data-theme="dark"] #main-accounting-viewport table thead tr,
+html.dark:not([data-theme="aura"]) [role="dialog"] table thead tr,
+html[data-theme="dark"] [role="dialog"] table thead tr {
+  background-color: rgba(255, 255, 255, 0.035) !important;
+}
+
+html.dark:not([data-theme="aura"]) #main-accounting-viewport table tfoot,
+html[data-theme="dark"] #main-accounting-viewport table tfoot,
+html.dark:not([data-theme="aura"]) [role="dialog"] table tfoot,
+html[data-theme="dark"] [role="dialog"] table tfoot {
+  background: rgba(13, 20, 35, 0.82) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html.dark:not([data-theme="aura"]) #main-accounting-viewport table tbody > tr,
+html[data-theme="dark"] #main-accounting-viewport table tbody > tr,
+html.dark:not([data-theme="aura"]) [role="dialog"] table tbody > tr,
+html[data-theme="dark"] [role="dialog"] table tbody > tr {
+  border-color: rgba(255, 255, 255, 0.06);
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark:not([data-theme="aura"]) #main-accounting-viewport table tbody > tr:hover,
+html[data-theme="dark"] #main-accounting-viewport table tbody > tr:hover,
+html.dark:not([data-theme="aura"]) [role="dialog"] table tbody > tr:hover,
+html[data-theme="dark"] [role="dialog"] table tbody > tr:hover {
+  background-color: rgba(34, 211, 238, 0.065);
+  box-shadow:
+    inset 0 1px 0 rgba(165, 243, 252, 0.08),
+    inset 0 -1px 0 rgba(165, 243, 252, 0.06);
+}
+
+html:not(.dark):not([data-theme="aura"]) .glisse-table-surface thead,
+html[data-theme="light"] .glisse-table-surface thead,
+html:not(.dark):not([data-theme="aura"]) .spatial-card table thead,
+html[data-theme="light"] .spatial-card table thead,
+html:not(.dark):not([data-theme="aura"]) .apex-bento-glass table thead,
+html[data-theme="light"] .apex-bento-glass table thead {
+  background: rgba(248, 250, 254, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="aura"] .glisse-table-surface thead,
+[data-theme="aura"] .glisse-table-surface thead,
+html[data-theme="aura"] .spatial-card table thead,
+[data-theme="aura"] .spatial-card table thead,
+html[data-theme="aura"] .apex-bento-glass table thead,
+[data-theme="aura"] .apex-bento-glass table thead {
+  background: rgba(30, 32, 37, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.spatial-card table tbody tr,
+.apex-bento-glass table tbody tr,
+.glisse-table-surface tbody tr {
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark:not([data-theme="aura"]) .spatial-card table tbody tr:hover,
+html[data-theme="dark"] .spatial-card table tbody tr:hover,
+html.dark:not([data-theme="aura"]) .apex-bento-glass table tbody tr:hover,
+html[data-theme="dark"] .apex-bento-glass table tbody tr:hover,
+html.dark:not([data-theme="aura"]) .glisse-table-surface tbody tr:hover,
+html[data-theme="dark"] .glisse-table-surface tbody tr:hover {
+  background-color: rgba(34, 211, 238, 0.068);
+  box-shadow:
+    inset 0 1px 0 rgba(165, 243, 252, 0.08),
+    inset 0 -1px 0 rgba(165, 243, 252, 0.06),
+    0 4px 16px -6px rgba(0, 0, 0, 0.52);
+}
+
+html:not(.dark):not([data-theme="aura"]) .spatial-card table tbody tr:hover,
+html[data-theme="light"] .spatial-card table tbody tr:hover,
+html:not(.dark):not([data-theme="aura"]) .apex-bento-glass table tbody tr:hover,
+html[data-theme="light"] .apex-bento-glass table tbody tr:hover,
+html:not(.dark):not([data-theme="aura"]) .glisse-table-surface tbody tr:hover,
+html[data-theme="light"] .glisse-table-surface tbody tr:hover {
+  background-color: rgba(14, 165, 233, 0.045);
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.07);
+}
+
+html[data-theme="aura"] .spatial-card table tbody tr:hover,
+[data-theme="aura"] .spatial-card table tbody tr:hover,
+html[data-theme="aura"] .apex-bento-glass table tbody tr:hover,
+[data-theme="aura"] .apex-bento-glass table tbody tr:hover,
+html[data-theme="aura"] .glisse-table-surface tbody tr:hover,
+[data-theme="aura"] .glisse-table-surface tbody tr:hover {
+  background-color: rgba(249, 115, 22, 0.065);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 186, 116, 0.09),
+    0 4px 14px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Sleek Dark/Light/Aura Frosted Filter Pill Control (Matches Reference "وضعیت ⌵" / "تاریخ شمسی ⌵" / "آخرین فاکتورها ⌵") */
+.apex-filter-pill {
+  background: rgba(15, 23, 42, 0.045);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #334155;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.apex-filter-pill:hover {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(14, 165, 233, 0.32);
+  color: #0f172a;
+}
+html.dark:not([data-theme="aura"]) .apex-filter-pill,
+html[data-theme="dark"] .apex-filter-pill {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html.dark:not([data-theme="aura"]) .apex-filter-pill:hover,
+html[data-theme="dark"] .apex-filter-pill:hover {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(56, 189, 248, 0.38);
+  color: #f8fafc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 14px -4px rgba(34, 211, 238, 0.28);
+}
+html[data-theme="aura"] .apex-filter-pill,
+[data-theme="aura"] .apex-filter-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+html[data-theme="aura"] .apex-filter-pill:hover,
+[data-theme="aura"] .apex-filter-pill:hover {
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(251, 146, 60, 0.42);
+  color: #ffffff;
+}
+
+/* Sleek Translucent Form Inputs / Textareas / Selects across ALL Modules, Cards & Modals */
+html.dark:not([data-theme="aura"]) :is(#main-accounting-viewport, .spatial-card, .apex-bento-glass, .apex-glass-popover, .lg-modal-card, [role="dialog"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not(.bg-transparent),
+  textarea:not(.bg-transparent),
+  select:not(.bg-transparent)
+),
+html[data-theme="dark"] :is(#main-accounting-viewport, .spatial-card, .apex-bento-glass, .apex-glass-popover, .lg-modal-card, [role="dialog"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not(.bg-transparent),
+  textarea:not(.bg-transparent),
+  select:not(.bg-transparent)
+) {
+  background-color: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme="aura"] :is(.spatial-card, .apex-bento-glass, .apex-glass-popover, .lg-modal-card, [role="dialog"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not(.bg-transparent),
+  textarea:not(.bg-transparent),
+  select:not(.bg-transparent)
+) {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  transition:
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark:not([data-theme="aura"]) :is(#main-accounting-viewport, .spatial-card, .apex-bento-glass, .apex-glass-popover, .lg-modal-card, [role="dialog"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not(.bg-transparent),
+  textarea:not(.bg-transparent),
+  select:not(.bg-transparent)
+):focus,
+html[data-theme="dark"] :is(#main-accounting-viewport, .spatial-card, .apex-bento-glass, .apex-glass-popover, .lg-modal-card, [role="dialog"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not(.bg-transparent),
+  textarea:not(.bg-transparent),
+  select:not(.bg-transparent)
+):focus {
+  background-color: rgba(15, 23, 40, 0.72);
+  border-color: rgba(56, 189, 248, 0.62);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  outline: none;
+}
+
+html[data-theme="aura"] :is(.spatial-card, .apex-bento-glass, .apex-glass-popover, .lg-modal-card, [role="dialog"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not(.bg-transparent),
+  textarea:not(.bg-transparent),
+  select:not(.bg-transparent)
+):focus {
+  background-color: rgba(34, 36, 42, 0.85);
+  border-color: rgba(251, 146, 60, 0.62);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.16);
+  outline: none;
+}
+
+html.dark:not([data-theme="aura"]) select option,
+html[data-theme="dark"] select option {
+  background-color: #0d1526;
+  color: #f1f5f9;
+}
+
+html[data-theme="aura"] select option {
+  background-color: #1c1e22;
+  color: #f1f5f9;
+}
+
+/* Harmonize Aura Mode Semantic Pill Badges (Matte Warm Terracotta & Bronze-Amber, Zero Neon Glow) */
+html[data-theme="aura"] .apex-obsidian-badge-emerald,
+[data-theme="aura"] .apex-obsidian-badge-emerald {
+  background: rgba(145, 72, 54, 0.28) !important;
+  border-color: rgba(196, 108, 86, 0.45) !important;
+  color: #dfb0a3 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="aura"] .apex-obsidian-badge-amber,
+[data-theme="aura"] .apex-obsidian-badge-amber {
+  background: rgba(146, 104, 52, 0.28) !important;
+  border-color: rgba(194, 146, 84, 0.45) !important;
+  color: #e2c094 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="aura"] .apex-obsidian-badge-cyan,
+[data-theme="aura"] .apex-obsidian-badge-cyan {
+  background: rgba(226, 232, 240, 0.11) !important;
+  border-color: rgba(226, 232, 240, 0.26) !important;
+  color: #e5e3de !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="aura"] .apex-obsidian-badge-rose,
+[data-theme="aura"] .apex-obsidian-badge-rose {
+  background: rgba(176, 56, 50, 0.26) !important;
+  border-color: rgba(232, 84, 53, 0.46) !important;
+  color: #f3a698 !important;
+  box-shadow: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+   5. RESPECT ACCESSIBILITY, SOLID-DEPTH & ECO PERFORMANCE PREFERENCES
+   ---------------------------------------------------------------------------- */
+
+html[data-glass-depth="solid"] .spatial-card,
+html[data-glass-depth="solid"] .apex-bento-glass,
+html[data-glass-depth="solid"] .apex-glass-bar,
+html[data-glass-depth="solid"] .apex-glass-popover,
+html[data-glass-depth="solid"] .apex-obsidian-rail,
+html[data-glass-depth="solid"] .apex-floating-mobile-dock {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.dark:not([data-theme="aura"])[data-glass-depth="solid"] .spatial-card,
+html.dark:not([data-theme="aura"])[data-glass-depth="solid"] .apex-bento-glass,
+html.dark:not([data-theme="aura"])[data-glass-depth="solid"] .apex-glass-bar,
+html.dark:not([data-theme="aura"])[data-glass-depth="solid"] .apex-glass-popover,
+html.dark:not([data-theme="aura"])[data-glass-depth="solid"] .apex-obsidian-rail,
+html.dark:not([data-theme="aura"])[data-glass-depth="solid"] .apex-floating-mobile-dock {
+  background: #0d1323;
+}
+
+html:not(.dark):not([data-theme="aura"])[data-glass-depth="solid"] .spatial-card,
+html:not(.dark):not([data-theme="aura"])[data-glass-depth="solid"] .apex-bento-glass,
+html:not(.dark):not([data-theme="aura"])[data-glass-depth="solid"] .apex-glass-bar,
+html:not(.dark):not([data-theme="aura"])[data-glass-depth="solid"] .apex-glass-popover {
+  background: #ffffff;
+}
+
+html[data-theme="aura"][data-glass-depth="solid"] .spatial-card,
+html[data-theme="aura"][data-glass-depth="solid"] .apex-bento-glass,
+html[data-theme="aura"][data-glass-depth="solid"] .apex-glass-bar,
+html[data-theme="aura"][data-glass-depth="solid"] .apex-glass-popover,
+html[data-theme="aura"][data-glass-depth="solid"] .apex-obsidian-rail,
+html[data-theme="aura"][data-glass-depth="solid"] .apex-floating-mobile-dock {
+  background: #1c1e22;
+}
+
+html[data-perf-tier="eco"] .spatial-card,
+html[data-render-quality="max_performance"] .spatial-card,
+html[data-perf-tier="eco"] .apex-bento-glass,
+html[data-render-quality="max_performance"] .apex-bento-glass,
+html[data-perf-tier="eco"] .apex-glass-bar,
+html[data-render-quality="max_performance"] .apex-glass-bar,
+html[data-perf-tier="eco"] .apex-glass-popover,
+html[data-render-quality="max_performance"] .apex-glass-popover {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Outer Vertical Ambient Rim Glows — Symmetrical Left & Right across All 3 Themes (Desktop & Mobile) */
+.apex-desktop-edge-glow-right,
+.apex-desktop-edge-glow-left {
+  position: fixed;
+  top: 10%;
+  bottom: 12%;
+  width: 2px;
+  z-index: 25;
+}
+
+@media (min-width: 768px) {
+  .apex-desktop-edge-glow-right,
+  .apex-desktop-edge-glow-left {
+    width: 2.5px;
+  }
+}
+
+.apex-desktop-edge-glow-right {
+  right: 0;
+}
+
+.apex-desktop-edge-glow-left {
+  left: 0;
+}
+
+/* Dark Theme: Symmetrical Electric Cyan-Blue on Both Left & Right Edges */
+html.dark:not([data-theme="aura"]) .apex-desktop-edge-glow-right,
+html[data-theme="dark"] .apex-desktop-edge-glow-right,
+html.dark:not([data-theme="aura"]) .apex-desktop-edge-glow-left,
+html[data-theme="dark"] .apex-desktop-edge-glow-left {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.8) 28%,
+    rgba(56, 189, 248, 0.92) 52%,
+    rgba(34, 211, 238, 0.55) 78%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 36px 10px rgba(34, 211, 238, 0.36),
+    0 0 72px 22px rgba(14, 165, 233, 0.18);
+}
+
+/* Aura Theme: Symmetrical Warm Coral-Orange on Both Left & Right Edges */
+html[data-theme="aura"] .apex-desktop-edge-glow-right,
+html[data-theme="aura"] .apex-desktop-edge-glow-left {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(251, 146, 60, 0.78) 28%,
+    rgba(249, 115, 22, 0.92) 52%,
+    rgba(232, 84, 53, 0.58) 78%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 38px 10px rgba(249, 115, 22, 0.36),
+    0 0 74px 22px rgba(232, 84, 53, 0.18);
+}
+
+/* Light Theme: Luminous Blue (Left) & Purple-Violet (Right) Ambient Edge Glows */
+html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) .apex-desktop-edge-glow-left,
+html[data-theme="light"] .apex-desktop-edge-glow-left {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.75) 28%,
+    rgba(59, 130, 246, 0.85) 52%,
+    rgba(99, 102, 241, 0.55) 78%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 36px 12px rgba(56, 189, 248, 0.3),
+    0 0 74px 24px rgba(59, 130, 246, 0.15);
+}
+
+html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) .apex-desktop-edge-glow-right,
+html[data-theme="light"] .apex-desktop-edge-glow-right {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(139, 92, 246, 0.75) 28%,
+    rgba(124, 58, 237, 0.82) 52%,
+    rgba(56, 189, 248, 0.55) 78%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 36px 12px rgba(139, 92, 246, 0.28),
+    0 0 74px 24px rgba(99, 102, 241, 0.15);
+}
+
+@media print {
+  .spatial-card,
+  .spatial-glow-border,
+  .apex-bento-glass,
+  .apex-glass-bar,
+  .apex-glass-popover {
+    background: #ffffff !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ============================================================================
+   6. UNIFIED FROSTED GLASSMORPHISM & MAGNIFYING-LENS CONTROLS
+      Applies consistently to all tabs, segmented controls, unit/status
+      selectors, and filter chips across Light, Dark, and Aura themes.
+   ============================================================================ */
+
+/* Dark-header surface override (e.g. dark obsidian modal header bars in Light mode) */
+.apex-seg-on-dark {
+  --seg-shell-bg: rgba(255, 255, 255, 0.04);
+  --seg-shell-border: rgba(255, 255, 255, 0.1);
+  --seg-shell-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --seg-inactive-bg: transparent;
+  --seg-inactive-border: rgba(255, 255, 255, 0.1);
+  --seg-inactive-border-hover: rgba(103, 232, 249, 0.3);
+  --seg-inactive-bg-hover: rgba(255, 255, 255, 0.05);
+  --seg-inactive-text: #cbd5e1;
+  --seg-inactive-text-hover: #f8fafc;
+  --seg-active-bg: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.26) 0%,
+    rgba(99, 102, 241, 0.2) 100%
+  );
+  --seg-active-border: rgba(103, 232, 249, 0.52);
+  --seg-active-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    0 6px 18px -4px rgba(34, 211, 238, 0.32),
+    0 2px 8px rgba(0, 0, 0, 0.42);
+  --seg-active-text: #f0f9ff;
+}
+
+html[data-theme="aura"] .apex-seg-on-dark {
+  --seg-inactive-border-hover: rgba(232, 84, 53, 0.34);
+  --seg-inactive-text: #c7c2bc;
+  --seg-inactive-text-hover: #fff7ed;
+  --seg-active-bg: linear-gradient(
+    155deg,
+    rgba(232, 84, 53, 0.28) 0%,
+    rgba(194, 65, 36, 0.16) 60%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  --seg-active-border: rgba(248, 134, 102, 0.52);
+  --seg-active-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    0 6px 18px -4px rgba(232, 84, 53, 0.34),
+    0 2px 8px rgba(0, 0, 0, 0.46);
+  --seg-active-text: #fff7ed;
+}
+
+/* Container track for segmented strips & tab bars */
+.apex-seg-track {
+  background: var(--seg-shell-bg);
+  border: 1px solid var(--seg-shell-border);
+  box-shadow: var(--seg-shell-shadow);
+}
+
+/* Sliding Frosted Glass Active Capsule (ScrollableSegmentedStrip & motion layoutId pills) */
+.apex-seg-lens {
+  background: var(--seg-active-bg);
+  -webkit-backdrop-filter: blur(var(--seg-active-blur, 14px)) saturate(170%);
+  backdrop-filter: blur(var(--seg-active-blur, 14px)) saturate(170%);
+  border: 1px solid var(--seg-active-border);
+  box-shadow: var(--seg-active-shadow);
+}
+
+/* Inner Magnifying Lens Label (scales cleanly on GPU without shifting track layout) */
+.apex-seg-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  transform-origin: center center;
+  transition:
+    transform 210ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms ease,
+    font-weight 160ms ease;
+  will-change: transform;
+}
+
+/* Tab button paired with an underlying .apex-seg-lens sliding capsule */
+.apex-seg-tab {
+  background: var(--seg-inactive-bg);
+  border: 1px solid var(--seg-inactive-border);
+  color: var(--seg-inactive-text);
+  font-weight: 500;
+  transition:
+    background-color 170ms ease,
+    border-color 170ms ease,
+    color 170ms ease;
+}
+
+.apex-seg-tab:hover:not(:disabled):not(.apex-seg-tab--active):not([aria-selected="true"]):not([data-selected="true"]):not([data-selected=""]) {
+  background: var(--seg-inactive-bg-hover);
+  border-color: var(--seg-inactive-border-hover);
+  color: var(--seg-inactive-text-hover);
+}
+
+.apex-seg-tab.apex-seg-tab--active,
+.apex-seg-tab[aria-selected="true"],
+.apex-seg-tab[data-selected="true"],
+.apex-seg-tab[data-selected=""] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--seg-active-text);
+  font-weight: 700;
+}
+
+.apex-seg-tab.apex-seg-tab--active .apex-seg-label,
+.apex-seg-tab[aria-selected="true"] .apex-seg-label,
+.apex-seg-tab[data-selected="true"] .apex-seg-label,
+.apex-seg-tab[data-selected=""] .apex-seg-label {
+  transform: scale(1.055);
+  font-weight: 700;
+}
+
+/* Standalone Segmented Button, Unit/Status Selector & Filter Chip */
+.apex-seg-btn {
+  position: relative;
+  background: var(--seg-inactive-bg);
+  border: 1px solid var(--seg-inactive-border);
+  color: var(--seg-inactive-text);
+  font-weight: 500;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 200ms ease,
+    transform 210ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.apex-seg-btn:hover:not(:disabled):not(.apex-seg-btn--active):not([aria-selected="true"]):not([aria-pressed="true"]):not([data-selected="true"]) {
+  background: var(--seg-inactive-bg-hover);
+  border-color: var(--seg-inactive-border-hover);
+  color: var(--seg-inactive-text-hover);
+}
+
+.apex-seg-btn.apex-seg-btn--active,
+.apex-seg-btn[aria-selected="true"],
+.apex-seg-btn[aria-pressed="true"],
+.apex-seg-btn[data-selected="true"] {
+  z-index: 2;
+  background: var(--seg-active-bg);
+  -webkit-backdrop-filter: blur(var(--seg-active-blur, 14px)) saturate(170%);
+  backdrop-filter: blur(var(--seg-active-blur, 14px)) saturate(170%);
+  border-color: var(--seg-active-border);
+  box-shadow: var(--seg-active-shadow);
+  color: var(--seg-active-text);
+  font-weight: 700;
+}
+
+.apex-seg-btn.apex-seg-btn--active .apex-seg-label,
+.apex-seg-btn[aria-selected="true"] .apex-seg-label,
+.apex-seg-btn[aria-pressed="true"] .apex-seg-label,
+.apex-seg-btn[data-selected="true"] .apex-seg-label {
+  transform: scale(1.055);
+  font-weight: 700;
+}
+
+/* When a standalone .apex-seg-btn doesn't wrap text in .apex-seg-label, apply subtle lens magnification directly */
+.apex-seg-btn.apex-seg-btn--active:not(:has(.apex-seg-label)),
+.apex-seg-btn[aria-selected="true"]:not(:has(.apex-seg-label)),
+.apex-seg-btn[aria-pressed="true"]:not(:has(.apex-seg-label)),
+.apex-seg-btn[data-selected="true"]:not(:has(.apex-seg-label)) {
+  transform: scale(1.03);
+}
+
+/* Optional Semantic Status Frosted Glass Tones (for semantic status filter chips) */
+.apex-seg-btn--active.apex-seg-tone-emerald,
+.apex-seg-btn[aria-pressed="true"].apex-seg-tone-emerald {
+  background: linear-gradient(155deg, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.1) 100%);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    0 6px 18px -5px rgba(16, 185, 129, 0.26);
+  color: #065f46;
+}
+html.dark .apex-seg-btn--active.apex-seg-tone-emerald,
+html.dark .apex-seg-btn[aria-pressed="true"].apex-seg-tone-emerald {
+  color: #d1fae5;
+}
+
+.apex-seg-btn--active.apex-seg-tone-amber,
+.apex-seg-btn[aria-pressed="true"].apex-seg-tone-amber {
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0.1) 100%);
+  border-color: rgba(245, 158, 11, 0.46);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    0 6px 18px -5px rgba(245, 158, 11, 0.26);
+  color: #78350f;
+}
+html.dark .apex-seg-btn--active.apex-seg-tone-amber,
+html.dark .apex-seg-btn[aria-pressed="true"].apex-seg-tone-amber {
+  color: #fef3c7;
+}
+
+.apex-seg-btn--active.apex-seg-tone-rose,
+.apex-seg-btn[aria-pressed="true"].apex-seg-tone-rose {
+  background: linear-gradient(155deg, rgba(244, 63, 94, 0.22) 0%, rgba(244, 63, 94, 0.1) 100%);
+  border-color: rgba(244, 63, 94, 0.46);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    0 6px 18px -5px rgba(244, 63, 94, 0.26);
+  color: #881337;
+}
+html.dark .apex-seg-btn--active.apex-seg-tone-rose,
+html.dark .apex-seg-btn[aria-pressed="true"].apex-seg-tone-rose {
+  color: #ffe4e6;
+}
+
+.apex-seg-btn--active.apex-seg-tone-violet,
+.apex-seg-btn[aria-pressed="true"].apex-seg-tone-violet {
+  background: linear-gradient(155deg, rgba(139, 92, 246, 0.22) 0%, rgba(139, 92, 246, 0.1) 100%);
+  border-color: rgba(139, 92, 246, 0.46);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    0 6px 18px -5px rgba(139, 92, 246, 0.26);
+  color: #4c1d95;
+}
+html.dark .apex-seg-btn--active.apex-seg-tone-violet,
+html.dark .apex-seg-btn[aria-pressed="true"].apex-seg-tone-violet {
+  color: #ede9fe;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apex-seg-label,
+  .apex-seg-btn,
+  .apex-seg-tab {
+    transition-duration: 0.01ms !important;
+  }
+}
