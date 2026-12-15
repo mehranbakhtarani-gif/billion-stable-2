@@ -741,7 +741,10 @@ testCase('11. Unclipped Dashboard-to-button transition animations across Scrolla
     shellSrc.includes('<LayoutGroup id="sidebar-nav-desktop">') || shellSrc.includes('<LayoutGroup id={`sidebar-nav-${layoutPrefix}`}>'),
     'Sidebar navigation must be wrapped in LayoutGroup for cross-group pill gliding'
   );
-  assert.ok(shellSrc.includes('className="overflow-visible space-y-0.5"'), 'Sidebar section bodies must use overflow-visible so active pill glides across sections unclipped');
+  assert.ok(
+    /className="[^"]*space-y-0\.5[^\"]*overflow-visible/.test(shellSrc),
+    'Sidebar section bodies must retain space-y-0.5 and overflow-visible so active pill glides across sections unclipped'
+  );
   assert.ok(shellSrc.includes('<LayoutGroup id="sidebar-slim-rail">'), 'Slim icon rail must be wrapped in LayoutGroup');
   assert.ok(shellSrc.includes('<LayoutGroup id="mobile-bottom-dock">'), 'Mobile bottom dock must be wrapped in LayoutGroup');
   assert.ok(!appSrc.includes('startModuleTransition(() => {'), 'navigate() must commit activeModule synchronously so Framer Motion FLIP layoutId animations trigger on click');
