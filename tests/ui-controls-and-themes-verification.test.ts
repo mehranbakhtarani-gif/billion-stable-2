@@ -720,9 +720,11 @@ testCase('10. Zero-blur instant card rendering, 15-second MobileQuickEntrySheet,
 testCase('11. Unclipped Dashboard-to-button transition animations across ScrollableSegmentedStrip, Mobile Dock, and Sidebar hold', () => {
   const stripSrc = readRel('src/components/ui/ScrollableSegmentedStrip.tsx');
   assert.ok(
-    stripSrc.includes('if (!hasMeasuredPillRef.current)') &&
+    stripSrc.includes('<m.span') &&
+      stripSrc.includes('layoutId={`seg-pill-${stripId}`}') &&
+      stripSrc.includes('transition={GLOBAL_SPRING_TRANSITION}') &&
       !stripSrc.includes('[items.length, rtlReversed, measureOverflow, updatePillPosition, value]'),
-    'ScrollableSegmentedStrip must not cancel active pill CSS transitions on value change'
+    'ScrollableSegmentedStrip must preserve the shared animated pill transition when the selected value changes'
   );
 
   const indexCss = readRel('src/index.css');
