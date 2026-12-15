@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion';
 import {
   Accessibility,
   AlertTriangle,
@@ -196,7 +196,7 @@ export const UiAuditTab: React.FC = () => {
                   strokeWidth="7"
                   className="stroke-slate-100 dark:stroke-slate-800"
                 />
-                <motion.circle
+                <m.circle
                   cx="46"
                   cy="46"
                   r="38"
@@ -439,10 +439,10 @@ export const UiAuditTab: React.FC = () => {
                     }`}
                   >
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="ui-audit-status-pill"
                         transition={FILTER_PILL_SPRING}
-                        className="apex-seg-lens absolute inset-0 rounded-lg"
+                        className="apex-seg-lens absolute inset-0 rounded-lg will-change-transform"
                       />
                     )}
                     <span className="apex-seg-label relative z-10">{item.label}</span>
@@ -454,7 +454,7 @@ export const UiAuditTab: React.FC = () => {
 
           <AnimatePresence initial={false}>
             {categoryFilter !== 'all' && (
-              <motion.button
+              <m.button
                 key="clear-category-chip"
                 type="button"
                 initial={prefersReducedMotion ? { opacity: 1 } : FILTER_CHIP_INITIAL}
@@ -462,11 +462,11 @@ export const UiAuditTab: React.FC = () => {
                 exit={prefersReducedMotion ? { opacity: 0 } : FILTER_CHIP_EXIT}
                 transition={prefersReducedMotion ? { duration: 0.01 } : FILTER_CHIP_TRANSITION}
                 onClick={() => setCategoryFilter('all')}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 cursor-pointer self-start md:self-auto"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 cursor-pointer self-start md:self-auto will-change-transform"
               >
                 <Sparkles className="w-3 h-3" />
                 <span>فیلتر فعال: {UI_AUDIT_CATEGORY_LABELS[categoryFilter]} (نمایش همه)</span>
-              </motion.button>
+              </m.button>
             )}
           </AnimatePresence>
         </div>
@@ -513,13 +513,13 @@ export const UiAuditTab: React.FC = () => {
                       <span className="hidden sm:inline-block text-[11px] font-code tabular-nums px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                         {check.metricValue}
                       </span>
-                      <motion.span
+                      <m.span
                         animate={{ rotate: isExpanded ? 180 : 0 }}
                         transition={prefersReducedMotion ? { duration: 0.01 } : SEARCH_DROPDOWN_SPRING}
-                        className="inline-flex text-slate-400"
+                        className="inline-flex text-slate-400 will-change-transform"
                       >
                         <ChevronDown className="w-4 h-4" />
-                      </motion.span>
+                      </m.span>
                     </div>
                   </button>
 

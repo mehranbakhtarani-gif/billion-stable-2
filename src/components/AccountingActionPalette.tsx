@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowLeftRight,
   BookOpen,
@@ -297,7 +297,7 @@ export const AccountingActionPalette: React.FC<AccountingActionPaletteProps> = (
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -305,7 +305,7 @@ export const AccountingActionPalette: React.FC<AccountingActionPaletteProps> = (
           className={`fixed inset-0 ${Z_LAYER.modalOverlay} flex items-start justify-center pt-[10vh] bg-[#060911]/75 backdrop-blur-md p-4 no-print`}
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label="پالت دستورات حسابداری"
@@ -314,7 +314,7 @@ export const AccountingActionPalette: React.FC<AccountingActionPaletteProps> = (
             exit={MODAL_TOP_EXIT}
             transition={MODAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl apex-glass-popover rounded-3xl overflow-hidden"
+            className="w-full max-w-xl apex-glass-popover rounded-3xl overflow-hidden will-change-transform"
           >
             {/* Input Bar */}
             <div className="px-4 py-3 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center gap-2.5">
@@ -412,8 +412,8 @@ export const AccountingActionPalette: React.FC<AccountingActionPaletteProps> = (
               <span>↑↓ جابه‌جایی · Enter اجرا · Esc بستن</span>
               <span>پالت دستورات فوری حسابداری</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

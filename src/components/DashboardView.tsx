@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Glass } from 'glisse';
 import {
   closestCenter,
@@ -211,8 +211,8 @@ const BANK_COLORS = ['var(--accent-primary, #38BDF8)', '#818CF8', '#34D399', 'va
 
 const snappySpring = {
   type: 'spring' as const,
-  stiffness: 420,
-  damping: 32,
+  stiffness: 350,
+  damping: 30,
   mass: 0.8,
 };
 
@@ -1766,9 +1766,9 @@ export const DashboardView: React.FC<{
         tabOrder={['executive', 'intelligence', 'analytics', 'operations', 'sync_health']}
         className="space-y-4"
       >
-      {/* TAB 1: EXECUTIVE FOCUS VIEW (Glassmorphic Bento Grid with Smart 120fps Staggered Entrance & Balance Glow) */}
+      {/* TAB 1: EXECUTIVE FOCUS VIEW (Glassmorphic Bento Grid with Smart Staggered Unstacking & Balance Glow) */}
       {activeWorkspaceTab === 'executive' && (
-        <motion.div
+        <m.div
           key="dashboard-executive-bento-root"
           variants={bentoMotionVariants.container}
           initial="hidden"
@@ -1792,13 +1792,14 @@ export const DashboardView: React.FC<{
           {/* Calm Personalization Toolbar when Customizing Mode is Active */}
           <AnimatePresence initial={false}>
             {isCustomizingLayout && (
-              <motion.div
+              <m.div
                 key="dashboard-customize-toolbar"
-                initial={{ opacity: 0, y: -8, scale: 0.99 }}
+                layout="position"
+                initial={{ opacity: 0, y: -8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -6, scale: 0.99 }}
+                exit={{ opacity: 0, y: -6, scale: 0.98 }}
                 transition={snappySpring}
-                className="spatial-card apex-bento-glass rounded-2xl border-cyan-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+                className="spatial-card apex-bento-glass rounded-2xl border-cyan-400/35 px-4 py-3 flex flex-wrap items-center justify-between gap-3 will-change-transform"
               >
                 <div className="flex items-center gap-2.5 text-xs text-slate-800 dark:text-slate-100 min-w-0">
                   <GripVertical className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
@@ -1833,7 +1834,7 @@ export const DashboardView: React.FC<{
                       </button>
                     ))}
 
-                  <motion.button
+                  <m.button
                     type="button"
                     whileTap={{ scale: 0.96 }}
                     transition={snappySpring}
@@ -1843,9 +1844,9 @@ export const DashboardView: React.FC<{
                   >
                     <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                     <span>بازنشانی پیش‌فرض</span>
-                  </motion.button>
+                  </m.button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
 
@@ -1903,9 +1904,10 @@ export const DashboardView: React.FC<{
             const kpisVisible = bentoSummaryCards.length > 0;
             const netProfitPositive = incomeStatement.netProfit >= 0;
             const netProfitKpiCard = (
-              <motion.div
+              <m.div
                 variants={bentoMotionVariants.item}
-                className={`min-w-0 h-full apex-bento-motion-item ${!isCustomizingLayout ? 'lg:order-1' : ''}`}
+                layout="position"
+                className={`min-w-0 h-full apex-bento-motion-item will-change-transform ${!isCustomizingLayout ? 'lg:order-1' : ''}`}
               >
                 <div
                   role="button"
@@ -1968,7 +1970,7 @@ export const DashboardView: React.FC<{
                     </span>
                   </div>
                 </div>
-              </motion.div>
+              </m.div>
             );
 
             const heroSectionBlock = (
@@ -2017,9 +2019,10 @@ export const DashboardView: React.FC<{
                 {!heroCfg.hidden && (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                     {/* 8 Columns: Dual-Curve Glowing Cyan & Violet Cashflow & Liquidity AreaChart (Desktop: Left; Mobile: Top) */}
-                    <motion.div
+                    <m.div
                       variants={bentoMotionVariants.item}
-                      className="order-1 lg:order-2 lg:col-span-8 min-w-0 apex-bento-motion-item"
+                      layout="position"
+                      className="order-1 lg:order-2 lg:col-span-8 min-w-0 apex-bento-motion-item will-change-transform"
                     >
                       {isDashboardLoading ? (
                         <BentoWidgetCardSkeleton
@@ -2041,14 +2044,14 @@ export const DashboardView: React.FC<{
                             aria-hidden="true"
                             className="apex-kpi-specular-accent pointer-events-none absolute inset-x-20 -top-2 h-5 bg-gradient-to-r from-transparent via-cyan-400/65 to-transparent blur-md opacity-45 dark:opacity-75"
                           />
-                          {/* Left & Right ambient vertical cyan glow bars inside chart card */}
+                          {/* Start & End ambient vertical accent glow bars inside chart card (Unified across Light, Dark, Aura) */}
                           <span
                             aria-hidden="true"
-                            className="hidden dark:block pointer-events-none absolute right-0 top-12 bottom-10 w-[2px] bg-gradient-to-b from-transparent via-cyan-400/75 to-transparent shadow-[0_0_16px_2px_rgba(34,211,238,0.5)]"
+                            className="apex-chart-side-glow block pointer-events-none absolute start-0 top-12 bottom-10 w-[2px]"
                           />
                           <span
                             aria-hidden="true"
-                            className="hidden dark:block pointer-events-none absolute left-0 top-12 bottom-10 w-[2px] bg-gradient-to-b from-transparent via-cyan-400/75 to-transparent shadow-[0_0_16px_2px_rgba(34,211,238,0.5)]"
+                            className="apex-chart-side-glow block pointer-events-none absolute end-0 top-12 bottom-10 w-[2px]"
                           />
 
                           {/* Single-Row Clean Header: Title on Right + Unified Grouped Filter Pill on Left */}
@@ -2302,12 +2305,13 @@ export const DashboardView: React.FC<{
                           })()}
                         </div>
                       )}
-                    </motion.div>
+                    </m.div>
 
                     {/* 4 Columns: Interactive 30-Day Sayadi Cheque Calendar (Desktop: Right next to sidebar; Mobile: Below chart) */}
-                    <motion.div
+                    <m.div
                       variants={bentoMotionVariants.item}
-                      className="order-2 lg:order-1 lg:col-span-4 min-w-0 apex-bento-motion-item"
+                      layout="position"
+                      className="order-2 lg:order-1 lg:col-span-4 min-w-0 apex-bento-motion-item will-change-transform"
                     >
                       {isDashboardLoading ? (
                         <BentoWidgetCardSkeleton
@@ -2317,7 +2321,7 @@ export const DashboardView: React.FC<{
                       ) : (
                         <ChequeCashflowCalendar compact onNavigate={onNavigate} />
                       )}
-                    </motion.div>
+                    </m.div>
                   </div>
                 )}
               </section>
@@ -2363,9 +2367,10 @@ export const DashboardView: React.FC<{
                   </div>
                 </div>
 
-                <motion.div
+                <m.div
                   variants={bentoMotionVariants.item}
-                  className={`apex-bento-motion-item rounded-[26px] ${getCardToneSurfaceClass(
+                  layout="position"
+                  className={`apex-bento-motion-item will-change-transform rounded-[26px] ${getCardToneSurfaceClass(
                     morningCfg.tone
                   )}`}
                 >
@@ -2386,7 +2391,7 @@ export const DashboardView: React.FC<{
                       onNavigate={onNavigate}
                     />
                   )}
-                </motion.div>
+                </m.div>
               </div>
             );
 
@@ -2430,9 +2435,10 @@ export const DashboardView: React.FC<{
                   </div>
                 </div>
 
-                <motion.div
+                <m.div
                   variants={bentoMotionVariants.item}
-                  className={`apex-bento-motion-item rounded-[26px] ${getCardToneSurfaceClass(
+                  layout="position"
+                  className={`apex-bento-motion-item will-change-transform rounded-[26px] ${getCardToneSurfaceClass(
                     pendingCfg.tone
                   )}`}
                 >
@@ -2457,7 +2463,7 @@ export const DashboardView: React.FC<{
                       onExpand={() => setExpandedCardId('summary:pending_approvals')}
                     />
                   )}
-                </motion.div>
+                </m.div>
               </div>
             );
 
@@ -2555,6 +2561,7 @@ export const DashboardView: React.FC<{
                               colSpanClass={colSpan}
                               isCustomizing={isCustomizingLayout}
                               isAnyDragging={activeDragWidgetId !== null}
+                              itemVariants={bentoMotionVariants.item}
                               canHide
                               canMoveUp={idx > 0}
                               canMoveDown={idx < activeCanvasCards.length - 1}
@@ -2848,9 +2855,11 @@ export const DashboardView: React.FC<{
 
           {/* Unified Compact Backup & 3-Device Sync Health Status Bar (Positioned cleanly below primary viewport) */}
           {!workspaceConfig.coreCards.sync_health_bar.hidden && (
-            <section
+            <m.section
+              variants={bentoMotionVariants.item}
+              layout="position"
               aria-label="کارت واحد سلامت بکاپ و همگام‌سازی سه‌دستگاهه"
-              className={`spatial-card apex-bento-glass rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${getCardToneSurfaceClass(
+              className={`spatial-card apex-bento-glass apex-bento-motion-item will-change-transform rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs ${getCardToneSurfaceClass(
                 workspaceConfig.coreCards.sync_health_bar.tone
               )}`}
             >
@@ -2955,48 +2964,64 @@ export const DashboardView: React.FC<{
                   <span>بکاپ فوری</span>
                 </button>
               </div>
-            </section>
+            </m.section>
           )}
 
-        </motion.div>
+        </m.div>
       )}
 
       {/* TAB 1.5: SMART INTELLIGENCE HUB (WHAT-IF SIMULATOR + SMART AUTOMATION RULES ENGINE) */}
       {activeWorkspaceTab === 'intelligence' && (
-        <SmartIntelligenceHubPanel
-          unit={unit}
-          unitLabel={unitLabel}
-          currentLiquidity={liquidity}
-          cheques={cheques}
-          importDossiers={importDossiers}
-          netSales={incomeStatement.netSales}
-          grossProfit={incomeStatement.grossProfit}
-          netProfit={incomeStatement.netProfit}
-          rules={smartRules}
-          triggers={smartRuleTriggers}
-          debtorReminders={debtorReminders}
-          onToggleRule={(ruleId) =>
-            updateSmartRules((prev) =>
-              prev.map((r) => (r.id === ruleId ? { ...r, enabled: !r.enabled } : r))
-            )
-          }
-          onUpdateRuleThreshold={(ruleId, nextThreshold) =>
-            updateSmartRules((prev) =>
-              prev.map((r) => (r.id === ruleId ? { ...r, thresholdValue: nextThreshold } : r))
-            )
-          }
-          onAddCustomRule={(rule) => updateSmartRules((prev) => [...prev, rule])}
-          onDeleteRule={(ruleId) =>
-            updateSmartRules((prev) => prev.filter((r) => r.id !== ruleId))
-          }
-          onExecuteTrigger={handleExecuteSmartTrigger}
-          onOpenVisionScanner={() => setVisionScannerOpen(true)}
-        />
+        <m.div
+          key="dashboard-tab-intelligence"
+          variants={bentoMotionVariants.container}
+          initial="hidden"
+          animate="visible"
+        >
+          <m.div variants={bentoMotionVariants.item} className="will-change-transform">
+            <SmartIntelligenceHubPanel
+              unit={unit}
+              unitLabel={unitLabel}
+              currentLiquidity={liquidity}
+              cheques={cheques}
+              importDossiers={importDossiers}
+              netSales={incomeStatement.netSales}
+              grossProfit={incomeStatement.grossProfit}
+              netProfit={incomeStatement.netProfit}
+              rules={smartRules}
+              triggers={smartRuleTriggers}
+              debtorReminders={debtorReminders}
+              onToggleRule={(ruleId) =>
+                updateSmartRules((prev) =>
+                  prev.map((r) => (r.id === ruleId ? { ...r, enabled: !r.enabled } : r))
+                )
+              }
+              onUpdateRuleThreshold={(ruleId, nextThreshold) =>
+                updateSmartRules((prev) =>
+                  prev.map((r) => (r.id === ruleId ? { ...r, thresholdValue: nextThreshold } : r))
+                )
+              }
+              onAddCustomRule={(rule) => updateSmartRules((prev) => [...prev, rule])}
+              onDeleteRule={(ruleId) =>
+                updateSmartRules((prev) => prev.filter((r) => r.id !== ruleId))
+              }
+              onExecuteTrigger={handleExecuteSmartTrigger}
+              onOpenVisionScanner={() => setVisionScannerOpen(true)}
+            />
+          </m.div>
+        </m.div>
       )}
 
       {/* TAB 2: FULL ANALYTICS, FINANCIAL RATIOS, 30-DAY RADAR, HEATMAP & RECHARTS SUITE */}
       {activeWorkspaceTab === 'analytics' && (
-        <div className="space-y-4">
+        <m.div
+          key="dashboard-tab-analytics"
+          variants={bentoMotionVariants.container}
+          initial="hidden"
+          animate="visible"
+          className="space-y-4"
+        >
+          <m.div variants={bentoMotionVariants.item} className="will-change-transform">
           <AnalyticsSuitePanel
             unit={unit}
             unitLabel={unitLabel}
@@ -3012,7 +3037,9 @@ export const DashboardView: React.FC<{
             onOpenCopilot={onOpenCopilot}
             onExpandCard={(analyticsCardId) => setExpandedCardId(analyticsCardId)}
           />
+          </m.div>
 
+          <m.div variants={bentoMotionVariants.item} className="space-y-4 will-change-transform">
           <div className="flex items-center gap-3 pt-2" aria-label="گروه تحلیل هوشمند و پایش">
             <h2 className="text-sm font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">تحلیل هوشمند و پایش</h2>
             <div className="h-px flex-1 bg-slate-200/80 dark:bg-white/[0.08]" />
@@ -3129,36 +3156,54 @@ export const DashboardView: React.FC<{
           ) : (
             <FinancialHeatmapCalendar />
           )}
-        </div>
+          </m.div>
+        </m.div>
       )}
 
       {/* TAB 3: QUICK OPERATIONS (FAST MOD / CLASSIC / FAVORITES) */}
       {activeWorkspaceTab === 'operations' && (
-        <HolooOperationsPanel
-          viewMode={viewMode}
-          onChangeViewMode={handleChangeViewMode}
-          visibleQuickOperations={visibleQuickOperations}
-          classicCategories={classicCategories}
-          favoriteKeys={favoriteKeys}
-          onToggleFavorite={toggleFavoriteKey}
-          draftVoucherCount={draftVoucherCount}
-          reservedInvoiceCount={reservedInvoiceCount}
-          lastLocalBackupAt={lastLocalBackupAt}
-          onNavigate={onNavigate}
-        />
+        <m.div
+          key="dashboard-tab-operations"
+          variants={bentoMotionVariants.container}
+          initial="hidden"
+          animate="visible"
+        >
+          <m.div variants={bentoMotionVariants.item} className="will-change-transform">
+            <HolooOperationsPanel
+              viewMode={viewMode}
+              onChangeViewMode={handleChangeViewMode}
+              visibleQuickOperations={visibleQuickOperations}
+              classicCategories={classicCategories}
+              favoriteKeys={favoriteKeys}
+              onToggleFavorite={toggleFavoriteKey}
+              draftVoucherCount={draftVoucherCount}
+              reservedInvoiceCount={reservedInvoiceCount}
+              lastLocalBackupAt={lastLocalBackupAt}
+              onNavigate={onNavigate}
+            />
+          </m.div>
+        </m.div>
       )}
 
       {/* TAB 4: OFFLINE SYNC HEALTH & 3-DEVICE P2P STATUS */}
       {activeWorkspaceTab === 'sync_health' && (
-        <div className="space-y-6">
-          <OfflineSyncHealthDashboard
-            localMesh={localMesh}
-            onOpenQueueMonitor={onOpenQueueMonitor}
-            onOpenSystemHealth={onOpenSystemHealth}
-            onOpenAuditSyncTab={() => onNavigate('audit', 'offline_sync_health', 'audit-center')}
-            instanceId="dashboard"
-          />
-        </div>
+        <m.div
+          key="dashboard-tab-sync-health"
+          variants={bentoMotionVariants.container}
+          initial="hidden"
+          animate="visible"
+          className="space-y-6"
+        >
+          <m.div variants={bentoMotionVariants.item} className="will-change-transform">
+            <OfflineSyncHealthDashboard
+              localMesh={localMesh}
+              onOpenQueueMonitor={onOpenQueueMonitor}
+              onOpenSystemHealth={onOpenSystemHealth}
+              onOpenAuditSyncTab={() => onNavigate('audit', 'offline_sync_health', 'audit-center')}
+              instanceId="dashboard"
+            />
+          </m.div>
+        </m.div>
       )}
       </AnimatedTabPanel>
       {/* Full-Size / Fullscreen Dashboard Card Expand Modal */}

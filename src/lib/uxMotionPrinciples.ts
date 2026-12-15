@@ -148,12 +148,12 @@ export const EXAGGERATED_POP_VARIANTS: Variants = {
   celebrate: {
     scale: [1, 0.92, 1.12, 0.97, 1.03, 1],
     rotate: [0, -2, 2, -1, 0],
-    transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+    transition: { type: 'tween', duration: 0.42, ease: [0.22, 1, 0.36, 1] },
   },
   shake: {
     x: [0, -10, 10, -7, 7, -4, 4, 0],
     scaleX: [1, 1.04, 0.96, 1.02, 1],
-    transition: { duration: 0.36, ease: 'easeInOut' },
+    transition: { type: 'tween', duration: 0.36, ease: 'easeInOut' },
   },
 };
 

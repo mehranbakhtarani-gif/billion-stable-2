@@ -1,6 +1,6 @@
 import React, { useId, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, type Variants } from 'framer-motion';
+import { m, type Variants } from 'framer-motion';
 import {
   closestCenter,
   defaultDropAnimationSideEffects,
@@ -225,7 +225,7 @@ const SparklineSvg: React.FC<{
             <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor={cfg.glow} />
           </filter>
         </defs>
-        <motion.path
+        <m.path
           d={areaPath}
           fill={`url(#sparkGrad-${uid})`}
           initial={false}
@@ -233,7 +233,7 @@ const SparklineSvg: React.FC<{
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         />
         {showComparison && prevLinePath && (
-          <motion.path
+          <m.path
             d={prevLinePath}
             fill="none"
             stroke="currentColor"
@@ -247,7 +247,7 @@ const SparklineSvg: React.FC<{
             className="text-slate-500 dark:text-slate-300"
           />
         )}
-        <motion.path
+        <m.path
           d={linePath}
           fill="none"
           stroke={cfg.stroke}
@@ -578,6 +578,7 @@ const SortableKpiCard: React.FC<{
   showPeriodComparison?: boolean;
   compact?: boolean;
   desktopOrderClass?: string;
+  itemVariants?: Variants;
   canMoveUp?: boolean;
   canMoveDown?: boolean;
   onMoveStep?: (id: DashboardKpiCardId, direction: 'up' | 'down') => void;
@@ -592,6 +593,7 @@ const SortableKpiCard: React.FC<{
   showPeriodComparison,
   compact,
   desktopOrderClass = '',
+  itemVariants,
   canMoveUp,
   canMoveDown,
   onMoveStep,
@@ -626,24 +628,30 @@ const SortableKpiCard: React.FC<{
       style={style}
       data-bento-slot="true"
       data-hover-elevate={isDragging || isAnyDragging || isCustomizing ? 'off' : undefined}
-      className={`min-w-0 apex-bento-motion-item ${desktopOrderClass} ${isDragging ? 'z-30 opacity-40' : 'z-0 hover:z-20 focus-within:z-20'}`}
+      className={`min-w-0 ${desktopOrderClass} ${isDragging ? 'z-30 opacity-40' : 'z-0 hover:z-20 focus-within:z-20'}`}
     >
-      <KpiCardSurface
-        card={card}
-        isCustomizing={isCustomizing}
-        isDragging={isDragging}
-        balanceGlowClass={balanceGlowClass}
-        showPeriodComparison={showPeriodComparison}
-        compact={compact}
-        canMoveUp={canMoveUp}
-        canMoveDown={canMoveDown}
-        onMoveStep={onMoveStep}
-        onExpand={onExpand}
-        onCustomize={onCustomize}
-        onRemove={onRemove}
-        dragHandleRef={setActivatorNodeRef}
-        dragHandleProps={{ ...attributes, ...listeners }}
-      />
+      <m.div
+        variants={itemVariants}
+        layout={!isDragging && !isAnyDragging ? 'position' : false}
+        className="h-full apex-bento-motion-item will-change-transform"
+      >
+        <KpiCardSurface
+          card={card}
+          isCustomizing={isCustomizing}
+          isDragging={isDragging}
+          balanceGlowClass={balanceGlowClass}
+          showPeriodComparison={showPeriodComparison}
+          compact={compact}
+          canMoveUp={canMoveUp}
+          canMoveDown={canMoveDown}
+          onMoveStep={onMoveStep}
+          onExpand={onExpand}
+          onCustomize={onCustomize}
+          onRemove={onRemove}
+          dragHandleRef={setActivatorNodeRef}
+          dragHandleProps={{ ...attributes, ...listeners }}
+        />
+      </m.div>
     </div>
   );
 };
@@ -670,6 +678,7 @@ export const BentoSummaryCards: React.FC<{
   showPeriodComparison = false,
   layout = 'grid',
   extraSlot,
+  itemVariants,
   onReorder,
   onMoveStep,
   onExpand,
@@ -787,6 +796,7 @@ export const BentoSummaryCards: React.FC<{
                 showPeriodComparison={showPeriodComparison}
                 compact={layout === 'stacked' || layout === 'row4'}
                 desktopOrderClass={desktopOrderClass}
+                itemVariants={itemVariants}
                 canMoveUp={idx > 0}
                 canMoveDown={idx < cards.length - 1}
                 onMoveStep={onMoveStep}

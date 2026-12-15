@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
+import { MODAL_BACKDROP_TRANSITION } from '../lib/modalMotion';
 import {
   AlertTriangle,
   ArrowUpLeft,
@@ -244,27 +246,27 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="smart-alerts-backdrop"
           dir="rtl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+          transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-[#060911]/65 backdrop-blur-sm flex justify-end no-print"
+          className="fixed inset-0 z-[80] bg-[#060911]/70 backdrop-blur-md flex justify-end no-print"
         >
-          <motion.aside
+          <m.aside
             role="dialog"
             aria-modal="true"
             key="smart-alerts-panel"
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.9 }}
+            initial={{ x: '-100%', opacity: 0.9 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: '-100%', opacity: 0.9, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }}
+            transition={GLOBAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
             aria-label="مرکز اعلان‌های مالی و آخرین اقدامات"
-            className="apex-glass-popover w-full max-w-md h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden"
+            className="apex-glass-popover w-full max-w-md h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden will-change-transform"
           >
             {/* Header */}
             <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-slate-50/60 dark:bg-white/[0.03]">
@@ -418,8 +420,8 @@ export const SmartAlertsActivityDrawer: React.FC<SmartAlertsActivityDrawerProps>
               )}
               </AnimatedTabPanel>
             </div>
-          </motion.aside>
-        </motion.div>
+          </m.aside>
+        </m.div>
       )}
     </AnimatePresence>
   );

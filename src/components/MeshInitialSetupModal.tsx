@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   AlertTriangle,
   Check,
@@ -95,24 +95,24 @@ export const MeshInitialSetupModal: React.FC<{
   return (
     <AnimatePresence>
       {localMesh.needsInitialSetup && (
-        <motion.div
+        <m.div
           key="mesh-initial-setup-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#060911]/75 backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-[#060911]/75 backdrop-blur-md no-print"
           role="dialog"
           aria-modal="true"
           aria-label="راه‌اندازی همگام‌سازی مستقیم PeerJS بین ۳ دستگاه"
         >
-          <motion.div
+          <m.div
             key="mesh-initial-setup-dialog"
             initial={MODAL_DIALOG_INITIAL}
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto apex-bento-glass rounded-2xl shadow-2xl text-right"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto apex-bento-glass rounded-2xl shadow-2xl text-right will-change-transform"
           >
             <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -290,8 +290,8 @@ export const MeshInitialSetupModal: React.FC<{
             )}
           </div>
         </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

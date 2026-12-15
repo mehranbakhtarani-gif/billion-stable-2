@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowLeft,
   BookOpen,
@@ -37,13 +37,10 @@ import {
 import { getIndexedHolooMenus } from '../lib/holooMenuTree';
 import { normalizeSpokenPersianNumbers } from '../lib/financialVoiceSearch';
 import { toPersianDigits } from '../shared/format';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
+import { MODAL_BACKDROP_TRANSITION } from '../lib/modalMotion';
 
-const springCurve = {
-  type: 'spring' as const,
-  stiffness: 430,
-  damping: 34,
-  mass: 0.8,
-};
+const springCurve = GLOBAL_SPRING_TRANSITION;
 
 /** Law 12: Recognition over Recall — Persistent recent search queries & quick picks */
 const RECENT_SEARCHES_KEY = 'apex_recent_searches_v1';
@@ -241,7 +238,7 @@ export const SmartGlobalSearchModal: React.FC<{
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="smart-global-search-backdrop"
           dir="rtl"
           role="dialog"
@@ -250,18 +247,18 @@ export const SmartGlobalSearchModal: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.14 }}
+          transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
           className="fixed inset-0 z-[85] flex items-start justify-center pt-[6dvh] sm:pt-[9dvh] bg-[#060911]/75 backdrop-blur-md p-3 sm:p-4 no-print"
         >
-          <motion.div
+          <m.div
             key="smart-global-search-panel"
-            initial={{ opacity: 0, scale: 0.97, y: -10 }}
+            initial={{ opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: -6 }}
+            exit={{ opacity: 0, scale: 0.97, y: -8, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }}
             transition={springCurve}
             onClick={(e) => e.stopPropagation()}
-            className="apex-glass-popover w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85dvh]"
+            className="apex-glass-popover w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85dvh] will-change-transform"
           >
             {/* Search Input Bar */}
             <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08]">
@@ -609,8 +606,8 @@ export const SmartGlobalSearchModal: React.FC<{
               </span>
               <span className="font-code whitespace-nowrap shrink-0">↑ ↓ Enter · Esc</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
@@ -716,31 +713,31 @@ export const SmartDashboardSearchBox: React.FC<{
           </button>
         )}
         {onOpenVoiceSearch && (
-          <motion.button
+          <m.button
             type="button"
             whileTap={{ scale: 0.94 }}
             transition={springCurve}
             onClick={onOpenVoiceSearch}
             aria-label="جستجوی صوتی مالی"
             title="جستجوی صوتی مالی (فارسی)"
-            className="h-8 px-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="h-8 px-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors will-change-transform"
           >
             <Mic className="w-3.5 h-3.5 shrink-0" />
             <span>صوتی</span>
-          </motion.button>
+          </m.button>
         )}
       </div>
 
       {/* Live Smart Search Dropdown (Menus + Accounting Entities) */}
       <AnimatePresence>
         {showDropdown && (
-          <motion.div
+          <m.div
             key="dashboard-smart-dropdown"
             initial={{ opacity: 0, y: 6, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.985 }}
-            transition={{ duration: 0.14 }}
-            className="apex-glass-popover absolute right-0 left-0 sm:left-auto sm:w-[440px] max-w-[94vw] mt-2 z-[70] rounded-2xl shadow-2xl overflow-hidden"
+            exit={{ opacity: 0, y: 4, scale: 0.985, transition: { duration: 0.14 } }}
+            transition={springCurve}
+            className="apex-glass-popover absolute right-0 left-0 sm:left-auto sm:w-[440px] max-w-[94vw] mt-2 z-[70] rounded-2xl shadow-2xl overflow-hidden will-change-transform"
           >
             <div className="px-3.5 py-2 border-b border-slate-100 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.04] flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <span>
@@ -843,7 +840,7 @@ export const SmartDashboardSearchBox: React.FC<{
                 })}
               </div>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

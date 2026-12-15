@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -145,12 +146,7 @@ export interface DashboardCardExpandModalProps {
   onNavigate: (mod: ActiveModule, intent?: string, subKey?: string) => void;
 }
 
-const modalSpring = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 34,
-  mass: 0.85,
-};
+const modalSpring = GLOBAL_SPRING_TRANSITION;
 
 const INVOICE_TYPE_LABEL: Record<string, string> = {
   sale: 'فاکتور فروش رسمی',
@@ -587,7 +583,7 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
   return (
     <AnimatePresence>
       {cardId && meta && (
-        <motion.div
+        <m.div
           key="dashboard-expand-backdrop"
           dir="rtl"
           role="dialog"
@@ -596,21 +592,26 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+          transition={{ duration: 0.18 }}
           onClick={onClose}
           className={`fixed inset-0 z-[80] bg-[#04070E]/75 backdrop-blur-md flex items-center justify-center ${
             isFullscreen ? 'p-0' : 'p-3 sm:p-6'
           }`}
         >
-          <motion.div
+          <m.div
             key={`dashboard-expand-shell-${cardId}`}
             layout
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            exit={{
+              opacity: 0,
+              scale: 0.96,
+              y: 10,
+              transition: { duration: 0.15, ease: [0.4, 0, 1, 1] },
+            }}
             transition={modalSpring}
             onClick={(e) => e.stopPropagation()}
-            className={`apex-glass-popover flex flex-col overflow-hidden transition-[width,height,border-radius] duration-200 ${
+            className={`apex-glass-popover flex flex-col overflow-hidden will-change-transform ${
               isFullscreen
                 ? 'w-screen h-screen rounded-none border-0'
                 : 'w-full max-w-6xl max-h-[90vh] rounded-2xl'
@@ -2073,8 +2074,8 @@ export const DashboardCardExpandModal: React.FC<DashboardCardExpandModalProps> =
                 </>
               )}
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

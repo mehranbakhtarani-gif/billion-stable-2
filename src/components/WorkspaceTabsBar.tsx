@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Button, Menu as GlisseMenu } from 'glisse';
-import { LayoutGroup, motion } from 'framer-motion';
+import { LayoutGroup, m } from 'framer-motion';
 import {
   BarChart3,
   BookOpen,
@@ -257,7 +257,7 @@ export const WorkspaceTabsBar: React.FC<WorkspaceTabsBarProps> = ({
                   }`}
                 >
                   {isActive && (
-                    <motion.span
+                    <m.span
                       layoutId="workspace-active-tab-glass"
                       transition={FILTER_PILL_SPRING}
                       aria-hidden="true"

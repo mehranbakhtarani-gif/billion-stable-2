@@ -1,6 +1,7 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 
 export interface EmptyStateProps {
   icon: React.ComponentType<{ className?: string }>;
@@ -34,11 +35,11 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   className = '',
 }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-      className={`w-full flex flex-col items-center justify-center text-center ${
+    <m.div
+      initial={{ opacity: 0, y: 10, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={GLOBAL_SPRING_TRANSITION}
+      className={`w-full flex flex-col items-center justify-center text-center will-change-transform ${
         compact ? 'py-7 px-4' : 'py-12 px-5'
       } ${className}`}
       dir="rtl"
@@ -103,7 +104,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           )}
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 };
 

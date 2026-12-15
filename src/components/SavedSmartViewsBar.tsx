@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion';
 import { Bookmark, Plus, Trash2, X } from 'lucide-react';
 import {
   FILTER_CHIP_ANIMATE,
@@ -94,7 +94,7 @@ export function SavedSmartViewsBar<TFilter>({
           {views.map((view) => {
             const active = activeViewId === view.id;
             return (
-              <motion.div
+              <m.div
                 key={view.id}
                 layout={!prefersReducedMotion}
                 initial={prefersReducedMotion ? { opacity: 1 } : FILTER_CHIP_INITIAL}
@@ -113,7 +113,7 @@ export function SavedSmartViewsBar<TFilter>({
                   } ${!view.builtIn ? 'rounded-l-none' : ''}`}
                 >
                   {active && (
-                    <motion.span
+                    <m.span
                       layoutId={`saved-view-active-bg-${barId}`}
                       transition={prefersReducedMotion ? { duration: 0.01 } : FILTER_PILL_SPRING}
                       className={`apex-seg-lens absolute inset-0 ${
@@ -138,14 +138,14 @@ export function SavedSmartViewsBar<TFilter>({
                     <Trash2 className="w-3 h-3" />
                   </button>
                 )}
-              </motion.div>
+              </m.div>
             );
           })}
         </AnimatePresence>
 
         <AnimatePresence mode="wait" initial={false}>
           {adding ? (
-            <motion.form
+            <m.form
               key="saved-view-form"
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -6, scale: 0.96 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -185,9 +185,9 @@ export function SavedSmartViewsBar<TFilter>({
               >
                 <X className="w-3.5 h-3.5" />
               </button>
-            </motion.form>
+            </m.form>
           ) : (
-            <motion.button
+            <m.button
               key="saved-view-trigger"
               type="button"
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.95 }}
@@ -199,7 +199,7 @@ export function SavedSmartViewsBar<TFilter>({
             >
               <Plus className="w-3 h-3" />
               <span>ذخیره فیلتر فعلی</span>
-            </motion.button>
+            </m.button>
           )}
         </AnimatePresence>
       </div>

@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { Button as GlisseButton, Spinner } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DRAWER_ANIMATE,
@@ -779,7 +779,7 @@ export const SmartCopilotDrawer: React.FC<{
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           dir="ltr"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -788,11 +788,11 @@ export const SmartCopilotDrawer: React.FC<{
           className="fixed inset-0 z-[80] flex justify-end overflow-hidden no-print"
         >
           <div
-            className="flex-1 bg-[#060911]/65 backdrop-blur-sm"
+            className="flex-1 bg-[#060911]/65 backdrop-blur-md"
             onClick={onClose}
             aria-hidden="true"
           />
-          <motion.aside
+          <m.aside
             dir="rtl"
             initial={MODAL_DRAWER_RIGHT_INITIAL}
             animate={MODAL_DRAWER_ANIMATE}
@@ -809,7 +809,7 @@ export const SmartCopilotDrawer: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-label="دستیار هوشمند"
-            className="apex-glass-popover relative z-10 w-full max-w-lg min-w-0 max-h-[100dvh] h-[100dvh] overflow-hidden border-r border-slate-200/80 dark:border-white/[0.1] flex flex-col shadow-2xl"
+            className="apex-glass-popover will-change-transform relative z-10 w-full max-w-lg min-w-0 max-h-[100dvh] h-[100dvh] overflow-hidden border-r border-slate-200/80 dark:border-white/[0.1] flex flex-col shadow-2xl"
           >
         {/* Header + Hybrid Mode Switcher */}
         <div className="px-5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] space-y-3">
@@ -1277,8 +1277,8 @@ export const SmartCopilotDrawer: React.FC<{
             ارسال
           </GlisseButton>
         </form>
-          </motion.aside>
-        </motion.div>
+          </m.aside>
+        </m.div>
       )}
     </AnimatePresence>
   );

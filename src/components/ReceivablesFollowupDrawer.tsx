@@ -4,7 +4,7 @@ import { Button as GlisseButton, Input } from 'glisse';
 import { useAccounting } from '../context/AccountingContext';
 import { formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DRAWER_ANIMATE,
@@ -188,7 +188,7 @@ export const ReceivablesFollowupDrawer: React.FC<ReceivablesFollowupDrawerProps>
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -196,7 +196,7 @@ export const ReceivablesFollowupDrawer: React.FC<ReceivablesFollowupDrawerProps>
           className="fixed inset-0 z-[80] bg-[#04070E]/75 backdrop-blur-md flex justify-end no-print"
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             initial={MODAL_DRAWER_LEFT_INITIAL}
             animate={MODAL_DRAWER_ANIMATE}
             exit={MODAL_DRAWER_LEFT_EXIT}
@@ -213,7 +213,7 @@ export const ReceivablesFollowupDrawer: React.FC<ReceivablesFollowupDrawerProps>
             aria-modal="true"
             aria-label="پیگیری هوشمند وصول مطالبات"
             onClick={(e) => e.stopPropagation()}
-            className="apex-glass-popover w-full max-w-xl h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col"
+            className="apex-glass-popover w-full max-w-xl h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col will-change-transform"
           >
         <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-50/75 dark:bg-white/[0.025] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -464,8 +464,8 @@ export const ReceivablesFollowupDrawer: React.FC<ReceivablesFollowupDrawerProps>
             )}
           </div>
         </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

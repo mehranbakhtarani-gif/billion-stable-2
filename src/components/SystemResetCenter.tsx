@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -15,14 +15,8 @@ import {
 import { Button as GlisseButton, Checkbox, Dialog, Input } from 'glisse';
 import { useAccounting } from '../context/AccountingContext';
 import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import { toPersianDigits } from '../shared/format';
-
-const snappySpring = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 32,
-  mass: 0.8,
-};
 
 type ResetPresetId = 'blank_tables' | 'local_databases' | 'full_factory' | 'restore_demo';
 
@@ -422,13 +416,13 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
             const Icon = item.icon;
             const isSelected = selectedPreset === item.id;
             return (
-              <motion.button
+              <m.button
                 key={item.id}
                 type="button"
                 whileTap={{ scale: 0.97 }}
-                transition={snappySpring}
+                transition={GLOBAL_SPRING_TRANSITION}
                 onClick={() => applyPreset(item.id)}
-                className={`p-4 rounded-xl border text-right flex flex-col justify-between gap-2.5 transition-all cursor-pointer ${
+                className={`p-4 rounded-xl border text-right flex flex-col justify-between gap-2.5 transition-all cursor-pointer will-change-transform ${
                   isSelected
                     ? 'border-rose-500 dark:border-rose-500 ring-2 ring-rose-500/20 bg-rose-50/40 dark:bg-rose-950/20'
                     : `border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0F1626]/80 ${item.border}`
@@ -445,7 +439,7 @@ export const SystemResetCenter: React.FC<SystemResetCenterProps> = ({
                     {item.desc}
                   </p>
                 </div>
-              </motion.button>
+              </m.button>
             );
           })}
         </div>

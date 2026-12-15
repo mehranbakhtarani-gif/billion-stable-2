@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -803,10 +803,10 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                   }`}
                 >
                   {isActive && (
-                    <motion.span
+                    <m.span
                       layoutId="parties-type-active-bg"
                       transition={FILTER_PILL_SPRING}
-                      className="apex-seg-lens absolute inset-0 rounded-xl"
+                      className="apex-seg-lens absolute inset-0 rounded-xl will-change-transform"
                     />
                   )}
                   <span className="apex-seg-label relative z-10">{t === 'all' ? 'همه اشخاص' : PARTY_LABELS[t]}</span>
@@ -1458,7 +1458,7 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
       {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
           {statementParty && (
-            <motion.div
+            <m.div
               dir="rtl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -1470,13 +1470,13 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               onClick={() => setStatementParty(null)}
               className="apex-invoice-print-portal fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
             >
-              <motion.div
+              <m.div
                 initial={MODAL_DIALOG_INITIAL}
                 animate={MODAL_DIALOG_ANIMATE}
                 exit={MODAL_DIALOG_EXIT}
                 transition={MODAL_SPRING_TRANSITION}
                 onClick={(e) => e.stopPropagation()}
-                className="apex-glass-popover w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl text-slate-900 dark:text-slate-100 p-4 sm:p-6 space-y-5 shadow-2xl print-container"
+                className="apex-glass-popover w-full max-w-4xl max-h-[90dvh] overflow-y-auto rounded-2xl text-slate-900 dark:text-slate-100 p-4 sm:p-6 space-y-5 shadow-2xl print-container will-change-transform"
               >
             <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] pb-4">
               <div>
@@ -1633,33 +1633,29 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
                 </button>
               </div>
             </div>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           )}
         </AnimatePresence>,
         document.body
       )}
 
-      {consolidatedPartyId !== null && (
-        <ConsolidatedStatementModal
-          open={consolidatedPartyId !== null}
-          initialPartyId={consolidatedPartyId || undefined}
-          onClose={() => setConsolidatedPartyId(null)}
-        />
-      )}
+      <ConsolidatedStatementModal
+        open={consolidatedPartyId !== null}
+        initialPartyId={consolidatedPartyId || undefined}
+        onClose={() => setConsolidatedPartyId(null)}
+      />
 
-      {showFollowupDrawer && (
-        <ReceivablesFollowupDrawer
-          open={showFollowupDrawer}
-          initialPartyId={followupPartyId}
-          onClose={() => setShowFollowupDrawer(false)}
-          onCountChange={setDueFollowupsCount}
-        />
-      )}
+      <ReceivablesFollowupDrawer
+        open={showFollowupDrawer}
+        initialPartyId={followupPartyId}
+        onClose={() => setShowFollowupDrawer(false)}
+        onCountChange={setDueFollowupsCount}
+      />
 
       <AnimatePresence>
         {showCommissionModal && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -1667,13 +1663,13 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
             className="fixed inset-0 z-[75] bg-[#04070E]/75 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setShowCommissionModal(false)}
           >
-            <motion.div
+            <m.div
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="apex-glass-popover w-full max-w-6xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+              className="apex-glass-popover w-full max-w-6xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col will-change-transform"
             >
               <div className="px-5 py-3.5 bg-slate-50/80 dark:bg-white/[0.03] border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between">
                 <div className="text-sm font-bold text-slate-900 dark:text-white">
@@ -1691,8 +1687,8 @@ export const PartiesView: React.FC<{ initialIntent?: string; clearIntent?: () =>
               <div className="p-4 overflow-y-auto">
                 <BrokerCommissionSettlementPanel compactModal />
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 

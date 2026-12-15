@@ -47,7 +47,7 @@ import {
   buildSmsUrl,
   formatChequeReminderShareMessage,
 } from '../lib/apexExtensions';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -106,6 +106,8 @@ import { TableFocusWrapper } from './TableFocusWrapper';
 import { usePinnedRows } from '../hooks/usePinnedRows';
 import { useVirtualList } from '../hooks/useVirtualList';
 import { useAdaptivePerformance } from '../lib/smartMotion';
+import { SwipeableActionRow } from './ui/SwipeableActionRow';
+import { triggerHaptic } from '../lib/haptics';
 
 const CHEQUE_STATUS_LABELS: Record<ChequeStatus, string> = {
   in_box: 'نزد صندوق',
@@ -127,6 +129,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     parties,
     accounts,
     vouchers,
+    invoices,
     trialBalance,
     profile,
     addCheque,
@@ -414,16 +417,17 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
     [rasItems, baseDate]
   );
 
-  // Bank Reconciliation Engine (deterministic matching + duplicates + bank-vs-book variance + explicit review)
+  // Bank Reconciliation Engine (deterministic matching + Shaparak POS batch & MDR fee + duplicates + explicit review)
   const reconReport = useMemo(() => {
     const statementLines = parseBankStatementInput(bankCsvText);
     return runBankReconciliation({
       bankAccountCode: reconBankCode,
       statementLines,
       vouchers,
+      invoices,
       priorDecisions: reconDecisions,
     });
-  }, [bankCsvText, reconBankCode, vouchers, reconDecisions]);
+  }, [bankCsvText, reconBankCode, vouchers, invoices, reconDecisions]);
 
   const handleReconDecision = (
     row: ReconciledBankRow,
@@ -513,6 +517,97 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       handleReconDecision(row, 'adjusted', created.id, created.voucherNumber, 'ثبت سند مغایرت بانکی');
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'صدور سند مغایرت بانکی ناموفق بود.');
+    } finally {
+      setPostingReconRowId(null);
+    }
+  };
+
+  const handlePostShaparakSettlement = async (row: ReconciledBankRow) => {
+    const sug = row.shaparakSuggestion;
+    if (!sug || postingReconRowId || row.reviewStatus !== 'pending_review') return;
+
+    const bankAcc = accounts.find(
+      (account) => account.code === reconBankCode && account.level !== 'group' && account.level !== 'kol'
+    );
+    if (!bankAcc || !bankAcc.code.startsWith('102')) {
+      showToast('حساب بانکی معتبر را برای تطبیق شاپرک انتخاب کنید.', 'error');
+      return;
+    }
+    if (!isValidJalaliDate(row.statementLine.date)) {
+      showToast('تاریخ ردیف شاپرک معتبر نیست.', 'error');
+      return;
+    }
+
+    const invListLabel = sug.matchedInvoices.map((i) => i.invoiceNumber).join('، ');
+    if (sug.estimatedFeeIrr === 0) {
+      triggerHaptic('success', true);
+      handleReconDecision(
+        row,
+        'confirmed',
+        undefined,
+        undefined,
+        `تطبیق تجمیعی شاپرک (${invListLabel})`
+      );
+      return;
+    }
+
+    const feeAcc = accounts.find(
+      (account) => account.code === '80901' && account.category === 'expense' && account.level !== 'group' && account.level !== 'kol'
+    );
+    if (!feeAcc) {
+      showToast('سرفصل هزینه کارمزد بانکی ۸۰۹۰۱ در کدینگ یافت نشد.', 'error');
+      return;
+    }
+
+    const confirmed = await requestFinancialConfirm({
+      title: 'تطبیق شاپرک و ثبت سند کارمزد کارت‌خوان',
+      message: `واریز تجمیعی شاپرک با ${toPersianDigits(sug.matchedInvoices.length)} فاکتور (${invListLabel}) تطبیق داده شده و کارمزد کسرشده به هزینه بانکی سند بخورد؟`,
+      confirmLabel: 'تطبیق و صدور سند کارمزد',
+      tone: 'warning',
+      details: [
+        { label: 'جمع ناخالص فاکتورهای کارت‌خوان', value: formatMoney(sug.grossInvoiceBankIrr, unit) },
+        { label: 'خالص واریز شاپرک در بانک', value: formatMoney(sug.netStatementDepositIrr, unit) },
+        { label: 'کارمزد شاپرک کسرشده (سند ۸۰۹۰۱)', value: formatMoney(sug.estimatedFeeIrr, unit) },
+      ],
+    });
+    if (!confirmed) return;
+
+    setPostingReconRowId(row.statementLine.id);
+    try {
+      const created = await createVoucher({
+        date: row.statementLine.date,
+        description: `کسر کارمزد شاپرک (${toPersianDigits(sug.feePercent)}٪) بابت تسویه تجمیعی فاکتورهای ${invListLabel}`,
+        voucherType: 'treasury',
+        status: 'permanent',
+        referenceId: `shaparak-fee-${reconBankCode}-${row.statementLine.id}`,
+        lines: [
+          {
+            accountCode: feeAcc.code,
+            accountTitle: feeAcc.title,
+            description: `کارمزد پایانه فروش شاپرک — ${invListLabel}`,
+            debit: sug.estimatedFeeIrr,
+            credit: 0,
+          },
+          {
+            accountCode: bankAcc.code,
+            accountTitle: bankAcc.title,
+            description: `تعدیل کسر کارمزد شاپرک از واریز ناخالص`,
+            debit: 0,
+            credit: sug.estimatedFeeIrr,
+          },
+        ],
+      });
+      triggerHaptic('success', true);
+      handleReconDecision(
+        row,
+        'adjusted',
+        created.id,
+        created.voucherNumber,
+        `تطبیق شاپرک (${invListLabel}) + سند کارمزد #${created.voucherNumber}`
+      );
+    } catch (err) {
+      triggerHaptic('error', true);
+      showToast(err instanceof Error ? err.message : 'ثبت سند کارمزد شاپرک ناموفق بود.');
     } finally {
       setPostingReconRowId(null);
     }
@@ -1017,13 +1112,13 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-code px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06]">
                 <span>{showMobileChequeFilters ? 'بستن' : 'نمایش'}</span>
-                <motion.span
+                <m.span
                   animate={{ rotate: showMobileChequeFilters ? 180 : 0 }}
                   transition={prefersReducedMotion ? { duration: 0.01 } : SEARCH_DROPDOWN_SPRING}
-                  className="inline-flex"
+                  className="inline-flex will-change-transform"
                 >
                   <ChevronDown className="w-3.5 h-3.5" />
-                </motion.span>
+                </m.span>
               </span>
             </button>
           </div>
@@ -1376,12 +1471,48 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     unit,
                   });
                   return (
-                    <div
+                    <SwipeableActionRow
                       key={ch.id}
+                      leftSwipeAction={
+                        ch.status === 'cleared'
+                          ? {
+                              label: 'عودت از وصول',
+                              icon: <RotateCcw className="w-4 h-4" />,
+                              toneClass: 'bg-amber-600 text-white',
+                              onTrigger: () => void handleStatusSelectChange(ch, 'in_box'),
+                            }
+                          : ch.status !== 'cancelled'
+                            ? {
+                                label: 'وصول شد',
+                                icon: <CheckCircle2 className="w-4 h-4" />,
+                                toneClass: 'bg-emerald-600 text-white',
+                                onTrigger: () => void handleStatusSelectChange(ch, 'cleared'),
+                              }
+                            : undefined
+                      }
+                      rightSwipeAction={
+                        ch.status === 'in_box' && ch.direction === 'receivable'
+                          ? {
+                              label: 'واگذاری به بانک',
+                              icon: <Landmark className="w-4 h-4" />,
+                              toneClass: 'bg-cyan-600 text-white',
+                              onTrigger: () => void handleStatusSelectChange(ch, 'deposited'),
+                            }
+                          : ch.status === 'in_box' || ch.status === 'deposited'
+                            ? {
+                                label: 'برگشتی',
+                                icon: <AlertTriangle className="w-4 h-4" />,
+                                toneClass: 'bg-rose-600 text-white',
+                                onTrigger: () => void handleStatusSelectChange(ch, 'bounced'),
+                              }
+                            : undefined
+                      }
+                    >
+                    <div
                       className={`flex flex-col justify-between gap-3 p-4 rounded-2xl border transition-all ${
                         highlightedChequeId === ch.id || isChecked
                           ? 'border-cyan-400/70 dark:border-cyan-400/45 bg-cyan-50/60 dark:bg-cyan-400/[0.1] shadow-[0_0_24px_-8px_rgba(34,211,238,0.3)]'
-                          : 'border-slate-200/85 dark:border-white/[0.08] bg-white/75 dark:bg-white/[0.025] hover:border-cyan-400/45 dark:hover:bg-white/[0.05]'
+                          : 'border-slate-200/85 dark:border-white/[0.08] bg-white/90 dark:bg-[#0D1526] hover:border-cyan-400/45 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       <div className="space-y-2.5">
@@ -1602,6 +1733,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                         </div>
                       </div>
                     </div>
+                    </SwipeableActionRow>
                   );
                 })}
                 {filteredCheques.length === 0 && (
@@ -1781,7 +1913,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                           const canBatchSelect = ch.status === 'in_box' || ch.status === 'deposited';
                           const isChecked = selectedChequeIds.has(ch.id);
                           return (
-                          <motion.tr
+                          <m.tr
                             key={ch.id}
                             layout={animateChequeRows ? 'position' : false}
                             layoutId={animateChequeRows ? `cheque-row-${ch.id}` : undefined}
@@ -1789,7 +1921,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                             animate={TABLE_ROW_ANIMATE}
                             exit={animateChequeRows ? TABLE_ROW_EXIT : undefined}
                             transition={ROW_LAYOUT_TRANSITION}
-                            className={`transition-colors ${
+                            className={`transition-colors will-change-transform ${
                               highlightedChequeId === ch.id || isChecked
                                 ? 'bg-cyan-50/75 dark:bg-cyan-400/[0.11]'
                                 : 'hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.05]'
@@ -2030,17 +2162,18 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                           </button>
                         </div>
                             </td>
-                          </motion.tr>
+                          </m.tr>
                           );
                         });
                       })()}
                       {filteredCheques.length === 0 && (
-                        <motion.tr
+                        <m.tr
                           key="cheques-empty"
                           initial={TABLE_ROW_INITIAL}
                           animate={TABLE_ROW_ANIMATE}
                           exit={TABLE_ROW_EXIT}
                           transition={ROW_LAYOUT_TRANSITION}
+                          className="will-change-transform"
                         >
                           <td colSpan={9} className="p-0">
                             <EmptyState
@@ -2067,7 +2200,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               compact
                             />
                           </td>
-                        </motion.tr>
+                        </m.tr>
                       )}
                     </AnimatePresence>
                     {chequesVirtualList.bottomPadding > 0 && (
@@ -2484,6 +2617,32 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const bankInvoices = invoices.filter(
+                      (inv) => inv.status !== 'cancelled' && inv.paidBank > 0
+                    );
+                    const today = getTodayShamsi();
+                    if (bankInvoices.length >= 1) {
+                      const batch = bankInvoices.slice(0, 2);
+                      const gross = batch.reduce((s, inv) => s + inv.paidBank, 0);
+                      const fee = Math.max(15_000, Math.round(gross * 0.008));
+                      const net = Math.max(1000, gross - fee);
+                      setBankCsvText(
+                        `${today},تسویه تجمیعی شاپرک پایانه فروش,${net},0\n${today},کارمزد شاپرک و حواله ساتنا,0,185000`
+                      );
+                    } else {
+                      setBankCsvText(
+                        `${today},تسویه تجمیعی شاپرک پایانه فروش,24750000,0\n${today},کارمزد خدمات بانکی شاپرک,0,250000`
+                      );
+                    }
+                    triggerHaptic('light');
+                  }}
+                  className="px-3 py-2 rounded-lg border border-cyan-500/35 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 font-semibold cursor-pointer"
+                >
+                  نمونه شاپرک + کارمزد
+                </button>
                 <label className="cursor-pointer px-3 py-2 rounded-lg border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.07] font-medium">
                   <span>بارگذاری CSV / JSON بانک</span>
                   <input
@@ -2667,20 +2826,43 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               </span>
                               <div className="text-[10px] text-slate-500">{row.suggestedMatch.reason}</div>
                             </div>
+                          ) : row.shaparakSuggestion ? (
+                            <div className="space-y-1">
+                              <span className="text-cyan-700 dark:text-cyan-300 font-bold block">
+                                تطبیق تجمیعی شاپرک ({toPersianDigits(row.shaparakSuggestion.matchedInvoices.length)} فاکتور)
+                              </span>
+                              <div className="text-[10px] text-slate-600 dark:text-slate-300">
+                                {row.shaparakSuggestion.matchedInvoices
+                                  .map((i) => `${i.invoiceNumber} (${i.partyName})`)
+                                  .join(' + ')}
+                              </div>
+                              {row.shaparakSuggestion.estimatedFeeIrr > 0 && (
+                                <div className="text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                                  کارمزد شاپرک کسرشده: {formatMoney(row.shaparakSuggestion.estimatedFeeIrr, unit)} ({toPersianDigits(row.shaparakSuggestion.feePercent)}٪)
+                                </div>
+                              )}
+                            </div>
                           ) : (
-                            <span className="text-rose-700 dark:text-rose-400 font-semibold">
-                              بدون سند متناظر در دفتر
-                            </span>
+                            <div>
+                              <span className="text-rose-700 dark:text-rose-400 font-semibold">
+                                بدون سند متناظر در دفتر
+                              </span>
+                              {row.isBankFeeRow && (
+                                <div className="text-[10px] text-amber-700 dark:text-amber-300 font-semibold">
+                                  تشخیص خودکار: کارمزد بانکی (آماده ثبت به هزینه ۸۰۹۰۱)
+                                </div>
+                              )}
+                            </div>
                           )}
                         </td>
                         <td className="py-2.5 px-3">
                           {row.reviewStatus === 'confirmed' ? (
                             <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
-                              تأییدشده (سند #{toPersianDigits(row.linkedVoucherNumber ?? '')})
+                              تأییدشده {row.linkedVoucherNumber ? `(سند #${toPersianDigits(row.linkedVoucherNumber)})` : '(شاپرک)'}
                             </span>
                           ) : row.reviewStatus === 'adjusted' ? (
                             <span className="text-teal-700 dark:text-teal-400 font-semibold">
-                              سند مغایرت ثبت شد
+                              سند مغایرت / کارمزد ثبت شد
                             </span>
                           ) : row.reviewStatus === 'rejected' ? (
                             <span className="text-rose-700 dark:text-rose-400 font-semibold">رد شده</span>
@@ -2703,7 +2885,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                                     selectedCand.voucherNumber
                                   )
                                 }
-                                className="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-semibold"
+                                className="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-semibold cursor-pointer"
                               >
                                 تأیید تطبیق
                               </button>
@@ -2712,19 +2894,37 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                               <button
                                 type="button"
                                 onClick={() => handleReconDecision(row, 'rejected')}
-                                className="px-2 py-1 rounded border border-slate-300 dark:border-white/[0.11] hover:bg-slate-100 dark:hover:bg-white/[0.07] text-slate-700 dark:text-slate-300 font-semibold"
+                                className="px-2 py-1 rounded border border-slate-300 dark:border-white/[0.11] hover:bg-slate-100 dark:hover:bg-white/[0.07] text-slate-700 dark:text-slate-300 font-semibold cursor-pointer"
                               >
                                 رد
                               </button>
                             )}
-                            {row.confidence === 'unmatched' && row.reviewStatus === 'pending_review' && (
+                            {row.shaparakSuggestion && row.reviewStatus === 'pending_review' && (
+                              <button
+                                type="button"
+                                disabled={postingReconRowId === row.statementLine.id}
+                                onClick={() => void handlePostShaparakSettlement(row)}
+                                className="px-2.5 py-1 rounded bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-semibold cursor-pointer"
+                              >
+                                {postingReconRowId === row.statementLine.id
+                                  ? 'در حال ثبت...'
+                                  : row.shaparakSuggestion.estimatedFeeIrr > 0
+                                    ? 'تطبیق شاپرک + سند کارمزد'
+                                    : 'تأیید تطبیق شاپرک'}
+                              </button>
+                            )}
+                            {row.confidence === 'unmatched' && !row.shaparakSuggestion && row.reviewStatus === 'pending_review' && (
                               <button
                                 type="button"
                                 disabled={postingReconRowId === row.statementLine.id}
                                 onClick={() => void handlePostBankAdjustment(row)}
-                                className="px-2.5 py-1 rounded apex-obsidian-cta disabled:opacity-50 text-white font-semibold"
+                                className="px-2.5 py-1 rounded apex-obsidian-cta disabled:opacity-50 text-white font-semibold cursor-pointer"
                               >
-                                {postingReconRowId === row.statementLine.id ? 'در حال ثبت...' : 'ثبت سند مغایرت'}
+                                {postingReconRowId === row.statementLine.id
+                                  ? 'در حال ثبت...'
+                                  : row.isBankFeeRow
+                                    ? 'ثبت سند کارمزد ۸۰۹۰۱'
+                                    : 'ثبت سند مغایرت'}
                               </button>
                             )}
                           </div>
@@ -2877,7 +3077,7 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       {/* Edit Cheque Modal */}
       <AnimatePresence>
         {editingCheque && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -2888,14 +3088,14 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             aria-label="ویرایش مشخصات چک صیادی"
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
-            <motion.form
+            <m.form
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
               onSubmit={handleSaveChequeEdit}
-              className="apex-glass-popover w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs"
+              className="apex-glass-popover w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs will-change-transform"
             >
             <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -2959,15 +3159,15 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 ذخیره تغییرات
               </button>
             </div>
-            </motion.form>
-          </motion.div>
+            </m.form>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Cheque Clearing / Endorsement / Revert Modal */}
       <AnimatePresence>
         {pendingTransition && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -2978,14 +3178,14 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
             aria-label="تغییر وضعیت چک"
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
-            <motion.form
+            <m.form
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
               onSubmit={confirmPendingTransition}
-              className="apex-glass-popover w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs"
+              className="apex-glass-popover w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs will-change-transform"
             >
             <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -3069,8 +3269,8 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
                 {savingTransition ? 'در حال ثبت وضعیت...' : 'تایید و صدور سند حسابداری'}
               </button>
             </div>
-            </motion.form>
-          </motion.div>
+            </m.form>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -3081,14 +3281,12 @@ export const TreasuryView: React.FC<TreasuryViewProps> = ({ initialIntent, clear
       />
 
       {/* Batch Cheque Deposit / Clearance Wizard */}
-      {showBatchChequeModal && (
-        <BatchChequeWizardModal
-          open={showBatchChequeModal}
-          cheques={selectedChequesList}
-          onClose={() => setShowBatchChequeModal(false)}
-          onSuccess={() => setSelectedChequeIds(new Set())}
-        />
-      )}
+      <BatchChequeWizardModal
+        open={showBatchChequeModal}
+        cheques={selectedChequesList}
+        onClose={() => setShowBatchChequeModal(false)}
+        onSuccess={() => setSelectedChequeIds(new Set())}
+      />
 
       {/* Smart Iranian Bank SMS -> Treasury Voucher Parser */}
       {showSmsParserModal && (

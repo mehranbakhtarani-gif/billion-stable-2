@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   CheckCircle2,
   KeyRound,
@@ -149,7 +149,7 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="session-lock-backdrop"
           dir="rtl"
           role="dialog"
@@ -161,13 +161,13 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
           transition={MODAL_BACKDROP_TRANSITION}
           className="fixed inset-0 z-[88] bg-[#060911]/85 backdrop-blur-2xl flex items-center justify-center p-4 no-print"
         >
-          <motion.div
+          <m.div
             key="session-lock-dialog"
             initial={MODAL_DIALOG_INITIAL}
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-md rounded-3xl apex-glass-popover border border-white/25 dark:border-white/[0.12] p-5 sm:p-6 shadow-2xl space-y-4 text-right"
+            className="w-full max-w-md rounded-3xl apex-glass-popover border border-white/25 dark:border-white/[0.12] p-5 sm:p-6 shadow-2xl space-y-4 text-right will-change-transform"
           >
             {/* Header */}
         <div className="flex items-start justify-between gap-3">
@@ -426,8 +426,8 @@ export const SessionLockModal: React.FC<SessionLockModalProps> = ({
             )}
           </div>
         )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

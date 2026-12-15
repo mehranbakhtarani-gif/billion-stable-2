@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
+import { MODAL_BACKDROP_TRANSITION } from '../lib/modalMotion';
 import {
   AlertTriangle,
   ArrowRightLeft,
@@ -935,27 +937,27 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
   return (
     <AnimatePresence>
       {invoice && (
-        <motion.div
+        <m.div
           key="invoice-inspector-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+          transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
           className="fixed inset-0 z-[80] bg-[#04070E]/75 backdrop-blur-md flex justify-end no-print"
         >
-          <motion.aside
+          <m.aside
             role="dialog"
             aria-modal="true"
             key={`invoice-inspector-panel-${invoice.id}`}
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.9 }}
+            initial={{ x: '-100%', opacity: 0.9 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: '-100%', opacity: 0.9, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }}
+            transition={GLOBAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
             aria-label="پنل بازرسی سریع فاکتور"
             style={{ width: `min(100vw, ${drawerWidth}px)` }}
-            className="apex-glass-popover relative h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden"
+            className="apex-glass-popover relative h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden will-change-transform"
           >
             {/* Drag-to-resize inner edge handle (double-click resets to default 576px) */}
             <div
@@ -1004,8 +1006,8 @@ export const InvoiceInspectorDrawer: React.FC<InvoiceInspectorDrawerProps> = ({
 
             {renderDrawerBody()}
             {renderFooterBar()}
-          </motion.aside>
-        </motion.div>
+          </m.aside>
+        </m.div>
       )}
     </AnimatePresence>
   );

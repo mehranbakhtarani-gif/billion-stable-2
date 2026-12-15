@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Glass } from 'glisse';
 import {
   AlertTriangle,
@@ -10,14 +10,8 @@ import {
   Package,
 } from 'lucide-react';
 import type { ActiveModule, Product } from '../../types/accounting';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 import { toPersianDigits } from '../../shared/format';
-
-const snappySpring = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 32,
-  mass: 0.8,
-};
 
 interface QuickActionsAndAlertsBentoCardProps {
   lowStockProducts: Product[];
@@ -89,14 +83,14 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
           ].map((action) => {
             const Icon = action.icon;
             return (
-              <motion.button
+              <m.button
                 key={action.title}
                 type="button"
                 whileHover={{ y: -1.5 }}
                 whileTap={{ scale: 0.97 }}
-                transition={snappySpring}
+                transition={GLOBAL_SPRING_TRANSITION}
                 onClick={action.onClick}
-                className="p-3.5 min-h-[78px] rounded-xl bg-white/70 dark:bg-white/[0.04] hover:bg-white/90 dark:hover:bg-white/[0.08] border border-slate-200/75 dark:border-white/[0.08] hover:border-cyan-400/50 text-right transition-all cursor-pointer flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                className="p-3.5 min-h-[78px] rounded-xl bg-white/70 dark:bg-white/[0.04] hover:bg-white/90 dark:hover:bg-white/[0.08] border border-slate-200/75 dark:border-white/[0.08] hover:border-cyan-400/50 text-right transition-all cursor-pointer flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] will-change-transform"
               >
                 <span className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-400/20 inline-flex items-center justify-center mb-2 shrink-0">
                   <Icon className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-300" />
@@ -109,7 +103,7 @@ export const QuickActionsAndAlertsBentoCard: React.FC<QuickActionsAndAlertsBento
                     {action.sub}
                   </div>
                 </div>
-              </motion.button>
+              </m.button>
             );
           })}
         </div>

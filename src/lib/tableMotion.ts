@@ -14,31 +14,32 @@ export const MAX_ANIMATED_TABLE_ROWS = 80;
 
 export const FILTER_PILL_SPRING = {
   type: 'spring' as const,
-  stiffness: 520,
-  damping: 38,
-  mass: 0.72,
+  stiffness: 350,
+  damping: 30,
+  mass: 0.8,
 };
 
 export const FILTER_PANEL_ENTER_TRANSITION = {
-  height: { duration: 0.24, ease: [0.16, 1, 0.3, 1] as const },
-  opacity: { duration: 0.18, ease: [0.16, 1, 0.3, 1] as const },
-  y: { duration: 0.22, ease: [0.16, 1, 0.3, 1] as const },
+  type: 'spring' as const,
+  stiffness: 350,
+  damping: 30,
+  mass: 0.8,
 };
 
 export const FILTER_PANEL_EXIT_TRANSITION = {
-  height: { duration: 0.19, ease: [0.4, 0, 1, 1] as const },
   opacity: { duration: 0.14, ease: [0.4, 0, 1, 1] as const },
   y: { duration: 0.16, ease: [0.4, 0, 1, 1] as const },
+  scale: { duration: 0.16, ease: [0.4, 0, 1, 1] as const },
 };
 
-export const SEARCH_DROPDOWN_INITIAL = { opacity: 0, y: -6 };
-export const SEARCH_DROPDOWN_ANIMATE = { opacity: 1, y: 0 };
-export const SEARCH_DROPDOWN_EXIT = { opacity: 0, y: -4 };
+export const SEARCH_DROPDOWN_INITIAL = { opacity: 0, y: -6, scale: 0.98 };
+export const SEARCH_DROPDOWN_ANIMATE = { opacity: 1, y: 0, scale: 1 };
+export const SEARCH_DROPDOWN_EXIT = { opacity: 0, y: -4, scale: 0.98 };
 export const SEARCH_DROPDOWN_SPRING = {
   type: 'spring' as const,
-  stiffness: 460,
-  damping: 34,
-  mass: 0.72,
+  stiffness: 350,
+  damping: 30,
+  mass: 0.8,
 };
 
 export const FILTER_CHIP_INITIAL = { opacity: 0, scale: 0.92, y: -2 };
@@ -46,17 +47,17 @@ export const FILTER_CHIP_ANIMATE = { opacity: 1, scale: 1, y: 0 };
 export const FILTER_CHIP_EXIT = { opacity: 0, scale: 0.9, y: -2 };
 export const FILTER_CHIP_TRANSITION = {
   type: 'spring' as const,
-  stiffness: 500,
-  damping: 34,
-  mass: 0.68,
+  stiffness: 350,
+  damping: 30,
+  mass: 0.8,
 };
 
 export const ROW_LAYOUT_TRANSITION = {
   layout: {
     type: 'spring' as const,
-    stiffness: 440,
-    damping: 36,
-    mass: 0.75,
+    stiffness: 350,
+    damping: 30,
+    mass: 0.8,
   },
   opacity: {
     duration: 0.16,

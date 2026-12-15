@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
+import { AnimatePresence, domMax, LazyMotion, m, MotionConfig } from 'framer-motion';
 import {
   BarChart3,
   Bell,
@@ -95,6 +95,9 @@ import {
 } from './lib/syncConflictResolver';
 import { Z_LAYER } from './lib/zIndex';
 import financeDirectorAvatar from './assets/images/avatar_finance_director_1795265732394.jpg';
+import { FloatingAiAssistantDrawer } from './components/FloatingAiAssistantDrawer';
+import { MascotButton } from './components/MascotButton';
+import { FinancialTimeMachineModal } from './components/FinancialTimeMachineModal';
 
 import {
   loadAccountsView,
@@ -148,6 +151,7 @@ const PrintPreviewModal = lazy(loadPrintPreviewModal);
 import { ExitConfirmationModal } from './components/ui/ExitConfirmationModal';
 import { FlyToTargetOverlay } from './components/ui/UxPhysicsPrimitives';
 import { initGlobalOriginAwarenessTracker } from './lib/uxMotionPrinciples';
+import { GLOBAL_SPRING_TRANSITION } from './lib/smartMotion';
 
 function mapActiveModuleToExcelEntity(
   mod: ActiveModule
@@ -417,6 +421,8 @@ export default function App() {
 
   const [showExitConfirmModal, setShowExitConfirmModal] = useState(false);
   const [isExitingWithBackup, setIsExitingWithBackup] = useState(false);
+  const [showAiAssistant, setShowAiAssistant] = useState(false);
+  const [showTimeMachineModal, setShowTimeMachineModal] = useState(false);
   const allowExitRef = useRef(false);
   const popStateHandlerRef = useRef<((e: PopStateEvent) => void) | null>(null);
 
@@ -649,9 +655,9 @@ export default function App() {
 
   // Option 5: Persisted Resizable Desktop Sidebar Width (210px - 340px, double-click resets to 256px)
   const [sidebarWidth, setSidebarWidth] = useState<number>(() => {
-    if (typeof window === 'undefined') return 256;
+    if (typeof window === 'undefined') return 205;
     const saved = Number(window.localStorage.getItem('apex_sidebar_width_v1'));
-    return Number.isFinite(saved) && saved >= 210 && saved <= 340 ? saved : 256;
+    return Number.isFinite(saved) && saved >= 170 && saved <= 280 ? saved : 205;
   });
   const [isResizingSidebar, setIsResizingSidebar] = useState(false);
 
@@ -668,7 +674,7 @@ export default function App() {
       const onMove = (moveEv: PointerEvent) => {
         // In RTL, sidebar is on the right edge: dragging left widens it
         const delta = startX - moveEv.clientX;
-        latest = Math.max(210, Math.min(340, Math.round(startWidth + delta)));
+        latest = Math.max(170, Math.min(280, Math.round(startWidth + delta)));
         setSidebarWidth(latest);
       };
       const onUp = () => {
@@ -1200,13 +1206,13 @@ export default function App() {
                 )}
                 <AnimatePresence>
                   {showQuickCreateMenu && (
-                    <motion.div
+                    <m.div
                       key="quick-create-popover"
                       initial={{ opacity: 0, y: -8, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6, scale: 0.97 }}
-                        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                        className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-56 ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-1.5 text-right space-y-0.5`}
+                        transition={GLOBAL_SPRING_TRANSITION}
+                        className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-56 ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-1.5 text-right space-y-0.5 will-change-transform`}
                       >
                         <div className="px-2.5 py-1 text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200/60 dark:border-white/[0.08] mb-1">
                           ثبت فوری عملیات مالی
@@ -1253,7 +1259,7 @@ export default function App() {
                             </button>
                           );
                         })}
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
     </>
@@ -1271,13 +1277,13 @@ export default function App() {
               )}
               <AnimatePresence>
                 {showToolsMenu && (
-                  <motion.div
+                  <m.div
                     key="tools-popover"
                     initial={{ opacity: 0, y: 8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                    transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.7 }}
-                    className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-[348px] max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2.5 text-right space-y-2`}
+                    transition={GLOBAL_SPRING_TRANSITION}
+                    className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-[348px] max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2.5 text-right space-y-2 will-change-transform`}
                   >
                     {/* 2-Tab Segmented Switch: Quick Tools | Customize Top Bar */}
                     <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200/70 dark:border-white/[0.08] min-w-0">
@@ -1773,7 +1779,7 @@ export default function App() {
                         );
                       })()
                     )}
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
     </>
@@ -1791,13 +1797,13 @@ export default function App() {
               )}
               <AnimatePresence>
                 {showAccountMenu && (
-                  <motion.div
+                  <m.div
                     key="account-popover"
                     initial={{ opacity: 0, y: 8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                    transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.7 }}
-                    className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-64 max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2 text-right space-y-1`}
+                    transition={GLOBAL_SPRING_TRANSITION}
+                    className={`fixed inset-x-3 top-20 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-64 max-h-[calc(100dvh-10.5rem)] sm:max-h-[82dvh] overflow-y-auto overscroll-y-contain ${Z_LAYER.popoverSurface} rounded-2xl apex-glass-popover p-2 text-right space-y-1 will-change-transform`}
                   >
                     {/* User Summary */}
                     <div className="px-2.5 py-2 border-b border-slate-100 dark:border-white/[0.06]">
@@ -1861,14 +1867,18 @@ export default function App() {
                         <span>تنظیمات شبکه ۳ دستگاه (P2P)</span>
                       </button>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
     </>
   );
 
   return (
-    <MotionConfig reducedMotion={appearancePrefs.reducedMotion ? 'always' : 'user'}>
+    <LazyMotion features={domMax} strict>
+    <MotionConfig
+      transition={GLOBAL_SPRING_TRANSITION}
+      reducedMotion={appearancePrefs.reducedMotion ? 'always' : 'user'}
+    >
     <div className="apex-obsidian-workspace-frame relative h-full h-dvh w-full overflow-hidden flex flex-col bg-transparent text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
       {/* Symmetrical Left & Right Ambient Viewport Edge Glows (Desktop & Mobile, All 3 Themes) */}
       <span aria-hidden="true" className="apex-desktop-edge-glow-right block pointer-events-none" />
@@ -1896,6 +1906,7 @@ export default function App() {
         showQuickCreateMenu={showQuickCreateMenu}
         showToolsMenu={showToolsMenu}
         showAccountMenu={showAccountMenu}
+        isOnline={isOnline}
         operator={spatialOperator}
         onNavigateDashboard={() => navigate('dashboard')}
         onOpenCommandPalette={() => setShowCommandPalette(true)}
@@ -1937,6 +1948,7 @@ export default function App() {
             localMesh={localMesh}
             isOnline={isOnline}
             deviceLabel={deviceLabel}
+            mehranProfilePhoto={profile.profilePhotoData}
             combinedPendingQueueCount={combinedPendingQueueCount}
             conflictDefaultMode={conflictDefaultMode}
             onUpdateConflictMode={updateConflictDefaultMode}
@@ -2090,9 +2102,14 @@ export default function App() {
             zenTableMode ? 'max-w-none' : 'max-w-[1440px]'
           } w-full mx-auto focus:outline-none`}
         >
-          <div
+          <AnimatePresence mode="wait" initial={false}>
+          <m.div
             key={activeModule === 'dashboard' && activeSubKey === 'dash-analytics' ? 'dashboard:analytics' : activeModule}
-            className="apex-module-enter min-w-0 max-w-full"
+            initial={{ opacity: 0, y: 12, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.995, transition: { duration: 0.11, ease: [0.4, 0, 1, 1] } }}
+            transition={GLOBAL_SPRING_TRANSITION}
+            className="min-w-0 max-w-full will-change-transform"
           >
             <Suspense fallback={<ModuleSkeletonFallback activeModule={activeModule} />}>
                 {activeModule === 'dashboard' && (
@@ -2206,7 +2223,8 @@ export default function App() {
                   />
                 )}
             </Suspense>
-          </div>
+          </m.div>
+          </AnimatePresence>
         </main>
 
         {/* Dedicated Spatial Obsidian Desktop Bottom Strip & Mobile Floating Bottom Dock */}
@@ -2232,23 +2250,23 @@ export default function App() {
       {/* Global Floating Obsidian Pill Feedback Toast */}
       <AnimatePresence>
         {toast && (
-          <motion.div
+          <m.div
             key={toast}
             role="status"
             aria-live="polite"
             initial={{ opacity: 0, y: 22, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.72 }}
-            className={`apex-toast-surface fixed bottom-[calc(env(safe-area-inset-bottom,0px)+142px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-medium no-print`}
+            transition={GLOBAL_SPRING_TRANSITION}
+            className={`apex-toast-surface fixed bottom-[calc(env(safe-area-inset-bottom,0px)+142px)] md:bottom-5 left-1/2 -translate-x-1/2 ${Z_LAYER.toast} max-w-[92vw] inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-medium no-print will-change-transform`}
           >
             <CheckCircle2 className="apex-toast-icon w-4 h-4 shrink-0" />
             <span className="leading-relaxed">{toast}</span>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
-      {/* Global Overlays (mounted strictly on demand to keep module switching lean) */}
+      {/* Global Overlays (mounted with AnimatePresence for smooth scale/blur/slide exit transitions) */}
       {showShortcuts && (
         <ShortcutHelpModal
           open={showShortcuts}
@@ -2256,27 +2274,23 @@ export default function App() {
           onNavigate={navigate}
         />
       )}
-      {showCommandPalette && (
-        <SmartGlobalSearchModal
-          open={showCommandPalette}
-          onClose={() => setShowCommandPalette(false)}
-          onNavigate={navigate}
-        />
-      )}
-      {showActionPalette && (
-        <AccountingActionPalette
-          open={showActionPalette}
-          onClose={() => setShowActionPalette(false)}
-          onNavigate={navigate}
-          darkMode={darkMode}
-          themeMode={themeMode}
-          onToggleDarkMode={cycleThemeMode}
-          onOpenAuditPrint={() => {
-            prefetchDrawer('print-preview');
-            setShowQuickAuditPrint(true);
-          }}
-        />
-      )}
+      <SmartGlobalSearchModal
+        open={showCommandPalette}
+        onClose={() => setShowCommandPalette(false)}
+        onNavigate={navigate}
+      />
+      <AccountingActionPalette
+        open={showActionPalette}
+        onClose={() => setShowActionPalette(false)}
+        onNavigate={navigate}
+        darkMode={darkMode}
+        themeMode={themeMode}
+        onToggleDarkMode={cycleThemeMode}
+        onOpenAuditPrint={() => {
+          prefetchDrawer('print-preview');
+          setShowQuickAuditPrint(true);
+        }}
+      />
       <UndoHistoryToast onAfterUndo={(msg) => showToast(msg)} />
       <FloatingTapeCalculator
         open={showCalculator}
@@ -2390,8 +2404,36 @@ export default function App() {
         onCancel={handleCancelExit}
       />
       <FlyToTargetOverlay />
+
+      {/* Floating Bottom-Right Animated Mascot Plush AI Button */}
+      <div className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] md:bottom-5 end-4 z-40 no-print">
+        <MascotButton onClick={() => setShowAiAssistant(true)} size={58} />
+      </div>
+
+      <FloatingAiAssistantDrawer
+        open={showAiAssistant}
+        onClose={() => setShowAiAssistant(false)}
+        currentTheme={themeMode}
+        onThemeChange={(newTheme) => applyThemeMode(newTheme)}
+        onNavigate={(mod, intent, subKey) => navigate(mod, intent, subKey)}
+        onToggleZen={toggleZenTableMode}
+        onTogglePrivacy={() => togglePrivacyBlur()}
+        onToggleDensity={() => setGlobalTableDensity(globalTableDensity === 'compact' ? 'comfortable' : 'compact')}
+        onTriggerBackup={() => triggerLocalBackupNow(true)}
+        auditErrorCount={auditReport.errorCount}
+        urgentChequesCount={chequeAlertSummary.urgentAlerts.length}
+        onOpenTimeMachine={() => {
+          setShowAiAssistant(false);
+          setShowTimeMachineModal(true);
+        }}
+      />
+      <FinancialTimeMachineModal
+        open={showTimeMachineModal}
+        onClose={() => setShowTimeMachineModal(false)}
+      />
     </div>
     </MotionConfig>
+    </LazyMotion>
   );
 }
 

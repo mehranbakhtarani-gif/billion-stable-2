@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
+  Camera,
   Clock,
   GitCompareArrows,
   HardDrive,
@@ -16,11 +17,27 @@ import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
 import type { SyncConflictDefaultMode } from '../lib/syncConflictResolver';
 import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
 import { Z_LAYER } from '../lib/zIndex';
+import mehranDefaultAvatar from '../assets/images/avatar_finance_director_1795265732394.jpg';
+import ehsanDefaultAvatar from '../assets/images/avatar_ehsan_partner.jpg';
+
+const EHSAN_AVATAR_STORAGE_KEY = 'billion_mesh_ehsan_avatar_v1';
+
+function readSavedEhsanAvatar(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  try {
+    const raw = window.localStorage.getItem(EHSAN_AVATAR_STORAGE_KEY);
+    if (raw && raw.startsWith('data:image/')) return raw;
+  } catch {
+    // ignore storage access issues
+  }
+  return undefined;
+}
 
 interface HeaderMeshStatusWidgetProps {
   localMesh: LocalFirstMeshController;
   isOnline: boolean;
   deviceLabel: string;
+  mehranProfilePhoto?: string;
   combinedPendingQueueCount: number;
   conflictDefaultMode: SyncConflictDefaultMode;
   onUpdateConflictMode: (mode: SyncConflictDefaultMode) => void;
@@ -46,6 +63,28 @@ interface DeviceRosterRow {
   statusText: string;
   lastSyncIso: string | null;
   lastSeenIso: string | null;
+}
+
+type MeshOwnerRole = 'laptop' | 'mehran' | 'ehsan';
+
+function getDeviceOwnerMeta(device: MeshDeviceProfile): {
+  role: MeshOwnerRole;
+  ownerName: string;
+} {
+  if (device.deviceType === 'laptop') {
+    return { role: 'laptop', ownerName: 'لپ‌تاپ' };
+  }
+  if (device.peerId.includes('phone2') || device.shortLabel.includes('احسان')) {
+    return { role: 'ehsan', ownerName: 'احسان' };
+  }
+  return { role: 'mehran', ownerName: 'مهران' };
+}
+
+function toVisualNodeState(state: DeviceLiveVisualState): 'online' | 'syncing' | 'connecting' | 'offline' {
+  if (state === 'syncing') return 'syncing';
+  if (state === 'connecting') return 'connecting';
+  if (state === 'self-online' || state === 'connected') return 'online';
+  return 'offline';
 }
 
 function formatClockTimeFa(iso: string | null | undefined): string | null {
@@ -94,6 +133,7 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
     localMesh,
     isOnline,
     deviceLabel,
+    mehranProfilePhoto,
     combinedPendingQueueCount,
     conflictDefaultMode,
     onUpdateConflictMode,
@@ -108,6 +148,53 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
     onOpenQueueMonitor,
     onOpenAuditLog,
   }) => {
+    const [ehsanCustomPhoto, setEhsanCustomPhoto] = useState<string | undefined>(() =>
+      readSavedEhsanAvatar()
+    );
+    const ehsanPhotoInputRef = useRef<HTMLInputElement>(null);
+
+    const mehranAvatarSrc = mehranProfilePhoto || mehranDefaultAvatar;
+    const ehsanAvatarSrc = ehsanCustomPhoto || ehsanDefaultAvatar;
+
+    const getOwnerAvatarSrc = (role: MeshOwnerRole): string | null => {
+      if (role === 'mehran') return mehranAvatarSrc;
+      if (role === 'ehsan') return ehsanAvatarSrc;
+      return null;
+    };
+
+    const handleEhsanPhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = typeof reader.result === 'string' ? reader.result : '';
+        if (!result) return;
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 128;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+          setEhsanCustomPhoto(compressed);
+          try {
+            window.localStorage.setItem(EHSAN_AVATAR_STORAGE_KEY, compressed);
+          } catch {
+            // ignore storage quota errors
+          }
+        };
+        img.src = result;
+      };
+      reader.readAsDataURL(file);
+    };
+
     const {
       selectedPeerId,
       selectedDeviceProfile,
@@ -251,20 +338,6 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
       return `${devicesSummary} — ${syncSummary}`;
     }, [roster, latestOverallSyncIso]);
 
-    const buttonToneClass =
-      syncState === 'syncing'
-        ? 'apex-chip-active shadow-sm'
-        : !isOnline
-          ? 'text-amber-700 dark:text-amber-300 bg-amber-500/12 border-amber-400/35 hover:bg-amber-500/18'
-          : 'apex-p2p-pill-online text-emerald-700 dark:text-[#6EE7B7] bg-emerald-500/12 dark:bg-emerald-500/[0.14] border-emerald-500/30 dark:border-emerald-400/35 hover:bg-emerald-500/18 shadow-[0_0_18px_-6px_rgba(52,211,153,0.52)]';
-
-    const compactPillLabel =
-      syncState === 'syncing'
-        ? 'در حال همگام‌سازی...'
-        : !isOnline
-          ? 'حالت آفلاین'
-          : 'همگام‌سازی P2P فعال';
-
     const getDeviceDotClass = (state: DeviceLiveVisualState) => {
       switch (state) {
         case 'self-online':
@@ -297,7 +370,16 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
 
     return (
       <div className="relative shrink-0">
-        {/* Spatial Obsidian Glowing Emerald P2P Status Capsule (Desktop + Mobile) */}
+        <input
+          ref={ehsanPhotoInputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleEhsanPhotoChange}
+          className="sr-only"
+          aria-label="تغییر عکس پروفایل احسان"
+        />
+
+        {/* Modern Borderless Frosted-Glass 3-Device Live Mesh Capsule (Laptop + Mehran Photo + Ehsan Photo) */}
         <button
           type="button"
           data-p2p-sync-status={syncState}
@@ -305,29 +387,93 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
           title={statusTooltip}
           aria-label={`وضعیت زنده ۳ دستگاه: ${statusLabel}`}
           aria-expanded={open}
-          className={`relative h-7 sm:h-8 px-2 sm:px-3 inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full border text-[10px] sm:text-[11px] font-bold transition-all cursor-pointer shrink-0 whitespace-nowrap ${buttonToneClass}`}
+          className="apex-mesh-live-pill apex-interactive-control relative h-8 sm:h-[34px] px-2.5 sm:px-3 inline-flex items-center justify-center gap-2 rounded-full text-[10.5px] sm:text-[11px] font-semibold cursor-pointer shrink-0 whitespace-nowrap"
         >
-          <span className="inline-flex items-center shrink-0" aria-hidden="true">
-            {syncState === 'syncing' ? (
-              <RefreshCw className="apex-icon-accent w-3.5 h-3.5 animate-spin" />
-            ) : !isOnline ? (
-              <WifiOff className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            ) : (
-              <RefreshCw className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
-            )}
+          {/* Slot 1: Clean Floating 3-Device Live Cluster with Circular Profile Photo Badges */}
+          <span className="inline-flex items-center gap-1.5 shrink-0" aria-hidden="true">
+            {roster.map((item, idx) => {
+              const Icon = item.device.deviceType === 'laptop' ? Laptop : Smartphone;
+              const ownerMeta = getDeviceOwnerMeta(item.device);
+              const avatarSrc = getOwnerAvatarSrc(ownerMeta.role);
+              const nodeVisualState = toVisualNodeState(item.state);
+              const isLit = nodeVisualState === 'online' || nodeVisualState === 'syncing';
+              const isConnecting = nodeVisualState === 'connecting';
+              const nextItem = roster[idx + 1];
+              const nextLit = nextItem
+                ? toVisualNodeState(nextItem.state) === 'online' ||
+                  toVisualNodeState(nextItem.state) === 'syncing'
+                : false;
+              const linkActive =
+                isOnline &&
+                (syncState === 'syncing' ||
+                  (isLit && nextLit) ||
+                  (onlineDeviceCount >= 2 && (isLit || nextLit)));
+
+              return (
+                <React.Fragment key={item.device.peerId}>
+                  <span
+                    data-device-state={nodeVisualState}
+                    data-owner={ownerMeta.role}
+                    data-self={item.isSelf ? 'true' : 'false'}
+                    title={`${item.device.shortLabel}: ${item.statusText}`}
+                    className="apex-mesh-device w-[22px] h-[22px] sm:w-[24px] sm:h-[24px]"
+                  >
+                    {(isLit || isConnecting) && <span className="apex-mesh-device-glow" />}
+                    <Icon
+                      className="relative z-10 w-[15px] h-[15px] sm:w-[16px] sm:h-[16px] shrink-0"
+                      strokeWidth={isLit ? 2.15 : 1.75}
+                    />
+
+                    {/* Subtle Living Presence Dot (Top-Start Corner, Only Pulses When Active) */}
+                    {(isLit || isConnecting) && (
+                      <span className="absolute -top-0.5 -start-0.5 z-20 flex h-[6px] w-[6px] items-center justify-center">
+                        <span
+                          data-state={nodeVisualState}
+                          className="apex-mesh-dot-ping absolute inline-flex h-full w-full rounded-full"
+                        />
+                        <span
+                          data-state={nodeVisualState}
+                          className="apex-mesh-dot-core relative inline-flex h-[5px] w-[5px] rounded-full"
+                        />
+                      </span>
+                    )}
+
+                    {/* Circular Profile Photo Mini-Badge on Mehran's & Ehsan's Phones */}
+                    {avatarSrc && (
+                      <span className="apex-mesh-avatar-badge z-20">
+                        <img
+                          src={avatarSrc}
+                          alt={ownerMeta.ownerName}
+                          className="w-full h-full object-cover"
+                        />
+                      </span>
+                    )}
+                  </span>
+
+                  {/* Sleek Hairline Animated Bridge Between Adjacent Devices */}
+                  {idx < roster.length - 1 && (
+                    <span
+                      data-active={linkActive ? 'true' : 'false'}
+                      data-syncing={syncState === 'syncing' ? 'true' : 'false'}
+                      className="apex-mesh-link hidden sm:inline-block"
+                    >
+                      {linkActive && <span className="apex-mesh-link-spark" />}
+                    </span>
+                  )}
+                </React.Fragment>
+              );
+            })}
           </span>
 
-          <span className="leading-none">{compactPillLabel}</span>
-
           {latestClockShort && syncState !== 'syncing' && (
-            <span className="hidden 2xl:inline text-[10px] font-code tabular-nums opacity-75">
-              · {latestClockShort}
+            <span className="hidden 2xl:inline text-[10px] font-code tabular-nums opacity-65 ps-1">
+              {latestClockShort}
             </span>
           )}
 
           {/* Pending Offline Queue Badge */}
           {combinedPendingQueueCount > 0 && (
-            <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold font-code tabular-nums flex items-center justify-center shadow-xs">
+            <span className="absolute -top-1 -start-1 min-w-[16px] h-[16px] px-1 rounded-full bg-amber-500 text-white text-[9px] font-bold font-code tabular-nums flex items-center justify-center shadow-xs">
               {toPersianDigits(combinedPendingQueueCount)}
             </span>
           )}
@@ -390,6 +536,10 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
               <div className="divide-y divide-slate-200/70 dark:divide-white/[0.06]">
                 {roster.map((item) => {
                   const Icon = item.device.deviceType === 'laptop' ? Laptop : Smartphone;
+                  const ownerMeta = getDeviceOwnerMeta(item.device);
+                  const avatarSrc = getOwnerAvatarSrc(ownerMeta.role);
+                  const nodeVisualState = toVisualNodeState(item.state);
+                  const isLit = nodeVisualState === 'online' || nodeVisualState === 'syncing';
                   const timeLabel = item.isSelf
                     ? selectedDeviceProfile
                       ? isOnline && meshSelfOnline
@@ -410,11 +560,32 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="relative w-8 h-8 rounded-lg bg-slate-100/90 dark:bg-white/[0.05] flex items-center justify-center shrink-0">
-                          <Icon className={`w-4 h-4 ${getDeviceIconClass(item.state)}`} />
-                          <span
-                            className={`absolute -bottom-0.5 -left-0.5 w-2 h-2 rounded-full ring-2 ring-white dark:ring-slate-900 ${getDeviceDotClass(item.state)}`}
-                          />
+                        <span
+                          data-device-state={nodeVisualState}
+                          data-owner={ownerMeta.role}
+                          className="apex-mesh-device w-9 h-9 rounded-xl bg-slate-100/85 dark:bg-white/[0.05] shrink-0"
+                        >
+                          {isLit && <span className="apex-mesh-device-glow" />}
+                          <Icon className={`relative z-10 w-4 h-4 ${getDeviceIconClass(item.state)}`} />
+                          <span className="absolute -top-0.5 -start-0.5 z-20 flex w-2.5 h-2.5 items-center justify-center">
+                            {isLit && (
+                              <span
+                                className={`apex-mesh-dot-ping absolute inline-flex h-full w-full rounded-full ${getDeviceDotClass(item.state)}`}
+                              />
+                            )}
+                            <span
+                              className={`relative inline-flex w-2 h-2 rounded-full ring-2 ring-white dark:ring-slate-900 ${getDeviceDotClass(item.state)}`}
+                            />
+                          </span>
+                          {avatarSrc && (
+                            <span className="apex-mesh-avatar-badge z-20 w-4 h-4">
+                              <img
+                                src={avatarSrc}
+                                alt={ownerMeta.ownerName}
+                                className="w-full h-full object-cover"
+                              />
+                            </span>
+                          )}
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 min-w-0">
@@ -425,6 +596,18 @@ export const HeaderMeshStatusWidget: React.FC<HeaderMeshStatusWidgetProps> = Rea
                               <span className="text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 shrink-0">
                                 (این دستگاه)
                               </span>
+                            )}
+                            {ownerMeta.role === 'ehsan' && (
+                              <button
+                                type="button"
+                                onClick={() => ehsanPhotoInputRef.current?.click()}
+                                title="تغییر عکس پروفایل احسان"
+                                aria-label="تغییر عکس پروفایل احسان"
+                                className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[9.5px] font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+                              >
+                                <Camera className="w-2.5 h-2.5" />
+                                <span>عکس</span>
+                              </button>
                             )}
                           </div>
                           <div

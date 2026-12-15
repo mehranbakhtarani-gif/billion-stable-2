@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import { BookOpen, CheckCircle2, Clock, ExternalLink, Wallet } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { formatMoney, toPersianDigits } from '../shared/format';
@@ -62,13 +63,13 @@ export const AccountQuickPeek: React.FC<AccountQuickPeekProps> = ({
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 4, scale: 0.98 }}
+          <m.div
+            initial={{ opacity: 0, y: 6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 3, scale: 0.98 }}
-            transition={{ duration: 0.13 }}
+            exit={{ opacity: 0, y: 4, scale: 0.96, transition: { duration: 0.12 } }}
+            transition={GLOBAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-72 rounded-2xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200"
+            className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-72 rounded-2xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200 will-change-transform"
           >
             <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-white/[0.08]">
               <div className="min-w-0">
@@ -127,7 +128,7 @@ export const AccountQuickPeek: React.FC<AccountQuickPeekProps> = ({
                 <ExternalLink className="w-3 h-3" />
               </button>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </span>
@@ -189,13 +190,13 @@ export const VoucherQuickPeek: React.FC<VoucherQuickPeekProps> = ({
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 4, scale: 0.98 }}
+          <m.div
+            initial={{ opacity: 0, y: 6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 3, scale: 0.98 }}
-            transition={{ duration: 0.13 }}
+            exit={{ opacity: 0, y: 4, scale: 0.96, transition: { duration: 0.12 } }}
+            transition={GLOBAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-80 rounded-2xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200"
+            className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-80 rounded-2xl p-3 text-right font-sans font-normal text-slate-700 dark:text-slate-200 will-change-transform"
           >
             <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-100 dark:border-white/[0.08]">
               <div className="min-w-0">
@@ -271,7 +272,7 @@ export const VoucherQuickPeek: React.FC<VoucherQuickPeekProps> = ({
                 <ExternalLink className="w-3 h-3" />
               </button>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </span>

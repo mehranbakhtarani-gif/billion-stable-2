@@ -61,7 +61,7 @@ import { PriceListBuilderModal } from './PriceListBuilderModal';
 import { SmartReorderDashboard } from './SmartReorderDashboard';
 import { TableFocusWrapper } from './TableFocusWrapper';
 import { usePinnedRows } from '../hooks/usePinnedRows';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -1140,10 +1140,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 }`}
               >
                 {warehouseFilter === 'all' && (
-                  <motion.span
+                  <m.span
                     layoutId="inventory-warehouse-active-bg"
                     transition={FILTER_PILL_SPRING}
-                    className="apex-seg-lens absolute inset-0 rounded-xl"
+                    className="apex-seg-lens absolute inset-0 rounded-xl will-change-transform"
                   />
                 )}
                 <span className="apex-seg-label relative z-10">همه انبارها</span>
@@ -1162,10 +1162,10 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                     }`}
                   >
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="inventory-warehouse-active-bg"
                         transition={FILTER_PILL_SPRING}
-                        className="apex-seg-lens absolute inset-0 rounded-xl"
+                        className="apex-seg-lens absolute inset-0 rounded-xl will-change-transform"
                       />
                     )}
                     <span className="apex-seg-label relative z-10">{w}</span>
@@ -2599,7 +2599,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
       {/* Bulk Price Update Modal */}
       <AnimatePresence>
         {showPriceModal && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -2610,7 +2610,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             aria-label="تغییر گروهی نرخ کالاها"
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
-            <motion.form
+            <m.form
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
@@ -2625,7 +2625,7 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 );
                 setShowPriceModal(false);
               }}
-              className="apex-glass-popover w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl"
+              className="apex-glass-popover w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl will-change-transform"
             >
             <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -2683,15 +2683,15 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 اعمال تغییر نرخ گروهی
               </button>
             </div>
-            </motion.form>
-          </motion.div>
+            </m.form>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Authentic Holoo 4-Section Weighted-Average Kardex Modal */}
       <AnimatePresence>
         {showFullKardexModal && selectedProduct && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -2702,13 +2702,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             aria-label="کاردکس ۴بخشی کالا"
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
           >
-            <motion.div
+            <m.div
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="apex-glass-popover w-full max-w-6xl max-h-[92dvh] overflow-y-auto rounded-2xl shadow-2xl text-xs print-container"
+              className="apex-glass-popover w-full max-w-6xl max-h-[92dvh] overflow-y-auto rounded-2xl shadow-2xl text-xs print-container will-change-transform"
             >
             <div className="px-5 py-4 bg-slate-50/90 dark:bg-white/[0.03] border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -2854,15 +2854,15 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 </tbody>
               </table>
             </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Holoo Apex 9.6 Bulk Excel / CSV Product Import Modal */}
       <AnimatePresence>
         {showImportModal && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -2873,13 +2873,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             aria-label="ورود گروهی کالا از اکسل"
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
-            <motion.div
+            <m.div
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="apex-glass-popover w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl"
+              className="apex-glass-popover w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl will-change-transform"
             >
             <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
@@ -3016,15 +3016,15 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 </button>
               </div>
             </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Holoo Apex 9.6 Printable Barcode Label Modal */}
       <AnimatePresence>
         {barcodeProduct && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -3035,13 +3035,13 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
             aria-label="طراحی و چاپ لیبل بارکد"
             className="fixed inset-0 z-[80] flex items-center justify-center bg-[#04070E]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
-            <motion.div
+            <m.div
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="apex-glass-popover w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl print-container"
+              className="apex-glass-popover w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl p-5 space-y-4 text-xs shadow-2xl print-container will-change-transform"
             >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] pb-3 no-print">
               <div className="flex items-center gap-2">
@@ -3131,16 +3131,14 @@ export const InventoryView: React.FC<{ initialIntent?: string; clearIntent?: () 
                 </div>
               );
             })()}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
-      {showPriceListBuilder && (
-        <PriceListBuilderModal
-          open={showPriceListBuilder}
-          onClose={() => setShowPriceListBuilder(false)}
-        />
-      )}
+      <PriceListBuilderModal
+        open={showPriceListBuilder}
+        onClose={() => setShowPriceListBuilder(false)}
+      />
     </div>
   );
 };

@@ -1,8 +1,9 @@
 import React from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { AlertTriangle, Eye } from 'lucide-react';
 import { CurrencyUnit } from '../types/accounting';
 import { DuplicateMatchItem } from '../lib/duplicateDetector';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import { formatMoney, toPersianDigits } from '../shared/format';
 
 interface DuplicateWarningBannerProps {
@@ -21,13 +22,13 @@ export const DuplicateWarningBanner: React.FC<DuplicateWarningBannerProps> = ({
   return (
     <AnimatePresence>
       {matches.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.16 }}
+        <m.div
+          initial={{ opacity: 0, y: -6, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -4, scale: 0.98 }}
+          transition={GLOBAL_SPRING_TRANSITION}
           role="alert"
-          className="rounded-xl border border-amber-300/80 dark:border-amber-800/80 bg-amber-50/75 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs space-y-2"
+          className="rounded-xl border border-amber-300/80 dark:border-amber-800/80 bg-amber-50/75 dark:bg-amber-950/30 px-3.5 py-2.5 text-xs space-y-2 will-change-transform"
         >
           <div className="flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
@@ -77,7 +78,7 @@ export const DuplicateWarningBanner: React.FC<DuplicateWarningBannerProps> = ({
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
 import {
   Check,
   CheckCircle2,
@@ -176,7 +176,7 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
         : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-600/25';
 
   return (
-    <motion.button
+    <m.button
       ref={btnRef}
       layout
       type="button"
@@ -191,13 +191,27 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
           : phase === 'morph_spinner'
             ? { scaleX: 0.96, scaleY: 1.04, y: 0 }
             : phase === 'peak_end'
-              ? { scale: [1, 1.09, 0.97, 1.02, 1], y: 0 }
+              ? {
+                  scale: [1, 1.09, 0.97, 1.02, 1],
+                  y: 0,
+                  transition: {
+                    scale: { type: 'tween', duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+                    y: ANTICIPATION_SPRING,
+                  },
+                }
               : phase === 'canceled'
-                ? { x: [0, -6, 6, -3, 3, 0], scale: 0.97 }
+                ? {
+                    x: [0, -6, 6, -3, 3, 0],
+                    scale: 0.97,
+                    transition: {
+                      x: { type: 'tween', duration: 0.36, ease: 'easeInOut' },
+                      scale: ANTICIPATION_SPRING,
+                    },
+                  }
                 : { scaleX: 1, scaleY: 1, scale: 1, y: 0, x: 0 }
       }
       transition={ANTICIPATION_SPRING}
-      className={`relative min-h-[44px] inline-flex items-center justify-center gap-2 font-bold text-xs select-none cursor-pointer overflow-hidden disabled:opacity-50 ${
+      className={`relative min-h-[44px] inline-flex items-center justify-center gap-2 font-bold text-xs select-none cursor-pointer overflow-hidden will-change-transform disabled:opacity-50 ${
         phase === 'morph_spinner'
           ? 'w-11 h-11 px-0 rounded-full'
           : 'px-5 py-2.5 rounded-xl'
@@ -211,7 +225,7 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
     >
       <AnimatePresence mode="popLayout" initial={false}>
         {phase === 'morph_spinner' ? (
-          <motion.span
+          <m.span
             key="spinner"
             initial={{ opacity: 0, scale: 0.5, rotate: -90 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -221,9 +235,9 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
             title="برای لغو کلیک کنید"
           >
             <Loader2 className="w-5 h-5 animate-spin" />
-          </motion.span>
+          </m.span>
         ) : phase === 'labour' && loadingSteps && loadingSteps.length > 0 ? (
-          <motion.span
+          <m.span
             key={`labour-${stepIdx}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -233,9 +247,9 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
           >
             <Loader2 className="w-4 h-4 animate-spin shrink-0" />
             <span>{loadingSteps[stepIdx]}</span>
-          </motion.span>
+          </m.span>
         ) : phase === 'peak_end' ? (
-          <motion.span
+          <m.span
             key="peak-end"
             initial={{ opacity: 0, scale: 0.7 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -245,9 +259,9 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{successLabel}</span>
-          </motion.span>
+          </m.span>
         ) : phase === 'canceled' ? (
-          <motion.span
+          <m.span
             key="canceled"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -256,9 +270,9 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
           >
             <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>لغو شد (انصراف حین حرکت)</span>
-          </motion.span>
+          </m.span>
         ) : (
-          <motion.span
+          <m.span
             key="idle"
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -268,10 +282,10 @@ export const MorphActionButton: React.FC<MorphActionButtonProps> = ({
           >
             {icon || <CheckCircle2 className="w-4 h-4 shrink-0" />}
             <span>{label}</span>
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
-    </motion.button>
+    </m.button>
   );
 };
 
@@ -339,7 +353,7 @@ export const FlyToTargetOverlay: React.FC = () => {
                   : 'bg-indigo-600 border-indigo-400 text-white shadow-indigo-600/40';
 
           return (
-            <motion.div
+            <m.div
               key={t.id}
               initial={{
                 opacity: 0,
@@ -356,10 +370,11 @@ export const FlyToTargetOverlay: React.FC = () => {
                 scaleY: [0.86, 1.08, 0.92, 0.45],
               }}
               transition={{
+                type: 'tween',
                 duration: 0.56,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className={`fixed top-0 left-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-bold shadow-xl ${toneBg}`}
+              className={`fixed top-0 left-0 will-change-transform inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[11px] font-bold shadow-xl ${toneBg}`}
             >
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span className="whitespace-nowrap">{t.label}</span>
@@ -368,7 +383,7 @@ export const FlyToTargetOverlay: React.FC = () => {
                   ({t.sublabel})
                 </span>
               )}
-            </motion.div>
+            </m.div>
           );
         })}
       </AnimatePresence>
@@ -412,19 +427,19 @@ export const UxMotionPrinciplesLabModal: React.FC<{
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           dir="rtl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
-          className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-5 bg-[#060911]/75 backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-5 bg-[#060911]/75 backdrop-blur-md no-print"
           role="dialog"
           aria-modal="true"
           aria-label="آزمایشگاه و موتور ۱۹ اصل روانشناسی حرکت و تعامل"
         >
-          <motion.div
+          <m.div
             initial={MODAL_DIALOG_INITIAL}
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
@@ -441,7 +456,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
             style={{
               transformOrigin: `${lastOrigin.x}px ${lastOrigin.y}px`,
             }}
-            className="w-full max-w-5xl max-h-[90dvh] flex flex-col rounded-2xl apex-bento-glass shadow-2xl overflow-hidden text-right"
+            className="w-full max-w-5xl max-h-[90dvh] flex flex-col rounded-2xl apex-bento-glass will-change-transform shadow-2xl overflow-hidden text-right"
           >
             {/* Drag handle for Fling & Rubber-banding */}
             <div
@@ -556,7 +571,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                       ))}
                     </div>
                   ) : (
-                    <motion.div
+                    <m.div
                       key={staggerKey}
                       initial="hidden"
                       animate="visible"
@@ -574,7 +589,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                         '۲. حواله انبار مرکزی شادآباد — ۴۵۰ کیلوگرم',
                         '۳. چک صیادی بانک ملت — سررسید ۱۵ فروردین',
                       ].map((row) => (
-                        <motion.div
+                        <m.div
                           key={row}
                           variants={{
                             hidden: { opacity: 0, y: 10, scale: 0.97 },
@@ -582,15 +597,15 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                               opacity: 1,
                               y: 0,
                               scale: 1,
-                              transition: { type: 'spring', stiffness: 420, damping: 26 },
+                              transition: MODAL_SPRING_TRANSITION,
                             },
                           }}
                           className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.08] text-[11px] font-medium"
                         >
                           {row}
-                        </motion.div>
+                        </m.div>
                       ))}
-                    </motion.div>
+                    </m.div>
                   )}
                 </div>
 
@@ -602,7 +617,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                     </span>
                     <span className="text-[10px] text-slate-500">فشردگی و جهش</span>
                   </div>
-                  <motion.div
+                  <m.div
                     variants={EXAGGERATED_POP_VARIANTS}
                     animate={exaggerationMode}
                     onAnimationComplete={() => setExaggerationMode('idle')}
@@ -620,7 +635,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                       : exaggerationMode === 'shake'
                         ? '⚠️ خطا: جمع بدهکار و بستانکار برابر نیست!'
                         : 'روی من کلیک کنید یا دکمه‌های زیر را بزنید'}
-                  </motion.div>
+                  </m.div>
                   <div className="grid grid-cols-2 gap-1.5">
                     <button
                       type="button"
@@ -675,9 +690,9 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                             }`}
                           >
                             {active && (
-                              <motion.span
+                              <m.span
                                 layoutId="lab-shared-pill"
-                                transition={{ type: 'spring', stiffness: 460, damping: 30 }}
+                                transition={MODAL_SPRING_TRANSITION}
                                 className="apex-seg-lens absolute inset-0 rounded-lg -z-10"
                               />
                             )}
@@ -784,7 +799,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                       desc: 'یک ضربه سریع (Flick) حتی با جابه‌جایی کم، سرعت را تشخیص داده و کارت یا کشو را می‌بندد.',
                     },
                   ].map((card, i) => (
-                    <motion.div
+                    <m.div
                       key={card.title}
                       drag="x"
                       dragConstraints={{ left: 0, right: 0 }}
@@ -807,7 +822,7 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                         {card.desc}
                       </p>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
                 {flingDismissed && (
@@ -833,8 +848,8 @@ export const UxMotionPrinciplesLabModal: React.FC<{
                 بستن
               </button>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body

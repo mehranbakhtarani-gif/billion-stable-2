@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { ChevronDown, CornerDownLeft, Filter, Mic, Search, Sparkles, Square, X } from 'lucide-react';
 import {
   fuzzyScoreFields,
@@ -231,7 +231,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
         <div className="flex items-center gap-1 shrink-0">
           <AnimatePresence mode="popLayout" initial={false}>
             {showCounter && (
-              <motion.span
+              <m.span
                 key="fuzzy-match-counter"
                 layout={!prefersReducedMotion}
                 initial={prefersReducedMotion ? { opacity: 1 } : FILTER_CHIP_INITIAL}
@@ -241,7 +241,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
                 className="font-code tabular-nums text-[10px] font-semibold px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800 whitespace-nowrap"
               >
                 {toPersianDigits(matchedCount)} / {toPersianDigits(totalCount)}
-              </motion.span>
+              </m.span>
             )}
           </AnimatePresence>
           <button
@@ -271,7 +271,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
           </button>
           <AnimatePresence mode="wait" initial={false}>
             {query ? (
-              <motion.button
+              <m.button
                 key="fuzzy-clear-btn"
                 type="button"
                 tabIndex={-1}
@@ -288,9 +288,9 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
                 aria-label="پاک کردن فیلتر"
               >
                 <X className="w-3.5 h-3.5" />
-              </motion.button>
+              </m.button>
             ) : (
-              <motion.button
+              <m.button
                 key="fuzzy-chevron-btn"
                 type="button"
                 tabIndex={-1}
@@ -305,14 +305,14 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
                 className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label="باز کردن پیشنهادها"
               >
-                <motion.span
+                <m.span
                   animate={{ rotate: open ? 180 : 0 }}
                   transition={prefersReducedMotion ? { duration: 0.01 } : SEARCH_DROPDOWN_SPRING}
                   className="inline-flex items-center justify-center"
                 >
                   <ChevronDown className="w-3.5 h-3.5" />
-                </motion.span>
-              </motion.button>
+                </m.span>
+              </m.button>
             )}
           </AnimatePresence>
         </div>
@@ -326,7 +326,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
       {/* Live Fuzzy Suggestions Dropdown */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="fuzzy-suggestions-dropdown"
             initial={prefersReducedMotion ? { opacity: 1 } : SEARCH_DROPDOWN_INITIAL}
             animate={SEARCH_DROPDOWN_ANIMATE}
@@ -455,7 +455,7 @@ export const FuzzyTableSearch: React.FC<FuzzyTableSearchProps> = ({
               <span>Shift+Enter فیلتر</span>
             </span>
           </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

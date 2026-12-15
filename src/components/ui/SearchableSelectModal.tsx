@@ -1,7 +1,14 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import { toPersianDigits } from '../../shared/format';
+import {
+  MODAL_BACKDROP_TRANSITION,
+  MODAL_DIALOG_ANIMATE,
+  MODAL_DIALOG_EXIT,
+  MODAL_DIALOG_INITIAL,
+  MODAL_SPRING_TRANSITION,
+} from '../../lib/modalMotion';
 
 export interface SelectOption {
   value: string;
@@ -49,31 +56,31 @@ export const SearchableSelectModal: React.FC<SearchableSelectModalProps> = ({
     );
   }, [options, query]);
 
-  if (!open) return null;
-
   return (
     <AnimatePresence>
-      <motion.div
-        key="searchable-select-backdrop"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#04070E]/75 backdrop-blur-md no-print"
-        onClick={onClose}
-      >
-        <motion.div
-          key="searchable-select-dialog"
-          role="dialog"
-          aria-modal="true"
-          aria-label={title}
-          initial={{ opacity: 0, scale: 0.95, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 12 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-          onClick={(e) => e.stopPropagation()}
-          className="apex-glass-popover w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
-          dir="rtl"
+      {open && (
+        <m.div
+          key="searchable-select-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={MODAL_BACKDROP_TRANSITION}
+          className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#04070E]/75 backdrop-blur-md no-print"
+          onClick={onClose}
         >
+          <m.div
+            key="searchable-select-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            initial={MODAL_DIALOG_INITIAL}
+            animate={MODAL_DIALOG_ANIMATE}
+            exit={MODAL_DIALOG_EXIT}
+            transition={MODAL_SPRING_TRANSITION}
+            onClick={(e) => e.stopPropagation()}
+            className="apex-glass-popover will-change-transform w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
+            dir="rtl"
+          >
           {/* Header */}
           <div className="px-5 py-4 border-b border-slate-200/75 dark:border-white/[0.08] flex items-center justify-between bg-slate-50/75 dark:bg-white/[0.025]">
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
@@ -164,8 +171,9 @@ export const SearchableSelectModal: React.FC<SearchableSelectModalProps> = ({
               تایید و بستن
             </button>
           </div>
-        </motion.div>
-      </motion.div>
+          </m.div>
+        </m.div>
+      )}
     </AnimatePresence>
   );
 };

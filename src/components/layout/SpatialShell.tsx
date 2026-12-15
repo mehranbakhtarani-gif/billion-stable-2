@@ -1,5 +1,6 @@
 import React from 'react';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 import {
   Bell,
   Calculator,
@@ -166,17 +167,17 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
           : 'transition-[width,min-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
       } no-print overflow-visible`}
     >
-      {/* Top Iridescent Specular Hairline */}
+      {/* Top Iridescent Specular Hairline (Identical DOM across all 3 themes, skinned via tokens.css) */}
       <div
         aria-hidden="true"
-        className="apex-sidebar-specular pointer-events-none absolute inset-x-4 top-0 h-[1px] hidden dark:block bg-gradient-to-l from-transparent via-[#22D3EE]/60 to-transparent rounded-full"
+        className="apex-sidebar-specular pointer-events-none absolute inset-x-4 top-0 h-[1px] block rounded-full"
       />
       <div
         aria-hidden="true"
-        className="apex-sidebar-aura-glow pointer-events-none absolute inset-x-0 top-0 h-36 rounded-t-[20px] hidden dark:block bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.12),rgba(129,140,248,0.06)_48%,transparent_72%)]"
+        className="apex-sidebar-aura-glow pointer-events-none absolute inset-x-0 top-0 h-36 rounded-t-[20px] block"
       />
 
-      {/* Interactive Resize Handle on Left Edge (RTL) */}
+      {/* Interactive Resize Handle on Inline-End Edge (Left in RTL) */}
       {!isSideRailCollapsed && !isOverlaySidebarViewport && (
         <div
           role="separator"
@@ -185,20 +186,20 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
           title="کشیدن برای تغییر عرض منوی کناری (دوبار کلیک برای بازنشانی)"
           onPointerDown={onResizeStart}
           onDoubleClick={onResetSidebarWidth}
-          className={`apex-pane-resizer absolute top-4 bottom-4 left-0 w-1.5 z-[30] ${
+          className={`apex-pane-resizer absolute top-4 bottom-4 end-0 w-1.5 z-[30] ${
             isResizingSidebar ? 'is-resizing' : ''
           }`}
         />
       )}
 
-      {/* Subtle Collapse Trigger (Hover-Revealed on Top-Left of Sidebar, Zero Duplicated Brand Header) */}
+      {/* Subtle Collapse Trigger (Hover-Revealed on Top-End of Sidebar, Zero Duplicated Brand Header) */}
       {!isSideRailCollapsed && (
         <button
           type="button"
           onClick={onToggleSidebarMode}
           title={`جمع‌کردن سایدبار به حالت فقط آیکون (Alt+B) · سال مالی ${toPersianDigits(fiscalYear)}`}
           aria-label="تبدیل سایدبار به حالت فقط آیکون"
-          className="absolute top-2.5 left-2.5 z-20 h-6 w-6 rounded-lg flex items-center justify-center text-slate-400/70 hover:text-cyan-700 dark:hover:text-[#67E8F9] hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.07] opacity-0 hover:opacity-100 focus-visible:opacity-100 transition-all cursor-pointer"
+          className="apex-interactive-control absolute top-2.5 end-2.5 z-20 h-6 w-6 rounded-lg flex items-center justify-center text-slate-400/70 hover:text-cyan-700 dark:hover:text-[#67E8F9] hover:bg-slate-900/[0.05] dark:hover:bg-white/[0.07] opacity-0 hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
         >
           <PanelRightClose className="w-3.5 h-3.5" />
         </button>
@@ -286,27 +287,27 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                           }`}
                         >
                           {active && (
-                            <motion.div
+                            <m.div
                               layoutId="slimRailActiveNav"
-                              transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.75 }}
-                              className="apex-nav-active-pill absolute inset-0 rounded-xl bg-cyan-500/12 dark:bg-cyan-400/12 border border-cyan-500/35 dark:border-cyan-400/30 shadow-[0_0_16px_rgba(34,211,238,0.22)]"
+                              transition={GLOBAL_SPRING_TRANSITION}
+                              className="apex-nav-active-pill absolute inset-0 rounded-xl bg-cyan-500/12 dark:bg-cyan-400/12 border border-cyan-500/35 dark:border-cyan-400/30 shadow-[0_0_16px_rgba(34,211,238,0.22)] will-change-transform"
                             >
                               <span
                                 aria-hidden="true"
-                                className="apex-nav-active-bar absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-gradient-to-b from-[#22D3EE] to-[#818CF8] shadow-[0_0_8px_rgba(34,211,238,0.9)]"
+                                className="apex-nav-active-bar absolute start-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-e-full"
                               />
-                            </motion.div>
+                            </m.div>
                           )}
                           <Icon className="w-[16px] h-[16px] relative z-10" />
                           {badge > 0 && (
-                            <span className="apex-nav-active-badge absolute -top-0.5 -left-0.5 z-20 min-w-[15px] h-[15px] px-1 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-code text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">
+                            <span className="apex-nav-active-badge absolute -top-0.5 -end-0.5 z-20 min-w-[15px] h-[15px] px-1 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-code text-[9px] font-bold flex items-center justify-center leading-none shadow-sm">
                               {toPersianDigits(badge)}
                             </span>
                           )}
                           {badge === 0 && item.dotAccent && (
                             <span
                               aria-hidden="true"
-                              className="apex-nav-dot absolute top-1.5 left-1.5 z-20 w-1.5 h-1.5 rounded-full bg-[#22D3EE]"
+                              className="apex-nav-dot absolute top-1.5 end-1.5 z-20 w-1.5 h-1.5 rounded-full bg-[#22D3EE]"
                             />
                           )}
                         </button>
@@ -331,14 +332,14 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                 const primaryItem = group.items[0];
 
                 return (
-                  <div key={group.id} className="space-y-0.5">
+                  <m.div key={group.id} layout="position" className="space-y-0.5">
                     <div className="group/sec relative flex items-center">
                       {isGroupActive && (
-                        <motion.span
+                        <m.span
                           layoutId="desktopActiveSectionEdge"
                           aria-hidden="true"
-                          transition={{ type: 'spring', stiffness: 360, damping: 30, mass: 0.75 }}
-                          className="apex-nav-active-bar pointer-events-none absolute -right-2.5 top-1/2 -translate-y-1/2 w-[3px] h-7 rounded-l-full bg-gradient-to-b from-[#67E8F9] via-[#22D3EE] to-[#38BDF8] shadow-[0_0_14px_2px_rgba(34,211,238,0.95)]"
+                          transition={GLOBAL_SPRING_TRANSITION}
+                          className="apex-nav-active-bar pointer-events-none absolute -start-2.5 top-1/2 -translate-y-1/2 w-[3px] h-7 rounded-e-full will-change-transform"
                         />
                       )}
                       <button
@@ -389,14 +390,21 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
 
                     <AnimatePresence initial={false}>
                       {isOpen && (
-                        <motion.div
+                        <m.div
                           id={`menu-group-${group.id}`}
                           key={`section-body-${group.id}`}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden ps-3 pe-1 space-y-0.5 pt-0.5 pb-1"
+                          layout="position"
+                          initial={{ opacity: 0, y: -8, scaleY: 0.92 }}
+                          animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                          exit={{
+                            opacity: 0,
+                            y: -6,
+                            scaleY: 0.92,
+                            transition: { duration: 0.14, ease: [0.4, 0, 1, 1] },
+                          }}
+                          transition={GLOBAL_SPRING_TRANSITION}
+                          style={{ transformOrigin: 'top center' }}
+                          className="ps-3 pe-1 space-y-0.5 pt-0.5 pb-1 will-change-transform"
                         >
                           {group.items.map((item) => {
                             const Icon = item.icon;
@@ -411,11 +419,19 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                                 onClick={() => onNavigate(item.module, item.intent, item.subKey)}
                                 className={`group relative w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-colors cursor-pointer ${
                                   active
-                                    ? 'apex-nav-active-text text-cyan-800 dark:text-cyan-200 font-semibold bg-cyan-500/10 dark:bg-cyan-400/10'
+                                    ? 'apex-nav-active-text text-cyan-800 dark:text-cyan-200 font-semibold'
                                     : 'text-slate-600 dark:text-[#94A3B8] hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.045] hover:text-[#0F172A] dark:hover:text-white font-medium'
                                 }`}
                               >
-                                <span className="flex items-center gap-2 min-w-0">
+                                {active && (
+                                  <m.span
+                                    layoutId="desktopActiveSubItem"
+                                    transition={GLOBAL_SPRING_TRANSITION}
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 rounded-lg bg-cyan-500/12 dark:bg-cyan-400/12 border border-cyan-500/20 dark:border-cyan-400/20 will-change-transform"
+                                  />
+                                )}
+                                <span className="relative z-10 flex items-center gap-2 min-w-0">
                                   <Icon
                                     className={`w-3.5 h-3.5 shrink-0 ${
                                       active
@@ -425,7 +441,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                                   />
                                   <span className="truncate">{item.label}</span>
                                 </span>
-                                <span className="flex items-center gap-1 shrink-0">
+                                <span className="relative z-10 flex items-center gap-1 shrink-0">
                                   {badge > 0 ? (
                                     <span className="font-code tabular-nums text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-cyan-500/12 dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300">
                                       {toPersianDigits(badge)}
@@ -439,10 +455,10 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                               </button>
                             );
                           })}
-                        </motion.div>
+                        </m.div>
                       )}
                     </AnimatePresence>
-                  </div>
+                  </m.div>
                 );
               })}
             </div>
@@ -453,14 +469,14 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
       {/* Viewport-Anchored Floating Tooltip for Collapsed Icon Rail */}
       <AnimatePresence>
         {isSideRailCollapsed && hoveredSlimTip && (
-          <motion.div
+          <m.div
             key={`rail-tip-${hoveredSlimTip.item.id}`}
             initial={{ opacity: 0, x: 10, scale: 0.92 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 6, scale: 0.94 }}
-            transition={{ type: 'spring', stiffness: 480, damping: 32, mass: 0.65 }}
+            transition={GLOBAL_SPRING_TRANSITION}
             style={{ top: hoveredSlimTip.top, right: hoveredSlimTip.right }}
-            className="pointer-events-none fixed -translate-y-1/2 z-[65]"
+            className="pointer-events-none fixed -translate-y-1/2 z-[65] will-change-transform"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0D1426]/95 text-white border border-white/15 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.75),0_0_0_1px_rgba(34,211,238,0.18)] backdrop-blur-xl text-xs font-semibold whitespace-nowrap">
               <span>{hoveredSlimTip.item.label}</span>
@@ -475,7 +491,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                 </span>
               )}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -558,105 +574,128 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
   onClose,
   onNavigate,
 }) => (
-  <div
-    role="dialog"
-    aria-modal={open ? 'true' : undefined}
-    aria-hidden={!open}
-    aria-label="منوی ناوبری موبایل"
-    data-open={open ? 'true' : 'false'}
-    className={`apex-mobile-drawer-overlay fixed inset-0 ${Z_LAYER.modalOverlay} md:hidden flex no-print`}
-  >
-    <div
-      ref={drawerPanelRef}
-      onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
-      onTouchEnd={onTouchEnd}
-      onTouchCancel={onTouchEnd}
-      className="apex-mobile-drawer-panel apex-obsidian-rail w-64 sm:w-72 max-w-[78vw] h-full flex flex-col shadow-2xl"
-    >
-      <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] shrink-0">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span aria-hidden="true" className="apex-obsidian-orb w-8 h-8 rounded-full shrink-0" />
-          <div className="min-w-0">
-            <div className="font-extrabold text-sm text-[#0F172A] dark:text-white leading-tight truncate">
-              Billion.co
-            </div>
-            <div className="text-[9.5px] text-slate-500 dark:text-[#94A3B8] truncate">
-              Holoo Apex Corporate ERP
-            </div>
-          </div>
-        </div>
-        <button
-          type="button"
-          tabIndex={open ? undefined : -1}
-          onClick={onClose}
-          className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-xl border border-slate-200/85 dark:border-white/[0.12] bg-white/80 dark:bg-white/[0.06] text-[11px] font-semibold text-slate-600 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
-          aria-label="بستن منو"
+  <AnimatePresence>
+    {open && (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="منوی ناوبری موبایل"
+        data-open="true"
+        className={`fixed inset-0 ${Z_LAYER.modalOverlay} md:hidden flex no-print`}
+      >
+        <m.div
+          key="mobile-drawer-panel"
+          ref={drawerPanelRef}
+          initial={{ x: '100%', opacity: 0.85 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{
+            x: '100%',
+            opacity: 0.85,
+            transition: { duration: 0.18, ease: [0.4, 0, 1, 1] },
+          }}
+          transition={GLOBAL_SPRING_TRANSITION}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchEnd}
+          className="apex-obsidian-rail relative z-10 w-64 sm:w-72 max-w-[78vw] h-full flex flex-col shadow-2xl will-change-transform"
         >
-          <X className="w-3.5 h-3.5 shrink-0" />
-          <span>بستن</span>
-        </button>
-      </div>
+          <div className="h-14 px-3 flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/[0.08] shrink-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span aria-hidden="true" className="apex-obsidian-orb w-8 h-8 rounded-full shrink-0" />
+              <div className="min-w-0">
+                <div className="font-extrabold text-sm text-[#0F172A] dark:text-white leading-tight truncate">
+                  Billion.co
+                </div>
+                <div className="text-[9.5px] text-slate-500 dark:text-[#94A3B8] truncate">
+                  Holoo Apex Corporate ERP
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex items-center gap-1 px-2.5 min-h-[34px] py-1 rounded-xl border border-slate-200/85 dark:border-white/[0.12] bg-white/80 dark:bg-white/[0.06] text-[11px] font-semibold text-slate-600 dark:text-slate-200 hover:text-cyan-700 dark:hover:text-[#67E8F9] active:scale-95 transition-transform cursor-pointer shrink-0 touch-manipulation"
+              aria-label="بستن منو"
+            >
+              <X className="w-3.5 h-3.5 shrink-0" />
+              <span>بستن</span>
+            </button>
+          </div>
 
-      <nav className="apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
-        <div className="space-y-2">
-          {sections.map((group) => {
-            const isOpen = mobileOpenSectionGroups[group.id] ?? false;
-            return (
-              <div key={group.id} className="space-y-0.5">
-                <button
-                  type="button"
-                  tabIndex={open ? undefined : -1}
-                  aria-expanded={isOpen}
-                  aria-controls={`mobile-menu-group-${group.id}`}
-                  onClick={() => onToggleMobileSectionGroup(group.id)}
-                  className="w-full min-h-[32px] px-2 py-1 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
-                >
-                  <span>{group.title}</span>
-                  <ChevronDown
-                    className={`w-3 h-3 opacity-70 transition-transform duration-200 ${
-                      isOpen ? 'rotate-0' : 'rotate-90'
-                    }`}
-                  />
-                </button>
-                <div
-                  id={`mobile-menu-group-${group.id}`}
-                  data-open={isOpen ? 'true' : 'false'}
-                  aria-hidden={!isOpen}
-                  className="apex-mobile-accordion"
-                >
-                  <div className="apex-mobile-accordion-inner space-y-0.5">
-                    {group.items.map((item) => {
-                      const Icon = item.icon;
-                      const active = isSidebarItemActive(item);
-                      const badge = getSidebarItemBadge(item.id);
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          tabIndex={open && isOpen ? undefined : -1}
-                          onTouchStart={() => onPrefetchModule(item.module)}
-                          onMouseEnter={() => onPrefetchModule(item.module)}
-                          onFocus={() => onPrefetchModule(item.module)}
-                          onClick={() => onNavigate(item.module, item.intent, item.subKey)}
-                          className={`group relative w-full min-h-[34px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
-                            active
-                              ? 'apex-nav-active-pill apex-nav-active-text bg-cyan-500/12 dark:bg-cyan-400/12 border border-cyan-500/30 dark:border-cyan-400/30 text-cyan-800 dark:text-white font-semibold shadow-[0_0_16px_-6px_rgba(34,211,238,0.5)]'
-                              : 'border border-transparent text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.045] hover:text-[#0F172A] dark:hover:text-white font-medium'
+          <nav className="apex-mobile-drawer-scroll flex-1 min-h-0 overflow-y-auto p-2.5">
+            <LayoutGroup id="mobile-drawer-nav">
+              <div className="space-y-2">
+                {sections.map((group) => {
+                  const isOpen = mobileOpenSectionGroups[group.id] ?? false;
+                  return (
+                    <m.div key={group.id} layout="position" className="space-y-0.5">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`mobile-menu-group-${group.id}`}
+                        onClick={() => onToggleMobileSectionGroup(group.id)}
+                        className="w-full min-h-[32px] px-2 py-1 rounded-lg flex items-center justify-between text-[10px] font-bold tracking-[0.03em] text-slate-500 dark:text-[#788DB8] hover:text-slate-700 dark:hover:text-[#A5BCFF] active:bg-slate-200/60 dark:active:bg-white/[0.06] transition-colors cursor-pointer select-none touch-manipulation"
+                      >
+                        <span>{group.title}</span>
+                        <ChevronDown
+                          className={`w-3 h-3 opacity-70 transition-transform duration-200 ${
+                            isOpen ? 'rotate-0' : 'rotate-90'
                           }`}
-                        >
-                          {active && (
-                            <span
-                              aria-hidden="true"
-                              className="apex-nav-active-bar absolute right-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-l-full bg-gradient-to-b from-[#22D3EE] to-[#818CF8]"
-                            />
-                          )}
-                          <span className="flex items-center gap-2 min-w-0">
-                            <Icon
-                              className={`w-3.5 h-3.5 shrink-0 ${
-                                active ? 'apex-nav-active-icon text-cyan-600 dark:text-[#22D3EE]' : 'text-slate-500 dark:text-[#64748B]'
-                              }`}
-                            />
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <m.div
+                            id={`mobile-menu-group-${group.id}`}
+                            key={`mobile-group-body-${group.id}`}
+                            layout="position"
+                            initial={{ opacity: 0, y: -6, scaleY: 0.92 }}
+                            animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                            exit={{
+                              opacity: 0,
+                              y: -4,
+                              scaleY: 0.92,
+                              transition: { duration: 0.14, ease: [0.4, 0, 1, 1] },
+                            }}
+                            transition={GLOBAL_SPRING_TRANSITION}
+                            style={{ transformOrigin: 'top center' }}
+                            className="space-y-0.5 will-change-transform"
+                          >
+                            {group.items.map((item) => {
+                              const Icon = item.icon;
+                              const active = isSidebarItemActive(item);
+                              const badge = getSidebarItemBadge(item.id);
+                              return (
+                                <button
+                                  key={item.id}
+                                  type="button"
+                                  onTouchStart={() => onPrefetchModule(item.module)}
+                                  onMouseEnter={() => onPrefetchModule(item.module)}
+                                  onFocus={() => onPrefetchModule(item.module)}
+                                  onClick={() => onNavigate(item.module, item.intent, item.subKey)}
+                                  className={`group relative w-full min-h-[34px] flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11.5px] transition-transform duration-100 active:scale-[0.985] cursor-pointer touch-manipulation ${
+                                    active
+                                      ? 'apex-nav-active-text text-cyan-800 dark:text-white font-semibold'
+                                      : 'border border-transparent text-slate-600 dark:text-[#94A3B8] active:bg-slate-200/70 dark:active:bg-white/[0.08] hover:bg-slate-200/55 dark:hover:bg-white/[0.045] hover:text-[#0F172A] dark:hover:text-white font-medium'
+                                  }`}
+                                >
+                                  {active && (
+                                    <m.span
+                                      layoutId="mobileDrawerActiveItem"
+                                      transition={GLOBAL_SPRING_TRANSITION}
+                                      aria-hidden="true"
+                                      className="apex-nav-active-pill pointer-events-none absolute inset-0 rounded-lg bg-cyan-500/12 dark:bg-cyan-400/12 border border-cyan-500/30 dark:border-cyan-400/30 shadow-[0_0_16px_-6px_rgba(34,211,238,0.5)] will-change-transform"
+                                    >
+                                      <span className="apex-nav-active-bar absolute start-0 top-1/2 -translate-y-1/2 w-[2.5px] h-3.5 rounded-e-full" />
+                                    </m.span>
+                                  )}
+                                  <span className="relative z-10 flex items-center gap-2 min-w-0">
+                                    <Icon
+                                      className={`w-3.5 h-3.5 shrink-0 ${
+                                        active ? 'apex-nav-active-icon text-cyan-600 dark:text-[#22D3EE]' : 'text-slate-500 dark:text-[#64748B]'
+                                      }`}
+                                    />
                             <span className="truncate">{item.label}</span>
                           </span>
                           <span className="flex items-center gap-1 shrink-0">
@@ -674,16 +713,18 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
                               <span aria-hidden="true" className="apex-nav-dot w-1.5 h-1.5 rounded-full bg-[#22D3EE]" />
                             ) : null}
                           </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                                </button>
+                              );
+                            })}
+                          </m.div>
+                        )}
+                      </AnimatePresence>
+                    </m.div>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
-      </nav>
+            </LayoutGroup>
+          </nav>
 
       <div className="p-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom,0px))] border-t border-slate-200/80 dark:border-white/[0.08] bg-white/50 dark:bg-[#070B16]/70 backdrop-blur-md space-y-2 shrink-0">
         <button
@@ -742,7 +783,7 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
             onClose();
             onNavigate('settings', 'rbac', 'tool-rbac');
           }}
-          className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.05] active:scale-[0.985] transition-transform text-right cursor-pointer touch-manipulation"
+          className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-200/60 dark:hover:bg-white/[0.05] active:scale-[0.985] transition-transform text-start cursor-pointer touch-manipulation"
         >
           <SpatialAvatarBadge
             operator={operator}
@@ -758,14 +799,21 @@ export const SpatialMobileDrawer: React.FC<SpatialMobileDrawerProps> = ({
             </div>
           </div>
         </button>
+          </div>
+        </m.div>
+        <m.div
+          key="mobile-drawer-backdrop"
+          aria-hidden="true"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="flex-1 bg-slate-950/60 backdrop-blur-md will-change-transform"
+          onPointerDown={onClose}
+        />
       </div>
-    </div>
-    <div
-      aria-hidden="true"
-      className="apex-mobile-drawer-backdrop flex-1 bg-slate-950/65 backdrop-blur-xs"
-      onPointerDown={onClose}
-    />
-  </div>
+    )}
+  </AnimatePresence>
 );
 
 /* ============================================================================
@@ -786,6 +834,7 @@ export interface SpatialTopCommandBarProps {
   showQuickCreateMenu: boolean;
   showToolsMenu: boolean;
   showAccountMenu: boolean;
+  isOnline?: boolean;
   operator: SpatialOperatorSummary;
   onNavigateDashboard: () => void;
   onOpenCommandPalette: () => void;
@@ -821,6 +870,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
   showQuickCreateMenu,
   showToolsMenu,
   showAccountMenu,
+  isOnline = true,
   operator,
   onNavigateDashboard,
   onOpenCommandPalette,
@@ -881,7 +931,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
         <button
           type="button"
           onClick={onNavigateDashboard}
-          className="md:hidden flex items-center gap-2 min-w-0 text-right cursor-pointer group"
+          className="md:hidden min-h-[44px] flex items-center gap-2 min-w-0 text-start cursor-pointer group"
           aria-label="داشبورد Billion.co"
         >
           <span aria-hidden="true" className="apex-obsidian-orb w-7 h-7 rounded-full shrink-0" />
@@ -900,7 +950,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
           type="button"
           onClick={onNavigateDashboard}
           title={`${breadcrumbText} · سال مالی ${toPersianDigits(fiscalYear)}`}
-          className="hidden md:flex items-center gap-2.5 min-w-0 text-right cursor-pointer group"
+          className="hidden md:flex items-center gap-2.5 min-w-0 text-start cursor-pointer group"
         >
           <span aria-hidden="true" className="apex-obsidian-orb w-7 h-7 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-105" />
           <h1 className="min-w-0 text-[14px] font-extrabold text-[#0F172A] dark:text-white tracking-tight truncate leading-none">
@@ -1025,13 +1075,13 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
                 : 'مرکز اعلان‌های هوشمند (چک‌ها، تراز و ردپای آخرین اسناد)'
             }
             aria-label="مرکز اعلان‌های مالی و اقدامات اخیر"
-            className="relative h-8 w-8 inline-flex items-center justify-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            className="apex-interactive-control relative min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-8 md:w-8 inline-flex items-center justify-center rounded-full text-slate-600 dark:text-slate-300 hover:bg-white/55 dark:hover:bg-white/[0.08] cursor-pointer shrink-0"
           >
             <Bell className="w-[17px] h-[17px]" />
             {alertCount > 0 && (
               <span
                 aria-hidden="true"
-                className="apex-bell-dot absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.95)] ring-1 ring-white dark:ring-[#06090f]"
+                className="apex-bell-dot absolute top-2.5 start-2.5 md:top-1.5 md:start-1.5 w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.95)] ring-1 ring-white dark:ring-[#06090f]"
               />
             )}
           </button>
@@ -1083,7 +1133,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
             }`}
           >
             <AnimatePresence mode="wait" initial={false}>
-              <motion.span
+              <m.span
                 key={themeMode}
                 initial={{ rotate: -40, scale: 0.65, opacity: 0 }}
                 animate={{ rotate: 0, scale: 1, opacity: 1 }}
@@ -1098,7 +1148,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
                 ) : (
                   <Moon className="w-[16px] h-[16px] text-cyan-600" />
                 )}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </button>
         )}
@@ -1108,7 +1158,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
 
         {avatarInputSlot}
 
-        {/* Clean Glowing User Account Avatar (Zero Extra Text/Chevron Clutter, Matching Reference) */}
+        {/* Clean Glowing User Account Avatar (Semantic Online/Offline Status Dot Driven Exclusively by Theme Tokens) */}
         <div className="relative min-w-0 shrink-0 flex items-center">
           <button
             type="button"
@@ -1116,7 +1166,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
             title={`${operator.fullName} — حساب کاربری و تنظیمات`}
             aria-label="منوی حساب کاربری"
             aria-expanded={showAccountMenu}
-            className="h-9 w-9 min-w-0 inline-flex items-center justify-center rounded-full hover:bg-white/55 dark:hover:bg-white/[0.08] transition-colors cursor-pointer overflow-visible"
+            className="apex-interactive-control min-h-[44px] min-w-[44px] md:min-h-0 md:min-w-0 md:h-9 md:w-9 inline-flex items-center justify-center rounded-full hover:bg-white/55 dark:hover:bg-white/[0.08] cursor-pointer overflow-visible"
           >
             <span className="relative inline-flex items-center justify-center shrink-0">
               <SpatialAvatarBadge
@@ -1125,8 +1175,10 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
                 ringClass="apex-avatar-ring p-[1.5px] bg-gradient-to-tr from-[#22D3EE] via-[#A855F7] to-[#22D3EE] shadow-[0_0_16px_-2px_rgba(34,211,238,0.72)]"
               />
               <span
-                aria-hidden="true"
-                className="apex-avatar-status-dot absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-[1.5px] border-white dark:border-[#06090f] shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+                role="status"
+                aria-label={isOnline ? 'آنلاین' : 'آفلاین'}
+                data-status={isOnline ? 'online' : 'offline'}
+                className="apex-avatar-status-dot absolute -bottom-0.5 -start-0.5 w-2.5 h-2.5 rounded-full border-[1.5px]"
               />
             </span>
           </button>
@@ -1141,7 +1193,7 @@ export const SpatialTopCommandBar: React.FC<SpatialTopCommandBarProps> = ({
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="apex-obsidian-search w-full h-10 flex items-center justify-between gap-2 px-3.5 rounded-xl text-xs text-slate-500 dark:text-slate-300/80 cursor-pointer active:scale-[0.99] transition-transform touch-manipulation"
+          className="apex-obsidian-search apex-interactive-control w-full min-h-[44px] h-11 flex items-center justify-between gap-2 px-3.5 rounded-xl text-xs text-slate-500 dark:text-slate-300/80 cursor-pointer touch-manipulation"
         >
           <span className="flex items-center gap-2.5 min-w-0 truncate">
             <Search className="w-4 h-4 shrink-0 text-slate-400 dark:text-slate-400" />
@@ -1295,21 +1347,21 @@ export const SpatialMobileBottomDock: React.FC<SpatialMobileBottomDockProps> = (
 
   return (
     <>
-      {/* Sleek Centered Luminous Quick Invoice CTA above Mobile Bottom Dock */}
+      {/* Sleek Centered Luminous Quick Invoice CTA above Mobile Bottom Dock (Frozen Geometry + Safe Area) */}
       <button
         type="button"
         onClick={() => onNavigate('invoices', 'new-sale', 'inv-sale')}
-        className="apex-mobile-fab-cta spatial-cta-gradient md:hidden fixed bottom-[82px] left-1/2 -translate-x-1/2 z-40 px-5 h-[42px] rounded-[14px] font-bold text-[12.5px] whitespace-nowrap flex items-center justify-center gap-2 cursor-pointer active:scale-[0.985] transition-transform touch-manipulation no-print"
+        className="apex-mobile-fab-cta apex-interactive-control spatial-cta-gradient md:hidden fixed bottom-[calc(82px+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-40 px-5 min-h-[44px] h-[44px] rounded-[14px] font-bold text-[12.5px] whitespace-nowrap flex items-center justify-center gap-2 cursor-pointer touch-manipulation no-print"
       >
         <SquarePen className="w-4 h-4 shrink-0" />
         <span>ثبت سریع فاکتور (F2)</span>
       </button>
 
-      {/* Floating 5-Slot Mobile Bottom Dock (66px height, Top-Edge Luminous Beam Active State) */}
+      {/* Floating 5-Slot Mobile Bottom Dock (Identical Floating Rounded Geometry Across Light, Dark, and Aura) */}
       <nav
         aria-label="دسترسی سریع موبایل"
         data-bar-glass={glassStyle}
-        className="md:hidden fixed bottom-2 inset-x-3 z-50 h-[66px] rounded-[22px] px-2 flex items-stretch justify-around apex-floating-mobile-dock no-print overflow-hidden"
+        className="md:hidden fixed bottom-[max(0.5rem,env(safe-area-inset-bottom,0px))] inset-x-3 z-50 h-[66px] rounded-[22px] px-2 flex items-stretch justify-around apex-floating-mobile-dock no-print overflow-hidden"
       >
         <LayoutGroup id="mobile-bottom-dock">
           {dockItems.map((item) => {
@@ -1322,22 +1374,22 @@ export const SpatialMobileBottomDock: React.FC<SpatialMobileBottomDockProps> = (
                 onFocus={() => item.prefetchMod && onPrefetchModule(item.prefetchMod)}
                 onClick={item.onClick}
                 aria-current={item.isActive ? 'page' : undefined}
-                className={`relative flex-1 min-w-[54px] flex flex-col items-center justify-center gap-1.5 text-[10.5px] px-1 transition-colors cursor-pointer touch-manipulation ${
+                className={`apex-interactive-control relative flex-1 min-w-[54px] min-h-[44px] flex flex-col items-center justify-center gap-1.5 text-[10.5px] px-1 cursor-pointer touch-manipulation ${
                   item.isActive
                     ? 'apex-mobile-dock-item--active font-bold text-cyan-700 dark:text-[#38BDF8]'
                     : 'apex-mobile-dock-item font-medium text-slate-600 dark:text-slate-300/75 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {item.isActive && (
-                  <motion.span
+                  <m.span
                     layoutId="mobileActiveNav"
-                    transition={{ type: 'spring', stiffness: 460, damping: 34, mass: 0.7 }}
+                    transition={GLOBAL_SPRING_TRANSITION}
                     aria-hidden="true"
-                    className="apex-mobile-dock-item__active-beam pointer-events-none absolute inset-0 flex justify-center"
+                    className="apex-mobile-dock-item__active-beam pointer-events-none absolute inset-0 flex justify-center will-change-transform"
                   >
-                    <span className="apex-mobile-dock-beam-line absolute top-0 inset-x-3 h-[2.5px] rounded-full bg-gradient-to-r from-cyan-400 via-[#38BDF8] to-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.95)]" />
-                    <span className="apex-mobile-dock-beam-glow absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,rgba(34,211,238,0.22)_0%,rgba(56,189,248,0.06)_55%,transparent_82%)]" />
-                  </motion.span>
+                    <span className="apex-mobile-dock-beam-line absolute top-0 inset-x-3 h-[2.5px] rounded-full" />
+                    <span className="apex-mobile-dock-beam-glow absolute inset-0" />
+                  </m.span>
                 )}
                 <span
                   className={`relative z-10 flex flex-col items-center justify-center gap-1.5 max-w-full ${

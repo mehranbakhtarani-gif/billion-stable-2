@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { useAdaptivePerformance } from '../../lib/smartMotion';
 
 interface AnimatedMetricValueProps {
@@ -95,7 +95,7 @@ export const AnimatedMetricValue: React.FC<AnimatedMetricValueProps> = ({
             style={{ height: '1.15em', lineHeight: '1.15em' }}
           >
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span
+              <m.span
                 key={`${col.placeKey}-${col.ch}`}
                 initial={{
                   opacity: 0,
@@ -124,7 +124,7 @@ export const AnimatedMetricValue: React.FC<AnimatedMetricValueProps> = ({
                 className="inline-block will-change-transform"
               >
                 {col.ch}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </span>
         );

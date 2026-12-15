@@ -1,5 +1,7 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { LayoutGroup, m } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 
 export interface SegmentedStripItem {
   value: string;
@@ -41,10 +43,8 @@ const SIZE_CLASSES: Record<'sm' | 'md' | 'lg', { shell: string; track: string; t
 };
 
 /**
- * Ultra-fluid 120fps GPU-composited horizontal segmented tab strip.
- * - Inactive options render with fully transparent backgrounds and low-contrast theme-tailored borders
- * - Active capsule renders a frosted glassmorphism lens with luminous rim & soft elevation shadow
- * - Selected label magnifies slightly & bolds inside the glass lens for crisp raised-under-glass focus
+ * Ultra-fluid 60fps/120fps GPU-composited horizontal segmented tab strip powered by
+ * Framer Motion `<LayoutGroup>` + shared `layoutId` spring indicator.
  */
 export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> = ({
   items,
@@ -58,11 +58,10 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
   rtlReversed = true,
   surface = 'auto',
 }) => {
+  const stripId = useId();
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const pillRef = useRef<HTMLSpanElement | null>(null);
   const buttonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
-  const hasMeasuredPillRef = useRef(false);
 
   const [overflowState, setOverflowState] = useState<{
     isOverflowing: boolean;
@@ -73,39 +72,6 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
     canScrollLeft: false,
     canScrollRight: false,
   });
-
-  const updatePillPosition = useCallback((animate: boolean) => {
-    const pill = pillRef.current;
-    const track = trackRef.current;
-    if (!pill || !track) return;
-
-    const activeBtn = value !== null ? buttonRefs.current.get(value) : undefined;
-    if (!activeBtn) {
-      pill.style.opacity = '0';
-      return;
-    }
-
-    const left = activeBtn.offsetLeft;
-    const width = activeBtn.offsetWidth;
-    if (width <= 0) return;
-
-    if (!animate || !hasMeasuredPillRef.current) {
-      pill.style.transition = 'none';
-      pill.style.width = `${width}px`;
-      pill.style.transform = `translate3d(${left}px, 0, 0)`;
-      pill.style.opacity = '1';
-      // Force style commit before enabling animated transitions on future switches
-      void pill.offsetWidth;
-      hasMeasuredPillRef.current = true;
-      return;
-    }
-
-    pill.style.transition =
-      'transform var(--apex-tab-pill-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1), width var(--apex-tab-pill-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease';
-    pill.style.width = `${width}px`;
-    pill.style.transform = `translate3d(${left}px, 0, 0)`;
-    pill.style.opacity = '1';
-  }, [value]);
 
   const measureOverflow = useCallback(() => {
     const el = scrollerRef.current;
@@ -132,12 +98,7 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
     );
   }, []);
 
-  // Measure and animate pill position cleanly whenever active tab or item set changes
-  useLayoutEffect(() => {
-    updatePillPosition(hasMeasuredPillRef.current);
-  }, [value, items.length, tabWidth, size, updatePillPosition]);
-
-  // Align RTL reversed strip on initial mount or when item set changes without aborting active tab transitions
+  // Align RTL reversed strip on initial mount or when item set changes
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
@@ -147,12 +108,9 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
         el.scrollLeft = maxScroll;
       }
       measureOverflow();
-      if (!hasMeasuredPillRef.current) {
-        updatePillPosition(false);
-      }
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [items.length, rtlReversed, measureOverflow, updatePillPosition]);
+  }, [items.length, rtlReversed, measureOverflow]);
 
   // Keep active tab centered into view when value changes
   useEffect(() => {
@@ -183,22 +141,17 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver(() => {
         measureOverflow();
-        updatePillPosition(false);
       });
       ro.observe(el);
       if (track) ro.observe(track);
     }
-    const onResize = () => {
-      measureOverflow();
-      updatePillPosition(false);
-    };
+    const onResize = () => measureOverflow();
     window.addEventListener('resize', onResize, { passive: true });
     let cancelled = false;
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(() => {
         if (cancelled) return;
         measureOverflow();
-        updatePillPosition(false);
       });
     }
     return () => {
@@ -206,7 +159,7 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
       ro?.disconnect();
       window.removeEventListener('resize', onResize);
     };
-  }, [measureOverflow, updatePillPosition]);
+  }, [measureOverflow]);
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     const el = scrollerRef.current;
@@ -278,49 +231,51 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
           centerWhenFits && !overflowState.isOverflowing ? 'flex justify-center' : 'flex justify-start'
         }`}
       >
-        <div
-          ref={trackRef}
-          role="tablist"
-          aria-label={ariaLabel}
-          className={`relative inline-flex shrink-0 items-center ${sizeTokens.track}`}
-        >
-          {/* GPU-Composited Sliding Frosted Glass Active Capsule */}
-          <span
-            ref={pillRef}
-            aria-hidden="true"
-            className="apex-seg-lens pointer-events-none absolute top-0 bottom-0 left-0 rounded-xl will-change-transform"
-            style={{ opacity: 0, width: 0, transform: 'translate3d(0px, 0, 0)' }}
-          />
-
-          {items.map((item) => {
-            const isSelected = item.value === value;
-            return (
-              <button
-                key={item.value}
-                ref={(node) => {
-                  if (node) buttonRefs.current.set(item.value, node);
-                  else buttonRefs.current.delete(item.value);
-                }}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                data-selected={isSelected ? 'true' : undefined}
-                disabled={item.disabled}
-                onClick={() => {
-                  if (!item.disabled && item.value !== value) {
-                    onValueChange(item.value);
-                  }
-                }}
-                style={tabWidth ? { minWidth: tabWidth } : undefined}
-                className={`snap-start apex-squash-press apex-seg-tab relative z-10 inline-flex items-center justify-center whitespace-nowrap select-none ${sizeTokens.tab} ${
-                  isSelected ? 'apex-seg-tab--active' : ''
-                } ${item.disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}`}
-              >
-                <span className="apex-seg-label">{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        <LayoutGroup id={`seg-strip-${stripId}`}>
+          <div
+            ref={trackRef}
+            role="tablist"
+            aria-label={ariaLabel}
+            className={`relative inline-flex shrink-0 items-center ${sizeTokens.track}`}
+          >
+            {items.map((item) => {
+              const isSelected = item.value === value;
+              return (
+                <button
+                  key={item.value}
+                  ref={(node) => {
+                    if (node) buttonRefs.current.set(item.value, node);
+                    else buttonRefs.current.delete(item.value);
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  data-selected={isSelected ? 'true' : undefined}
+                  disabled={item.disabled}
+                  onClick={() => {
+                    if (!item.disabled && item.value !== value) {
+                      onValueChange(item.value);
+                    }
+                  }}
+                  style={tabWidth ? { minWidth: tabWidth } : undefined}
+                  className={`snap-start apex-squash-press apex-seg-tab relative z-10 inline-flex items-center justify-center whitespace-nowrap select-none ${sizeTokens.tab} ${
+                    isSelected ? 'apex-seg-tab--active' : ''
+                  } ${item.disabled ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}`}
+                >
+                  {isSelected && (
+                    <m.span
+                      layoutId={`seg-pill-${stripId}`}
+                      transition={GLOBAL_SPRING_TRANSITION}
+                      aria-hidden="true"
+                      className="apex-seg-lens pointer-events-none absolute inset-0 rounded-xl will-change-transform"
+                    />
+                  )}
+                  <span className="apex-seg-label relative z-10">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
       </div>
 
       {overflowState.isOverflowing && (
@@ -343,3 +298,4 @@ export const ScrollableSegmentedStrip: React.FC<ScrollableSegmentedStripProps> =
 };
 
 export default ScrollableSegmentedStrip;
+

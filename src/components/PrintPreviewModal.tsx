@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_DIALOG_ANIMATE,
   MODAL_DIALOG_EXIT,
@@ -462,7 +462,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="apex-print-preview-portal"
           dir="rtl"
           role="dialog"
@@ -472,7 +472,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
           animate={MODAL_DIALOG_ANIMATE}
           exit={MODAL_DIALOG_EXIT}
           transition={MODAL_SPRING_TRANSITION}
-          className="apex-print-preview-portal fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-[2px] flex flex-col overflow-hidden"
+          className="apex-print-preview-portal will-change-transform fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-md flex flex-col overflow-hidden"
         >
           {/* Dynamic @page rule for A4 Portrait / A4 Landscape / A5 Invoice size */}
           <style media="print">{pageCssRule}</style>
@@ -1605,7 +1605,7 @@ export const PrintPreviewModal: React.FC<PrintPreviewModalProps> = ({
               )}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>,
     document.body

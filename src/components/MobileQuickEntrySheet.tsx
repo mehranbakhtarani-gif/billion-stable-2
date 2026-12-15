@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import {
   ArrowDownLeft,
   ArrowUpRight,
@@ -250,7 +251,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
+        <m.div
           key="mobile-quick-entry-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -262,7 +263,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
           aria-modal="true"
           aria-label="کشوی ثبت سریع موبایلی زیر ۱۵ ثانیه"
         >
-          <motion.div
+          <m.div
             key="mobile-quick-entry-sheet"
             initial={MODAL_BOTTOM_SHEET_INITIAL}
             animate={MODAL_BOTTOM_SHEET_ANIMATE}
@@ -277,7 +278,7 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
               }
             }}
             onClick={(e) => e.stopPropagation()}
-            className="apex-origin-aware apex-glass-popover w-full max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col"
+            className="apex-origin-aware apex-glass-popover w-full max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden max-h-[92dvh] flex flex-col will-change-transform"
           >
             {/* Fling & Rubber-banding grab handle */}
             <div
@@ -330,50 +331,52 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
           <>
         {/* Mode Switcher with Principle 4: Shared Element Transition layoutId */}
         <div className="px-4 pt-3">
-          <div role="tablist" aria-label="نوع ثبت سریع" className="apex-seg-track grid grid-cols-2 gap-1.5 p-1 rounded-2xl">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'sale_invoice'}
-              onClick={() => setMode('sale_invoice')}
-              className={`apex-seg-tab relative z-10 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs cursor-pointer ${
-                mode === 'sale_invoice' ? 'apex-seg-tab--active' : ''
-              }`}
-            >
-              {mode === 'sale_invoice' && (
-                <motion.span
-                  layoutId="quick-entry-mode-pill"
-                  transition={{ type: 'spring', stiffness: 460, damping: 30 }}
-                  className="apex-seg-lens absolute inset-0 rounded-xl -z-10"
-                />
-              )}
-              <span className="apex-seg-label gap-1.5">
-                <Receipt className="w-3.5 h-3.5 shrink-0" />
-                <span>فاکتور فروش سریع</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'treasury'}
-              onClick={() => setMode('treasury')}
-              className={`apex-seg-tab relative z-10 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs cursor-pointer ${
-                mode === 'treasury' ? 'apex-seg-tab--active' : ''
-              }`}
-            >
-              {mode === 'treasury' && (
-                <motion.span
-                  layoutId="quick-entry-mode-pill"
-                  transition={{ type: 'spring', stiffness: 460, damping: 30 }}
-                  className="apex-seg-lens absolute inset-0 rounded-xl -z-10"
-                />
-              )}
-              <span className="apex-seg-label gap-1.5">
-                <Wallet className="w-3.5 h-3.5 shrink-0" />
-                <span>دریافت / پرداخت خزانه</span>
-              </span>
-            </button>
-          </div>
+          <LayoutGroup id="mobile-quick-entry-mode">
+            <div role="tablist" aria-label="نوع ثبت سریع" className="apex-seg-track grid grid-cols-2 gap-1.5 p-1 rounded-2xl">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'sale_invoice'}
+                onClick={() => setMode('sale_invoice')}
+                className={`apex-seg-tab relative z-10 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs cursor-pointer ${
+                  mode === 'sale_invoice' ? 'apex-seg-tab--active' : ''
+                }`}
+              >
+                {mode === 'sale_invoice' && (
+                  <m.span
+                    layoutId="quick-entry-mode-pill"
+                    transition={GLOBAL_SPRING_TRANSITION}
+                    className="apex-seg-lens absolute inset-0 rounded-xl -z-10 will-change-transform"
+                  />
+                )}
+                <span className="apex-seg-label gap-1.5">
+                  <Receipt className="w-3.5 h-3.5 shrink-0" />
+                  <span>فاکتور فروش سریع</span>
+                </span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'treasury'}
+                onClick={() => setMode('treasury')}
+                className={`apex-seg-tab relative z-10 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs cursor-pointer ${
+                  mode === 'treasury' ? 'apex-seg-tab--active' : ''
+                }`}
+              >
+                {mode === 'treasury' && (
+                  <m.span
+                    layoutId="quick-entry-mode-pill"
+                    transition={GLOBAL_SPRING_TRANSITION}
+                    className="apex-seg-lens absolute inset-0 rounded-xl -z-10 will-change-transform"
+                  />
+                )}
+                <span className="apex-seg-label gap-1.5">
+                  <Wallet className="w-3.5 h-3.5 shrink-0" />
+                  <span>دریافت / پرداخت خزانه</span>
+                </span>
+              </button>
+            </div>
+          </LayoutGroup>
         </div>
 
         {/* Body Steps (Law 2: Law of Proximity — clear grouped regions with breathing space) */}
@@ -790,8 +793,8 @@ export const MobileQuickEntrySheet: React.FC<MobileQuickEntrySheetProps> = ({
         </div>
           </>
         )}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

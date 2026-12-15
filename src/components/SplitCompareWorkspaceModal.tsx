@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Columns2, GitCompareArrows, Users, CalendarRange, X } from 'lucide-react';
 import { useAccounting } from '../context/AccountingContext';
 import { computePartyLedger } from '../lib/accountingEngine';
@@ -168,16 +168,16 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="split-compare-workspace-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[78] flex items-center justify-center bg-[#060911]/75 p-3 sm:p-5 overflow-y-auto no-print"
+          className="fixed inset-0 z-[78] flex items-center justify-center bg-[#060911]/75 backdrop-blur-md p-3 sm:p-5 overflow-y-auto no-print"
           onClick={onClose}
         >
-          <motion.div
+          <m.div
             key="split-compare-workspace-dialog"
             role="dialog"
             aria-modal="true"
@@ -186,7 +186,7 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="w-full max-w-6xl max-h-[92dvh] flex flex-col rounded-2xl apex-bento-glass shadow-2xl overflow-hidden"
+            className="w-full max-w-6xl max-h-[92dvh] flex flex-col rounded-2xl apex-bento-glass shadow-2xl overflow-hidden will-change-transform"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -553,8 +553,8 @@ export const SplitCompareWorkspaceModal: React.FC<SplitCompareWorkspaceModalProp
             </>
           )}
         </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

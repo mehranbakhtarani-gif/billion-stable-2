@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   ArrowDown,
   ArrowUp,
@@ -102,8 +102,6 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
     [orientation, showRowNumbers, showSignatures, showKpis, compactDensity, customSubtitle, operatorName, profile.displayName]
   );
 
-  if (!open) return null;
-
   const updateColumns = (next: SavedReportColumnState) => {
     setColState(next);
     saveReportColumnState(spec.reportId, next);
@@ -197,25 +195,29 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
   let previewRowSeq = 0;
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={MODAL_BACKDROP_TRANSITION}
-      className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4 overflow-y-auto no-print"
-      role="dialog"
-      aria-modal="true"
-      aria-label="خروجی PDF و چاپ استاندارد گزارش حسابداری"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={MODAL_DIALOG_INITIAL}
-        animate={MODAL_DIALOG_ANIMATE}
-        exit={MODAL_DIALOG_EXIT}
-        transition={MODAL_SPRING_TRANSITION}
-        onClick={(e) => e.stopPropagation()}
-        className="apex-bento-glass rounded-2xl shadow-2xl w-full max-w-[1320px] max-h-[92dvh] flex flex-col overflow-hidden"
-      >
+    <AnimatePresence>
+      {open && (
+        <m.div
+          key="report-print-pdf-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={MODAL_BACKDROP_TRANSITION}
+          className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto no-print"
+          role="dialog"
+          aria-modal="true"
+          aria-label="خروجی PDF و چاپ استاندارد گزارش حسابداری"
+          onClick={onClose}
+        >
+          <m.div
+            key="report-print-pdf-dialog"
+            initial={MODAL_DIALOG_INITIAL}
+            animate={MODAL_DIALOG_ANIMATE}
+            exit={MODAL_DIALOG_EXIT}
+            transition={MODAL_SPRING_TRANSITION}
+            onClick={(e) => e.stopPropagation()}
+            className="apex-bento-glass will-change-transform rounded-2xl shadow-2xl w-full max-w-[1320px] max-h-[92dvh] flex flex-col overflow-hidden"
+          >
         {/* Modal Header */}
         <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-slate-50/80 dark:bg-white/[0.03] shrink-0">
           <div className="flex items-center gap-3 min-w-0">
@@ -775,7 +777,9 @@ export const ReportPrintPdfModal: React.FC<ReportPrintPdfModalProps> = ({
             </div>
           </section>
         </div>
-      </motion.div>
-    </motion.div>
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 };

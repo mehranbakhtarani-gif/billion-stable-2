@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -209,24 +209,24 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
       {printableSlip}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 backdrop-blur-[2px] p-4 no-print"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 backdrop-blur-md p-4 no-print"
             onClick={onClose}
           >
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-label="ثبت دسته‌ای چک"
-            initial={MODAL_DIALOG_INITIAL}
+              initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[88vh] flex flex-col apex-bento-glass rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-2xl max-h-[88vh] flex flex-col apex-bento-glass will-change-transform rounded-2xl shadow-2xl overflow-hidden"
             >
               {/* Header */}
               <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
@@ -418,8 +418,8 @@ export const BatchChequeWizardModal: React.FC<BatchChequeWizardModalProps> = ({
                   </button>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

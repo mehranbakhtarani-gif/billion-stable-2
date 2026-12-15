@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 import {
   ArrowLeft,
   Check,
@@ -195,11 +196,12 @@ export const DailyAccountingProgressCard: React.FC<DailyAccountingProgressCardPr
 
         {/* Clean slim progress bar */}
         <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-white/[0.06] overflow-hidden">
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: `${progressPct}%` }}
-            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-            className="h-full rounded-full bg-[#2563EB]"
+          <m.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: Math.max(0, Math.min(1, progressPct / 100)) }}
+            transition={GLOBAL_SPRING_TRANSITION}
+            style={{ transformOrigin: 'right center' }}
+            className="h-full w-full rounded-full bg-[#2563EB] will-change-transform"
           />
         </div>
 
@@ -670,15 +672,22 @@ export const ProgressiveDisclosurePanel: React.FC<{
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
+          <m.div
+            layout="position"
+            initial={{ opacity: 0, y: -8, scaleY: 0.94 }}
+            animate={{ opacity: 1, y: 0, scaleY: 1 }}
+            exit={{
+              opacity: 0,
+              y: -6,
+              scaleY: 0.94,
+              transition: { duration: 0.14, ease: [0.4, 0, 1, 1] },
+            }}
+            transition={GLOBAL_SPRING_TRANSITION}
+            style={{ transformOrigin: 'top center' }}
+            className="will-change-transform"
           >
             <div className="pt-1 space-y-3">{children}</div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -775,20 +784,20 @@ export const PeakEndCompletionCard: React.FC<{
   onCreateAnother,
 }) => {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, scale: 0.92, y: 14 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 26 }}
-      className="py-6 px-4 flex flex-col items-center text-center gap-4"
+      transition={GLOBAL_SPRING_TRANSITION}
+      className="py-6 px-4 flex flex-col items-center text-center gap-4 will-change-transform"
     >
-      <motion.div
+      <m.div
         initial={{ scale: 0.4, rotate: -18 }}
         animate={{ scale: [0.4, 1.15, 1], rotate: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="w-16 h-16 rounded-full bg-emerald-500 text-white shadow-[0_12px_28px_-6px_rgba(16,185,129,0.55)] flex items-center justify-center"
+        transition={{ type: 'tween', duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="w-16 h-16 rounded-full bg-emerald-500 text-white shadow-[0_12px_28px_-6px_rgba(16,185,129,0.55)] flex items-center justify-center will-change-transform"
       >
         <CheckCircle2 className="w-9 h-9 stroke-[2.5]" />
-      </motion.div>
+      </m.div>
 
       <div className="space-y-1.5">
         <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">{title}</div>
@@ -824,6 +833,6 @@ export const PeakEndCompletionCard: React.FC<{
           </button>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 };

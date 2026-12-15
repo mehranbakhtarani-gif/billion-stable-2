@@ -11,7 +11,7 @@
  * - Persist reconciliation sessions locally for full audit reviewability
  */
 
-import { Voucher } from '../types/accounting';
+import { Invoice, Voucher } from '../types/accounting';
 import { addIrr, subIrr, sumIrr, toExactIrr } from '../shared/moneyMath';
 import { shamsiToDayIndex } from '../shared/format';
 
@@ -62,11 +62,30 @@ export interface BankMatchCandidate {
   reason: string;
 }
 
+export interface ShaparakBatchInvoiceRef {
+  invoiceId: string;
+  invoiceNumber: string;
+  date: string;
+  partyName: string;
+  paidBankIrr: number;
+}
+
+export interface ShaparakBatchMatch {
+  matchedInvoices: ShaparakBatchInvoiceRef[];
+  grossInvoiceBankIrr: number;
+  netStatementDepositIrr: number;
+  estimatedFeeIrr: number;
+  feePercent: number;
+  reason: string;
+}
+
 export interface ReconciledBankRow {
   statementLine: BankStatementLine;
   confidence: BankMatchConfidence;
   suggestedMatch?: BankMatchCandidate;
   alternativeCandidates: BankMatchCandidate[];
+  shaparakSuggestion?: ShaparakBatchMatch;
+  isBankFeeRow?: boolean;
   isDuplicateInStatement: boolean;
   duplicateOfRowIds: string[];
   reviewStatus: BankReviewStatus;
@@ -276,6 +295,97 @@ function descriptionSimilarity(a: string, b: string): number {
   return overlap / Math.max(ta.size, tb.size);
 }
 
+function isShaparakDescriptor(desc: string): boolean {
+  const norm = toLatinDigits(desc).toLowerCase();
+  return /(شاپرک|کارتخوان|پوز|پایانه|shaparak|\bpos\b|psp|تسویه شبکه پرداخت)/.test(norm);
+}
+
+function isBankFeeDescriptor(desc: string): boolean {
+  const norm = toLatinDigits(desc).toLowerCase();
+  return /(کارمزد|هزینه بانکی|آبونمان|شاپرک کارمزد|حق اشتراک|تمبر|پیامک بانکی)/.test(norm);
+}
+
+function findBestShaparakBatchMatch(
+  stmt: BankStatementLine,
+  invoices: Invoice[],
+  maxLookbackDays = 3
+): ShaparakBatchMatch | undefined {
+  if (stmt.depositIrr <= 0 || invoices.length === 0) return undefined;
+  const stmtDay = shamsiToDayIndex(stmt.date);
+  if (!Number.isFinite(stmtDay)) return undefined;
+
+  const eligible = invoices
+    .filter((inv) => {
+      if (inv.status === 'cancelled' || inv.invoiceType === 'proforma') return false;
+      const paidBank = toExactIrr(inv.paidBank);
+      if (paidBank <= 0) return false;
+      const invDay = shamsiToDayIndex(inv.date);
+      if (!Number.isFinite(invDay)) return false;
+      const diff = stmtDay - invDay;
+      return diff >= 0 && diff <= maxLookbackDays;
+    })
+    .slice(0, 14);
+
+  if (eligible.length === 0) return undefined;
+
+  const isShaparakHint = isShaparakDescriptor(stmt.description);
+  const maxAllowedFee = (gross: number) =>
+    Math.max(250_000, Math.round(gross * 0.035));
+
+  // Search subsets (1..min(eligible.length, 10)) for closest gross >= deposit within realistic Shaparak MDR fee window
+  let bestSubset: Invoice[] | null = null;
+  let bestDiff = Number.POSITIVE_INFINITY;
+  const maxItems = Math.min(eligible.length, 10);
+
+  const dfs = (idx: number, chosen: Invoice[], sumBank: number) => {
+    if (chosen.length > 0) {
+      const fee = sumBank - stmt.depositIrr;
+      const maxFee = maxAllowedFee(sumBank);
+      if (fee >= 0 && fee <= maxFee) {
+        // Require either exact match, multiple aggregated invoices, or explicit Shaparak keyword
+        if (fee === 0 || chosen.length >= 2 || isShaparakHint) {
+          if (fee < bestDiff) {
+            bestDiff = fee;
+            bestSubset = [...chosen];
+          }
+        }
+      }
+      // Also allow exact match of gross when statement deposit is slightly above? No, deposit <= gross
+      if (sumBank > stmt.depositIrr + maxFee) return;
+    }
+    if (idx >= maxItems) return;
+
+    dfs(idx + 1, [...chosen, eligible[idx]], sumBank + toExactIrr(eligible[idx].paidBank));
+    dfs(idx + 1, chosen, sumBank);
+  };
+
+  dfs(0, [], 0);
+
+  if (!bestSubset || (bestSubset as Invoice[]).length === 0) return undefined;
+  const chosenList = bestSubset as Invoice[];
+  const grossIrr = sumIrr(chosenList.map((i) => toExactIrr(i.paidBank)));
+  const feeIrr = subIrr(grossIrr, stmt.depositIrr);
+  const feePct = grossIrr > 0 ? Number(((feeIrr / grossIrr) * 100).toFixed(2)) : 0;
+
+  return {
+    matchedInvoices: chosenList.map((i) => ({
+      invoiceId: i.id,
+      invoiceNumber: i.invoiceNumber,
+      date: i.date,
+      partyName: i.partyName,
+      paidBankIrr: toExactIrr(i.paidBank),
+    })),
+    grossInvoiceBankIrr: grossIrr,
+    netStatementDepositIrr: stmt.depositIrr,
+    estimatedFeeIrr: feeIrr,
+    feePercent: feePct,
+    reason:
+      feeIrr > 0
+        ? `تجمیع ${chosenList.length} فاکتور کارت‌خوان با کسر ${feePct}٪ کارمزد شاپرک`
+        : `تطابق دقیق تجمیعی ${chosenList.length} فاکتور کارت‌خوان`,
+  };
+}
+
 /**
  * Runs deterministic bank statement vs accounting ledger reconciliation.
  * Never auto-finalizes: all suggested matches remain `pending_review` until
@@ -285,6 +395,7 @@ export function runBankReconciliation(params: {
   bankAccountCode: string;
   statementLines: BankStatementLine[];
   vouchers: Voucher[];
+  invoices?: Invoice[];
   openingBankBalanceIrr?: number;
   priorDecisions?: Record<string, SavedReconciliationDecision>;
   maxDateToleranceDays?: number;
@@ -293,6 +404,7 @@ export function runBankReconciliation(params: {
     bankAccountCode,
     statementLines,
     vouchers,
+    invoices = [],
     priorDecisions = {},
     maxDateToleranceDays = 5,
   } = params;
@@ -432,11 +544,19 @@ export function runBankReconciliation(params: {
       if (matchedKey) usedBookKeys.add(matchedKey);
     }
 
+    const shaparakSuggestion =
+      !suggestedMatch && stmt.depositIrr > 0
+        ? findBestShaparakBatchMatch(stmt, invoices)
+        : undefined;
+    const isBankFeeRow = stmt.withdrawalIrr > 0 && isBankFeeDescriptor(stmt.description);
+
     rows.push({
       statementLine: stmt,
       confidence,
       suggestedMatch,
       alternativeCandidates: candidates.slice(0, 5),
+      shaparakSuggestion,
+      isBankFeeRow,
       isDuplicateInStatement: dupIds.length > 0,
       duplicateOfRowIds: dupIds,
       reviewStatus,

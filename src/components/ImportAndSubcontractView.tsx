@@ -31,7 +31,7 @@ import {
 } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { SmoothSwitch as Switch } from './ui/SmoothSwitch';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -1364,7 +1364,7 @@ export const ImportAndSubcontractView: React.FC<{
       {/* PRINTABLE BARCODE LABEL MODAL */}
       <AnimatePresence>
         {barcodeOrder && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -1373,15 +1373,15 @@ export const ImportAndSubcontractView: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-label="برچسب بارکد کارتن و شماره لات"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 backdrop-blur-md p-4 overflow-y-auto"
           >
-            <motion.div
+            <m.div
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto apex-bento-glass rounded-xl"
+              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto apex-bento-glass rounded-xl will-change-transform"
             >
             <div className="px-5 py-3.5 bg-slate-900/90 dark:bg-white/[0.04] dark:backdrop-blur-xl border-b border-slate-800/80 dark:border-white/[0.09] text-white flex items-center justify-between no-print">
               <div className="text-sm font-bold">برچسب بارکد کارتن و شماره لات نخ ({barcodeOrder.orderNumber})</div>
@@ -1423,8 +1423,8 @@ export const ImportAndSubcontractView: React.FC<{
                 <span>چاپ برچسب</span>
               </button>
             </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 

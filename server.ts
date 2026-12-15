@@ -484,6 +484,14 @@ export async function startServer() {
     });
   }
 
+  let resolveViteMiddlewares!: (mw: express.RequestHandler) => void;
+  let rejectViteMiddlewares!: (err: unknown) => void;
+  const viteMiddlewaresPromise = new Promise<express.RequestHandler>((resolve, reject) => {
+    resolveViteMiddlewares = resolve;
+    rejectViteMiddlewares = reject;
+  });
+  viteMiddlewaresPromise.catch(() => {});
+
   if (process.env.NODE_ENV !== 'production') {
     // Prevent Vite 8's @vite/client from opening a failing WebSocket to port 24678
     // behind Cloud Run's single-port proxy (including subpath bases like /Holo-11.29-/)
@@ -562,18 +570,11 @@ self.addEventListener('activate', (event) => {
 `);
     });
 
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: {
-        middlewareMode: true,
-        hmr: false,
-        ws: false,
-        allowedHosts: true,
-      },
-      appType: 'spa',
+    app.use((req, res, next) => {
+      viteMiddlewaresPromise
+        .then((middlewares) => middlewares(req, res, next))
+        .catch(next);
     });
-    viteServer = vite;
-    app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
     const staticMiddleware = express.static(distPath, {
@@ -606,13 +607,40 @@ self.addEventListener('activate', (event) => {
       console.error('[server] HTTP server runtime error:', err);
     });
     console.log(`Holoo Corporate Apex ERP running on http://0.0.0.0:${PORT}`);
-    return;
-  }
 
-  try {
-    await viteServer?.close();
-  } catch {
-    // ignore cleanup errors
+    if (process.env.NODE_ENV !== 'production') {
+      void (async () => {
+        try {
+          const { createServer: createViteServer } = await import('vite');
+          const vite = await createViteServer({
+            server: {
+              middlewareMode: true,
+              hmr: false,
+              ws: false,
+              allowedHosts: true,
+            },
+            appType: 'spa',
+          });
+          if (isShuttingDown) {
+            await vite.close().catch(() => {});
+            return;
+          }
+          viteServer = vite;
+          resolveViteMiddlewares(vite.middlewares as unknown as express.RequestHandler);
+        } catch (err) {
+          rejectViteMiddlewares(err);
+          console.error('[server] Fatal Vite startup error:', err);
+          try {
+            httpServer.closeAllConnections?.();
+            httpServer.close();
+          } catch {
+            // ignore close error
+          }
+          process.exit(1);
+        }
+      })();
+    }
+    return;
   }
 
   if (bindOutcome.status === 'already_healthy') {

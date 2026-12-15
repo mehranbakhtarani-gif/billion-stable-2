@@ -20,7 +20,7 @@ import { MESH_DEVICES, type SyncQueueStatus, type SyncQueueTarget } from '../lib
 import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
 import { Button as GlisseButton, Progress } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DRAWER_ANIMATE,
@@ -121,19 +121,19 @@ export const OfflineQueueMonitorDrawer: React.FC<{
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           dir="ltr"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex justify-end overflow-hidden bg-[#060911]/75 backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex justify-end overflow-hidden bg-[#060911]/75 backdrop-blur-md no-print"
           role="dialog"
           aria-modal="true"
           aria-label="مانیتور صف آفلاین و همگام‌سازی سه‌دستگاهی"
         >
           <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
-          <motion.div
+          <m.div
             dir="rtl"
             initial={MODAL_DRAWER_RIGHT_INITIAL}
             animate={MODAL_DRAWER_ANIMATE}
@@ -147,7 +147,7 @@ export const OfflineQueueMonitorDrawer: React.FC<{
                 onClose();
               }
             }}
-            className="apex-glass-popover relative z-10 w-full max-w-[min(42rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] overflow-hidden shadow-2xl border-r border-slate-200/80 dark:border-white/[0.1] flex flex-col"
+            className="apex-glass-popover relative z-10 w-full max-w-[min(42rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] overflow-hidden shadow-2xl border-r border-slate-200/80 dark:border-white/[0.1] flex flex-col will-change-transform"
           >
         {/* Header */}
         <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between gap-3">
@@ -415,8 +415,8 @@ export const OfflineQueueMonitorDrawer: React.FC<{
             })
           )}
         </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -15,7 +15,7 @@ import {
 import { useAccounting } from '../../context/AccountingContext';
 import { formatMoney, getTodayShamsi, toPersianDigits } from '../../shared/format';
 import type { ChequeDirection, VoucherType } from '../../types/accounting';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -426,7 +426,7 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -436,12 +436,12 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
           aria-modal="true"
           aria-label="اسکنر هوشمند اسناد مالی (Vision OCR)"
         >
-          <motion.div
+          <m.div
             initial={MODAL_DIALOG_INITIAL}
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
-            className="apex-glass-popover w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl"
+            className="apex-glass-popover will-change-transform w-full max-w-3xl max-h-[90dvh] overflow-y-auto rounded-2xl"
           >
         {/* Modal Header */}
         <div className="px-5 py-4 border-b border-slate-200/75 dark:border-white/[0.08] flex items-center justify-between gap-3 sticky top-0 bg-white/90 dark:bg-black/35 backdrop-blur-md z-10">
@@ -789,8 +789,8 @@ export const SmartVisionScannerModal: React.FC<SmartVisionScannerModalProps> = (
             </div>
           </div>
         </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

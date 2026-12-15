@@ -1,5 +1,5 @@
 import React from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Download, Loader2, LogOut, ShieldCheck, X } from 'lucide-react';
 
 import {
@@ -28,7 +28,7 @@ export const ExitConfirmationModal: React.FC<ExitConfirmationModalProps> = ({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="exit-confirm-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -39,14 +39,14 @@ export const ExitConfirmationModal: React.FC<ExitConfirmationModalProps> = ({
             if (!isBackingUp) onCancel();
           }}
         >
-          <motion.div
+          <m.div
             key="exit-confirm-dialog"
             initial={MODAL_DIALOG_INITIAL}
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="apex-glass-popover w-full max-w-sm rounded-[26px] shadow-2xl overflow-hidden flex flex-col"
+            className="apex-glass-popover will-change-transform w-full max-w-sm rounded-[26px] shadow-2xl overflow-hidden flex flex-col"
             dir="rtl"
             role="dialog"
             aria-modal="true"
@@ -127,8 +127,8 @@ export const ExitConfirmationModal: React.FC<ExitConfirmationModalProps> = ({
                 انصراف (ماندن در برنامه)
               </button>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

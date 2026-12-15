@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -17,6 +17,7 @@ import {
   parseShamsiDate,
   shamsiToExactDayNumber,
 } from '../lib/chequeAlerts';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import { formatCompactMoney, formatMoney, getTodayShamsi, toPersianDigits } from '../shared/format';
 import { ActiveModule, Cheque } from '../types/accounting';
 
@@ -598,13 +599,13 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
         <div className="xl:col-span-4 spatial-card apex-bento-glass rounded-2xl p-4">
           <AnimatePresence mode="wait">
             {selectedDayInfo ? (
-              <motion.div
+              <m.div
                 key={selectedDayInfo.dateStr}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.16 }}
-                className="space-y-3"
+                initial={{ opacity: 0, y: 8, scale: 0.985 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.985 }}
+                transition={GLOBAL_SPRING_TRANSITION}
+                className="space-y-3 will-change-transform"
               >
                 <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-white/[0.08]">
                   <div>
@@ -726,16 +727,18 @@ export const ChequeCashflowCalendar: React.FC<ChequeCashflowCalendarProps> = ({
                     ))}
                   </div>
                 )}
-              </motion.div>
+              </m.div>
             ) : (
-              <motion.div
+              <m.div
                 key="empty-day"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={GLOBAL_SPRING_TRANSITION}
                 className="py-12 text-center text-xs text-slate-500 dark:text-slate-400"
               >
                 برای مشاهده چک‌ها و تراز نقدینگی تجمعی، روی یکی از روزهای تقویم کلیک کنید.
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

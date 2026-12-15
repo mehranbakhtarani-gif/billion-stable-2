@@ -38,7 +38,7 @@ import type { LocalFirstMeshController } from '../hooks/useLocalFirstMeshSync';
 import { Button as GlisseButton, Progress } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DRAWER_ANIMATE,
@@ -251,13 +251,13 @@ export const SystemHealthDrawer: React.FC<SystemHealthDrawerProps> = ({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           dir="ltr"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
-          className="fixed inset-0 z-[80] flex justify-start overflow-hidden bg-[#060911]/75 dark:backdrop-blur-xs no-print"
+          className="fixed inset-0 z-[80] flex justify-start overflow-hidden bg-[#060911]/75 backdrop-blur-md no-print"
           role="dialog"
           aria-modal="true"
           aria-label="مرکز هوشمند پایش سلامت سیستم"
@@ -266,7 +266,7 @@ export const SystemHealthDrawer: React.FC<SystemHealthDrawerProps> = ({
           <div className="flex-1" onClick={onClose} aria-hidden="true" />
 
           {/* Glassmorphic Diagnostic Drawer */}
-          <motion.div
+          <m.div
             dir="rtl"
             initial={MODAL_DRAWER_LEFT_INITIAL}
             animate={MODAL_DRAWER_ANIMATE}
@@ -280,7 +280,7 @@ export const SystemHealthDrawer: React.FC<SystemHealthDrawerProps> = ({
                 onClose();
               }
             }}
-            className="apex-glass-popover w-full max-w-[min(48rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden text-right"
+            className="apex-glass-popover w-full max-w-[min(48rem,100vw)] min-w-0 h-[100dvh] max-h-[100dvh] border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden text-right will-change-transform"
           >
         {/* Top Drawer Header */}
         <div className="px-5 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
@@ -590,8 +590,8 @@ export const SystemHealthDrawer: React.FC<SystemHealthDrawerProps> = ({
           </span>
           <span className="font-code">میانبر سریع: Ctrl+Shift+H</span>
         </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

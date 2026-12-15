@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -38,13 +38,9 @@ import {
 import { formatCompactMoney, formatMoney, toPersianDigits } from '../../shared/format';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import type { PreApprovalRiskAudit } from '../../lib/smartAutomationEngine';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 import { triggerFlyToTarget } from '../../lib/uxMotionPrinciples';
 import { AnimatedMetricValue } from '../ui/AnimatedMetricValue';
-
-const snappyTransition = {
-  duration: 0.18,
-  ease: [0.16, 1, 0.3, 1] as const,
-};
 
 interface PendingApprovalSummaryCardsProps {
   summary: PendingApprovalsSummary;
@@ -684,13 +680,13 @@ export const PendingApprovalSummaryCards: React.FC<PendingApprovalSummaryCardsPr
       {/* Interactive Pending Approvals Viewer (Filter by Document Type + Search + One-Click Action Cards) */}
       <AnimatePresence initial={false}>
         {isViewerOpen && (
-          <motion.div
+          <m.div
             key="pending-approvals-interactive-viewer"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            transition={snappyTransition}
-            className="space-y-3.5 pt-1"
+            transition={GLOBAL_SPRING_TRANSITION}
+            className="space-y-3.5 pt-1 will-change-transform"
           >
             {/* Interactive Filter Toolbar — Clean Segmented Controls + Live Fuzzy Search */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-2 border-b border-slate-200/70 dark:border-white/[0.08]">
@@ -754,13 +750,13 @@ export const PendingApprovalSummaryCards: React.FC<PendingApprovalSummaryCardsPr
             {/* Inline Confirmation Banner After One-Click Quick Approval */}
             <AnimatePresence initial={false}>
               {recentApprovedNote && (
-                <motion.div
+                <m.div
                   key="quick-approve-feedback"
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={snappyTransition}
-                  className="px-4 py-2.5 rounded-xl bg-emerald-500/12 border border-emerald-400/35 flex items-center justify-between gap-3 text-xs text-emerald-800 dark:text-emerald-200"
+                  initial={{ opacity: 0, y: -4, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                  transition={GLOBAL_SPRING_TRANSITION}
+                  className="px-4 py-2.5 rounded-xl bg-emerald-500/12 border border-emerald-400/35 flex items-center justify-between gap-3 text-xs text-emerald-800 dark:text-emerald-200 will-change-transform"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-300 shrink-0" />
@@ -774,7 +770,7 @@ export const PendingApprovalSummaryCards: React.FC<PendingApprovalSummaryCardsPr
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
@@ -850,14 +846,14 @@ export const PendingApprovalSummaryCards: React.FC<PendingApprovalSummaryCardsPr
                             : 'apex-obsidian-badge-cyan';
 
                       return (
-                        <motion.article
+                        <m.article
                           key={`${item.docType}-${item.id}`}
                           layout="position"
-                          initial={{ opacity: 0, scale: 0.98 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={{ opacity: 0, scale: 0.96 }}
-                          transition={snappyTransition}
-                          className="spatial-card apex-bento-glass rounded-2xl hover:border-cyan-400/40 p-4 flex flex-col justify-between gap-3.5 transition-all"
+                          initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.95 }}
+                          transition={GLOBAL_SPRING_TRANSITION}
+                          className="spatial-card apex-bento-glass rounded-2xl hover:border-cyan-400/40 p-4 flex flex-col justify-between gap-3.5 transition-all will-change-transform"
                         >
                           {/* Top Row: Clean Metadata Kicker & Explicit Glass Pill Status */}
                           <div className="space-y-2.5">
@@ -1005,7 +1001,7 @@ export const PendingApprovalSummaryCards: React.FC<PendingApprovalSummaryCardsPr
                               بررسی
                             </button>
                           </div>
-                        </motion.article>
+                        </m.article>
                       );
                     })}
                   </AnimatePresence>
@@ -1027,7 +1023,7 @@ export const PendingApprovalSummaryCards: React.FC<PendingApprovalSummaryCardsPr
                 )}
               </div>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

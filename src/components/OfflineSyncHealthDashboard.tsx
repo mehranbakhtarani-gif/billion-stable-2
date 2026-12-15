@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { LayoutGroup, m } from 'framer-motion';
 import {
   Activity,
   AlertTriangle,
@@ -35,14 +35,8 @@ import {
   syncConflictModeToCloudPolicy,
   type SyncConflictDefaultMode,
 } from '../lib/syncConflictResolver';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import { formatShamsiFromIso, toPersianDigits } from '../shared/format';
-
-const snappySpring = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 32,
-  mass: 0.8,
-};
 
 function formatByteSize(bytes: number): string {
   if (!bytes || bytes <= 0) return '۰ کیلوبایت';
@@ -517,57 +511,57 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <motion.button
+          <m.button
             type="button"
             whileTap={{ scale: 0.96 }}
-            transition={snappySpring}
+            transition={GLOBAL_SPRING_TRANSITION}
             onClick={() => void probeIndexedDb()}
             disabled={probingIdb}
-            className="spatial-cta-gradient h-11 sm:h-10 px-3.5 rounded-xl disabled:opacity-60 text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="spatial-cta-gradient h-11 sm:h-10 px-3.5 rounded-xl disabled:opacity-60 text-xs font-semibold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer will-change-transform"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${probingIdb ? 'animate-spin' : ''}`} />
             <span>{probingIdb ? 'در حال پایش...' : 'بروزرسانی زنده'}</span>
-          </motion.button>
+          </m.button>
 
           {onOpenQueueMonitor && (
-            <motion.button
+            <m.button
               type="button"
               whileTap={{ scale: 0.96 }}
-              transition={snappySpring}
+              transition={GLOBAL_SPRING_TRANSITION}
               onClick={onOpenQueueMonitor}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer will-change-transform"
             >
               <Activity className="w-3.5 h-3.5" />
               <span>
                 صف آفلاین ({toPersianDigits(totalPendingOutbox)})
               </span>
-            </motion.button>
+            </m.button>
           )}
 
           {onOpenAuditSyncTab && (
-            <motion.button
+            <m.button
               type="button"
               whileTap={{ scale: 0.96 }}
-              transition={snappySpring}
+              transition={GLOBAL_SPRING_TRANSITION}
               onClick={onOpenAuditSyncTab}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer will-change-transform"
             >
               <GitCompareArrows className="w-3.5 h-3.5" />
               <span>نمای کامل</span>
-            </motion.button>
+            </m.button>
           )}
 
           {onOpenSystemHealth && (
-            <motion.button
+            <m.button
               type="button"
               whileTap={{ scale: 0.96 }}
-              transition={snappySpring}
+              transition={GLOBAL_SPRING_TRANSITION}
               onClick={onOpenSystemHealth}
-              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="h-11 sm:h-10 px-3.5 rounded-xl bg-white dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.11] hover:bg-slate-50 dark:hover:bg-white/[0.09] text-slate-700 dark:text-slate-200 text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer will-change-transform"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>اسکن کل سیستم</span>
-            </motion.button>
+            </m.button>
           )}
         </div>
       </div>
@@ -575,11 +569,11 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
       {/* 3-Card Bento KPI Row: Last Sync · IndexedDB Engine · ConflictResolution Status */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Card 1: Last Sync Snapshot */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...snappySpring, delay: 0.02 }}
-          className="spatial-card apex-bento-glass p-5 rounded-2xl bg-slate-900/92 dark:bg-transparent text-white border border-slate-800/80 dark:border-white/[0.1] flex flex-col justify-between"
+        <m.div
+          initial={{ opacity: 0, y: 12, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...GLOBAL_SPRING_TRANSITION, delay: 0.02 }}
+          className="spatial-card apex-bento-glass p-5 rounded-2xl bg-slate-900/92 dark:bg-transparent text-white border border-slate-800/80 dark:border-white/[0.1] flex flex-col justify-between will-change-transform"
         >
           <div className="flex items-center justify-between gap-2 text-xs text-slate-300">
             <span className="font-medium">آخرین ثبت و همگام‌سازی</span>
@@ -611,14 +605,14 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               {toPersianDigits(totalPendingOutbox)} بسته
             </span>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Card 2: IndexedDB Storage Health */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...snappySpring, delay: 0.06 }}
-          className="p-5 rounded-2xl apex-bento-glass flex flex-col justify-between"
+        <m.div
+          initial={{ opacity: 0, y: 12, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...GLOBAL_SPRING_TRANSITION, delay: 0.06 }}
+          className="p-5 rounded-2xl apex-bento-glass flex flex-col justify-between will-change-transform"
         >
           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="font-medium">وضعیت پایگاه داده IndexedDB</span>
@@ -693,14 +687,14 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               </button>
             )}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* Card 3: ConflictResolution Flag Summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...snappySpring, delay: 0.1 }}
-          className="p-5 rounded-2xl apex-bento-glass flex flex-col justify-between"
+        <m.div
+          initial={{ opacity: 0, y: 12, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...GLOBAL_SPRING_TRANSITION, delay: 0.1 }}
+          className="p-5 rounded-2xl apex-bento-glass flex flex-col justify-between will-change-transform"
         >
           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span className="font-medium">وضعیت پرچم‌های ConflictResolution</span>
@@ -742,7 +736,7 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               Dexie: {toPersianDigits(localMesh?.dexieRecordCount ?? 0)} رکورد
             </span>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Main 12-Col Bento Breakdown: Left/Right Split (Sync Channels & IndexedDB Stores vs ConflictResolution Flags) */}
@@ -762,16 +756,16 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
               </div>
               <div className="flex items-center gap-2">
                 {localMesh?.selectedPeerId && (
-                  <motion.button
+                  <m.button
                     type="button"
                     whileTap={{ scale: 0.96 }}
-                    transition={snappySpring}
+                    transition={GLOBAL_SPRING_TRANSITION}
                     onClick={() => void localMesh.triggerP2PSyncNow()}
                     disabled={localMesh.isP2PSyncing}
-                    className="h-9 px-3 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium whitespace-nowrap cursor-pointer disabled:opacity-50"
+                    className="h-9 px-3 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-medium whitespace-nowrap cursor-pointer disabled:opacity-50 will-change-transform"
                   >
                     {localMesh.isP2PSyncing ? 'در حال سینک P2P...' : 'سینک P2P'}
-                  </motion.button>
+                  </m.button>
                 )}
               </div>
             </div>
@@ -994,38 +988,40 @@ export const OfflineSyncHealthDashboard: React.FC<OfflineSyncHealthDashboardProp
             </div>
 
             {/* Interactive Segmented Control with Framer Motion layoutId */}
-            <div
-              className="apex-seg-track p-1.5 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-1"
-              role="radiogroup"
-              aria-label="انتخاب سیاست پیش‌فرض حل تداخل"
-            >
-              {CONFLICT_MODES.map((m) => {
-                const isActive = activeConflictMode === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={isActive}
-                    onClick={() => handleChangeConflictMode(m.id)}
-                    className={`apex-seg-tab relative min-h-[44px] px-2.5 py-2 rounded-lg text-center ${
-                      isActive ? 'apex-seg-tab--active' : ''
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId={`conflictModeIndicator_${instanceId}`}
-                        transition={snappySpring}
-                        className="apex-seg-lens absolute inset-0 rounded-lg"
-                      />
-                    )}
-                    <span className="apex-seg-label relative z-10 block text-[11px] leading-tight">
-                      {m.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            <LayoutGroup id={`conflictModeGroup_${instanceId}`}>
+              <div
+                className="apex-seg-track p-1.5 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-1"
+                role="radiogroup"
+                aria-label="انتخاب سیاست پیش‌فرض حل تداخل"
+              >
+                {CONFLICT_MODES.map((item) => {
+                  const isActive = activeConflictMode === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={isActive}
+                      onClick={() => handleChangeConflictMode(item.id)}
+                      className={`apex-seg-tab relative min-h-[44px] px-2.5 py-2 rounded-lg text-center ${
+                        isActive ? 'apex-seg-tab--active' : ''
+                      }`}
+                    >
+                      {isActive && (
+                        <m.div
+                          layoutId={`conflictModeIndicator_${instanceId}`}
+                          transition={GLOBAL_SPRING_TRANSITION}
+                          className="apex-seg-lens absolute inset-0 rounded-lg will-change-transform"
+                        />
+                      )}
+                      <span className="apex-seg-label relative z-10 block text-[11px] leading-tight">
+                        {item.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </LayoutGroup>
 
             {/* Detailed Flags List */}
             <div className="divide-y divide-slate-100 dark:divide-white/[0.06] border-t border-b border-slate-100 dark:border-white/[0.08]">

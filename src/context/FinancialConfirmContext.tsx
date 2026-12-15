@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { AlertTriangle, ShieldAlert, X } from 'lucide-react';
 import {
   MODAL_BACKDROP_TRANSITION,
@@ -123,7 +123,7 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
       {children}
       <AnimatePresence>
         {pending && (
-          <motion.div
+          <m.div
             key="financial-confirm-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -138,13 +138,13 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
               if (e.target === e.currentTarget) settle(false);
             }}
           >
-            <motion.div
+            <m.div
               key="financial-confirm-dialog"
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
-              className="apex-glass-popover w-full max-w-md rounded-2xl shadow-2xl overflow-hidden"
+              className="apex-glass-popover w-full max-w-md rounded-2xl shadow-2xl overflow-hidden will-change-transform"
             >
             <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3 border-b border-slate-200/75 dark:border-white/[0.08]">
               <div className="flex items-center gap-3 min-w-0">
@@ -230,8 +230,8 @@ export const FinancialConfirmProvider: React.FC<{ children: React.ReactNode }> =
                 {pending.options.confirmLabel || 'تأیید و اجرا'}
               </button>
             </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </FinancialConfirmContext.Provider>

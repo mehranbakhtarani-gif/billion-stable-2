@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { Check, Columns3, Pin, RotateCcw } from 'lucide-react';
 import { toPersianDigits } from '../shared/format';
 import {
@@ -174,23 +174,23 @@ export const TableColumnCustomizer: React.FC<TableColumnCustomizerProps> = ({
         <span>ستون‌ها</span>
         <AnimatePresence initial={false}>
           {hiddenCount > 0 && (
-            <motion.span
+            <m.span
               key="col-hidden-count"
               initial={prefersReducedMotion ? { opacity: 1 } : FILTER_CHIP_INITIAL}
               animate={FILTER_CHIP_ANIMATE}
               exit={prefersReducedMotion ? { opacity: 0 } : FILTER_CHIP_EXIT}
               transition={prefersReducedMotion ? { duration: 0.01 } : FILTER_CHIP_TRANSITION}
-              className="font-code text-[10.5px] font-semibold"
+              className="font-code text-[10.5px] font-semibold will-change-transform"
             >
               ({toPersianDigits(columns.length - hiddenCount)}/{toPersianDigits(columns.length)})
-            </motion.span>
+            </m.span>
           )}
         </AnimatePresence>
       </button>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={prefersReducedMotion ? { opacity: 1 } : SEARCH_DROPDOWN_INITIAL}
             animate={SEARCH_DROPDOWN_ANIMATE}
             exit={prefersReducedMotion ? { opacity: 0 } : SEARCH_DROPDOWN_EXIT}
@@ -260,7 +260,7 @@ export const TableColumnCustomizer: React.FC<TableColumnCustomizerProps> = ({
                 );
               })}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

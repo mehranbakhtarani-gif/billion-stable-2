@@ -34,7 +34,7 @@ import {
   type KpiCardOverride,
 } from '../../lib/dashboardLayout';
 import { toPersianDigits } from '../../shared/format';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -223,7 +223,7 @@ export const DashboardCardManagerModal: React.FC<DashboardCardManagerModalProps>
   const modalContent = (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           dir="rtl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -235,13 +235,13 @@ export const DashboardCardManagerModal: React.FC<DashboardCardManagerModalProps>
           aria-modal="true"
           aria-label="تنظیمات کارت‌ها و چیدمان داشبورد"
         >
-          <motion.div
+          <m.div
             initial={MODAL_DIALOG_INITIAL}
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="apex-glass-popover w-full max-w-3xl max-h-[88vh] flex flex-col rounded-2xl overflow-hidden"
+            className="apex-glass-popover will-change-transform w-full max-w-3xl max-h-[88vh] flex flex-col rounded-2xl overflow-hidden"
           >
         {/* Header */}
         <div className="px-4 sm:px-5 py-3.5 border-b border-slate-200/75 dark:border-white/[0.08] flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
@@ -859,8 +859,8 @@ export const DashboardCardManagerModal: React.FC<DashboardCardManagerModalProps>
             بستن
           </button>
         </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

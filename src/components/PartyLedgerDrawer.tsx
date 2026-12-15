@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
+import { MODAL_BACKDROP_TRANSITION } from '../lib/modalMotion';
 import {
   AlertTriangle,
   ArrowDownLeft,
@@ -690,26 +692,26 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
   return (
     <AnimatePresence>
       {party && (
-        <motion.div
+        <m.div
           key="party-ledger-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
+          transition={MODAL_BACKDROP_TRANSITION}
           className="fixed inset-0 z-[80] flex justify-end bg-[#04070E]/75 backdrop-blur-md"
           onClick={onClose}
         >
-          <motion.aside
+          <m.aside
             role="dialog"
             aria-modal="true"
             aria-label="کارت حساب طرف‌حساب"
             key={`party-drawer-${party.id}`}
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ type: 'spring', stiffness: 420, damping: 38, mass: 0.8 }}
+            initial={{ x: '-100%', opacity: 0.9 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: '-100%', opacity: 0.9, transition: { duration: 0.18, ease: [0.4, 0, 1, 1] } }}
+            transition={GLOBAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="apex-glass-popover w-full max-w-2xl h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden"
+            className="apex-glass-popover w-full max-w-2xl h-full border-r border-slate-200/80 dark:border-white/[0.1] shadow-2xl flex flex-col overflow-hidden will-change-transform"
             dir="rtl"
           >
             {/* Header */}
@@ -769,8 +771,8 @@ export const PartyLedgerDrawer: React.FC<PartyLedgerDrawerProps> = ({
 
             {renderKpiAndTabs()}
             {renderContentScrollArea()}
-          </motion.aside>
-        </motion.div>
+          </m.aside>
+        </m.div>
       )}
     </AnimatePresence>
   );

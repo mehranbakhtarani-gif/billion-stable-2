@@ -28,7 +28,7 @@ import {
 } from '../shared/format';
 import { mulQtyByIrr } from '../shared/moneyMath';
 import { computeInventoryIntelligence, ProductSmartForecast } from '../lib/smartIntelligence';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -853,7 +853,7 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
       {/* Printable Formal Purchase Requisition Modal */}
       <AnimatePresence>
         {showRequisitionPrint && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -861,13 +861,13 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
             className="fixed inset-0 z-[80] bg-[#04070E]/75 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setShowRequisitionPrint(false)}
           >
-            <motion.div
+            <m.div
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="apex-glass-popover w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+              className="apex-glass-popover w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl overflow-hidden flex flex-col will-change-transform"
             >
             <div className="px-5 py-3.5 border-b border-slate-200/80 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 no-print">
               <div>
@@ -985,8 +985,8 @@ export const SmartReorderDashboard: React.FC<SmartReorderDashboardProps> = ({
                 <div className="border-t border-slate-300 pt-2">تأیید مدیر مالی</div>
               </div>
             </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

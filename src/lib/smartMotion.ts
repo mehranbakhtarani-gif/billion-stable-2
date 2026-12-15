@@ -469,12 +469,24 @@ export function useRenderQualityMode(): RenderQualityState {
 }
 
 /**
+ * Global native 60fps physics-based spring transition shared across the entire application
+ * via `<MotionConfig transition={GLOBAL_SPRING_TRANSITION}>` and motion primitives.
+ */
+export const GLOBAL_SPRING_TRANSITION: Transition = {
+  type: 'spring',
+  stiffness: 350,
+  damping: 30,
+  mass: 0.8,
+};
+
+/**
  * Framer Motion staggered container & card item variants for the Glassmorphic Bento Grid.
- * Automatically disables heavy stagger in reducedMotion or 'eco' performance tier, and keeps
- * 60/120Hz crisp and fast without stalling layout/compositing.
+ * Implements Staggered Card Unstacking: cards start slightly stacked/scaled down and smoothly
+ * unfold, unstack, and slide into their grid cells using fluid spring physics (GPU-only
+ * `transform` & `opacity`). Automatically disables heavy stagger in reducedMotion or 'eco' tier.
  */
 export function buildBentoEntranceVariants(
-  fpsTier: SmartFpsTier,
+  _fpsTier: SmartFpsTier,
   reducedMotion = false,
   perfTier?: AdaptivePerfTier
 ): {
@@ -488,26 +500,11 @@ export function buildBentoEntranceVariants(
         visible: { opacity: 1 },
       },
       item: {
-        hidden: { opacity: 1, y: 0 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.01 } },
+        hidden: { opacity: 1, y: 0, scale: 1 },
+        visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.01 } },
       },
     };
   }
-
-  const transition: Transition =
-    fpsTier === 120
-      ? {
-          type: 'spring',
-          stiffness: 440,
-          damping: 29,
-          mass: 0.72,
-        }
-      : {
-          type: 'spring',
-          stiffness: 400,
-          damping: 28,
-          mass: 0.76,
-        };
 
   return {
     container: {
@@ -515,23 +512,24 @@ export function buildBentoEntranceVariants(
       visible: {
         opacity: 1,
         transition: {
-          staggerChildren: 0.034,
-          delayChildren: 0.012,
+          staggerChildren: 0.052,
+          delayChildren: 0.025,
         },
       },
     },
     item: {
       hidden: {
         opacity: 0,
-        y: 12,
-        scale: 0.982,
+        y: 26,
+        scale: 0.93,
       },
       visible: {
         opacity: 1,
         y: 0,
         scale: 1,
-        transition,
+        transition: GLOBAL_SPRING_TRANSITION,
       },
     },
   };
 }
+

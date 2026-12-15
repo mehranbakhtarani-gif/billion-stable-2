@@ -75,11 +75,11 @@ import {
 import { localParseVoucher } from '../lib/localSmallLlm';
 import { SmartSearchCombobox, SmartSearchOption } from './SmartSearchCombobox';
 import { FuzzyTableOption, FuzzyTableSearch } from './FuzzyTableSearch';
-import { VoiceInputButton } from './VoiceInputButton';
+
 import { MoneyInput } from './ui/MoneyInput';
 import { EmptyState } from './ui/EmptyState';
 import { VoucherTemplateBar } from './VoucherTemplateBar';
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m } from 'framer-motion';
 import { VoucherTemplatesManagerModal } from './VoucherTemplatesManagerModal';
 import { ResourcePressureBanner } from './ResourcePressureBanner';
 import { AccountingHealthStrip, HealthIssueKey } from './AccountingHealthStrip';
@@ -1487,10 +1487,10 @@ export const VouchersView: React.FC<{
                   }`}
                 >
                   {viewMode === 'journal' && (
-                    <motion.span
+                    <m.span
                       layoutId="vouchers-view-mode-bg"
                       transition={FILTER_PILL_SPRING}
-                      className="apex-seg-lens absolute inset-0 rounded-lg"
+                      className="apex-seg-lens absolute inset-0 rounded-lg will-change-transform"
                     />
                   )}
                   <span className="apex-seg-label relative z-10">دفتر روزنامه ({toPersianDigits(vouchers.length)})</span>
@@ -1505,10 +1505,10 @@ export const VouchersView: React.FC<{
                   }`}
                 >
                   {viewMode === 'cartable' && (
-                    <motion.span
+                    <m.span
                       layoutId="vouchers-view-mode-bg"
                       transition={FILTER_PILL_SPRING}
-                      className="apex-seg-lens absolute inset-0 rounded-lg"
+                      className="apex-seg-lens absolute inset-0 rounded-lg will-change-transform"
                     />
                   )}
                   <span className="apex-seg-label relative z-10 gap-1.5">
@@ -1896,15 +1896,6 @@ export const VouchersView: React.FC<{
                   }}
                   placeholder="به فارسی بگویید یا بنویسید؛ مثلاً: پرداخت ۴۵ میلیون تومان اجاره انبار شادآباد از بانک ملت..."
                   className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-cyan-300/70 dark:border-white/[0.1] bg-white/85 dark:bg-white/[0.04] text-slate-900 dark:text-white focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20"
-                />
-                <VoiceInputButton
-                  compact
-                  label="ورود صوتی"
-                  onTranscript={(spoken) => {
-                    setAiPrompt((prev) => (prev ? `${prev} ${spoken}` : spoken));
-                    showToast('متن فارسی از صدای شما دریافت شد؛ دکمه «تبدیل به سند دوبل» را بزنید.');
-                  }}
-                  onError={(msg) => showToast(msg)}
                 />
                 <button
                   type="button"
@@ -2733,7 +2724,7 @@ export const VouchersView: React.FC<{
                 <div className="divide-y divide-slate-100 dark:divide-white/[0.06]">
                   <AnimatePresence initial={false} mode="popLayout">
                     {draftVouchers.map((v) => (
-                      <motion.div
+                      <m.div
                         key={v.id}
                         layout="position"
                         layoutId={`cartable-draft-${v.id}`}
@@ -2741,7 +2732,7 @@ export const VouchersView: React.FC<{
                         animate={TABLE_ROW_ANIMATE}
                         exit={TABLE_ROW_EXIT}
                         transition={ROW_LAYOUT_TRANSITION}
-                        className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-slate-50 dark:hover:bg-white/[0.05]"
+                        className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:bg-slate-50 dark:hover:bg-white/[0.05] will-change-transform"
                       >
                         <div className="flex items-start gap-2.5 min-w-0">
                           <input
@@ -2805,7 +2796,7 @@ export const VouchersView: React.FC<{
                             دائم‌سازی
                           </button>
                         </div>
-                      </motion.div>
+                      </m.div>
                     ))}
                   </AnimatePresence>
                 </div>
@@ -2866,10 +2857,10 @@ export const VouchersView: React.FC<{
                           }`}
                         >
                           {isActive && (
-                            <motion.span
+                            <m.span
                               layoutId="vouchers-status-active-bg"
                               transition={FILTER_PILL_SPRING}
-                              className="apex-seg-lens absolute inset-0 rounded-lg"
+                              className="apex-seg-lens absolute inset-0 rounded-lg will-change-transform"
                             />
                           )}
                           <span className="apex-seg-label relative z-10">{t.label}</span>
@@ -3088,12 +3079,12 @@ export const VouchersView: React.FC<{
                     style={{ height: voucherVirtualList.topPadding }}
                   />
                 )}
-                <motion.div
+                <m.div
                   key={voucherFilterAnimKey}
                   initial={{ opacity: 0.65 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.2, ease: 'easeOut' }}
-                  className="divide-y divide-slate-100 dark:divide-white/[0.06]"
+                  className="divide-y divide-slate-100 dark:divide-white/[0.06] will-change-transform"
                 >
                   <AnimatePresence mode="popLayout">
                     {(() => {
@@ -3130,7 +3121,7 @@ export const VouchersView: React.FC<{
                         const isUnbalanced = v.totalDebit !== v.totalCredit;
                         const firstParty = v.lines.find((l) => l.partyName)?.partyName;
                         return (
-                          <motion.div
+                          <m.div
                             key={v.id}
                             role="button"
                             tabIndex={0}
@@ -3158,7 +3149,7 @@ export const VouchersView: React.FC<{
                               setSelectedId(v.id);
                             }
                           }}
-                          className={`relative w-full text-right transition-colors cursor-pointer ${
+                          className={`relative w-full text-right transition-colors cursor-pointer will-change-transform ${
                             tableDensity === 'compact' ? 'px-3.5 py-2.5' : 'p-4'
                           } ${
                             active
@@ -3279,7 +3270,7 @@ export const VouchersView: React.FC<{
                               </div>
                             </div>
                           </div>
-                        </motion.div>
+                        </m.div>
                       );
                     });
                   })()}
@@ -3304,7 +3295,7 @@ export const VouchersView: React.FC<{
                       compact
                     />
                   )}
-                </motion.div>
+                </m.div>
                 {voucherVirtualList.bottomPadding > 0 && (
                   <div
                     aria-hidden="true"
@@ -3770,7 +3761,7 @@ export const VouchersView: React.FC<{
                       {displayedDetailLines.map(({ line: l, origIdx }, rowIdx) => {
                         const selIsFx = isForeignCurrency(selectedVoucher.currencyCode);
                         return (
-                          <motion.tr
+                          <m.tr
                             key={`${selectedVoucher.id}-${origIdx}-${detailSortField || 'none'}-${detailSortDir}`}
                             initial={{ opacity: 0, y: 4 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -3779,7 +3770,7 @@ export const VouchersView: React.FC<{
                               delay: Math.min(rowIdx, 12) * 0.015,
                               ease: 'easeOut',
                             }}
-                            className="hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.05] transition-colors"
+                            className="hover:bg-slate-50/80 dark:hover:bg-cyan-400/[0.05] transition-colors will-change-transform"
                           >
                             <td className="py-3 px-4 font-code font-semibold text-cyan-800 dark:text-cyan-300">
                               <AccountQuickPeek
@@ -3830,7 +3821,7 @@ export const VouchersView: React.FC<{
                                 </div>
                               )}
                             </td>
-                          </motion.tr>
+                          </m.tr>
                         );
                       })}
                     </tbody>
@@ -3906,14 +3897,12 @@ export const VouchersView: React.FC<{
       )}
 
       {/* Live Paper Print Preview Modal with Auto Draft/Permanent Status Stamp */}
-      {previewVoucherIds && previewVoucherIds.length > 0 && (
-        <PrintPreviewModal
-          open={Boolean(previewVoucherIds && previewVoucherIds.length > 0)}
-          onClose={() => setPreviewVoucherIds(null)}
-          initialMode="vouchers"
-          initialVoucherIds={previewVoucherIds}
-        />
-      )}
+      <PrintPreviewModal
+        open={Boolean(previewVoucherIds && previewVoucherIds.length > 0)}
+        onClose={() => setPreviewVoucherIds(null)}
+        initialMode="vouchers"
+        initialVoucherIds={previewVoucherIds || undefined}
+      />
 
       {/* Templates Manager Modal (Create, Edit, Clone, Delete & One-Click Load) */}
       {showTemplateManager && (
@@ -3963,13 +3952,13 @@ export const VouchersView: React.FC<{
       {/* Floating Bulk Action Bar for Selected Vouchers */}
       <AnimatePresence>
         {selectedVouchersBulkSummary.count > 0 && (
-          <motion.div
+          <m.div
             key="vouchers-bulk-bar"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-            className="apex-glass-popover fixed bottom-[calc(env(safe-area-inset-bottom,0px)+130px)] md:bottom-4 left-1/2 -translate-x-1/2 z-[52] w-[min(calc(100vw-2rem),800px)] rounded-2xl border border-slate-700/70 dark:border-white/[0.12] bg-slate-900/90 text-white shadow-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print"
+            className="apex-glass-popover fixed bottom-[calc(env(safe-area-inset-bottom,0px)+130px)] md:bottom-4 left-1/2 -translate-x-1/2 z-[52] w-[min(calc(100vw-2rem),800px)] rounded-2xl border border-slate-700/70 dark:border-white/[0.12] bg-slate-900/90 text-white shadow-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print will-change-transform"
           >
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-400">
@@ -4058,23 +4047,23 @@ export const VouchersView: React.FC<{
               entityLabel="سند"
               variant="embedded-dark"
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Bulk Delete Confirmation Dialog */}
       <AnimatePresence>
         {showBulkDeleteConfirm && (
-          <motion.div
+          <m.div
             key="vouchers-bulk-delete-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-sm flex items-center justify-center p-4 no-print"
+            className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-md flex items-center justify-center p-4 no-print"
             onClick={() => !bulkDeleting && setShowBulkDeleteConfirm(false)}
           >
-            <motion.div
+            <m.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="bulk-delete-vouchers-title"
@@ -4083,7 +4072,7 @@ export const VouchersView: React.FC<{
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-2xl apex-bento-glass shadow-2xl p-5 space-y-4 text-right"
+              className="w-full max-w-md rounded-2xl apex-bento-glass shadow-2xl p-5 space-y-4 text-right will-change-transform"
             >
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">
@@ -4151,8 +4140,8 @@ export const VouchersView: React.FC<{
                   </span>
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
       <MonthEndCloseModal

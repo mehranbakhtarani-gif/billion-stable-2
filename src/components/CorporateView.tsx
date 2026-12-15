@@ -32,7 +32,7 @@ import {
 } from 'glisse';
 import { ScrollableSegmentedStrip } from './ui/ScrollableSegmentedStrip';
 import { AnimatedTabPanel } from './ui/AnimatedTabPanel';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -1055,7 +1055,7 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
       {/* Printable Official Payslip Modal */}
       <AnimatePresence>
         {selectedPayslip && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -1064,15 +1064,15 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
             role="dialog"
             aria-modal="true"
             aria-label="فیش حقوقی رسمی"
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 p-3 sm:p-4 overflow-y-auto"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#060911]/75 backdrop-blur-md p-3 sm:p-4 overflow-y-auto"
           >
-            <motion.div
+            <m.div
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-xl apex-bento-glass p-5 sm:p-6 space-y-4 print-container text-xs"
+              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto rounded-xl apex-bento-glass p-5 sm:p-6 space-y-4 print-container text-xs will-change-transform"
             >
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/[0.08] pb-3">
               <div>
@@ -1196,8 +1196,8 @@ export const CorporateView: React.FC<CorporateViewProps> = ({ initialIntent, cle
                 {formatMoney(selectedPayslip.netPay, unit)}
               </span>
             </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 

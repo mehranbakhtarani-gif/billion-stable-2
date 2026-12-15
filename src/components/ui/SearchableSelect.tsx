@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Search, ChevronDown } from 'lucide-react';
 import { toPersianDigits } from '../../shared/format';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 
 export interface SelectOption {
   value: string;
@@ -73,12 +74,12 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+          <m.div
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 4, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="apex-glass-popover absolute top-full left-0 right-0 z-[80] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-72 no-print"
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={GLOBAL_SPRING_TRANSITION}
+            className="apex-glass-popover will-change-transform absolute top-full left-0 right-0 z-[80] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-72 no-print"
           >
             {/* Search Bar */}
             <div className="p-2.5 border-b border-slate-200/75 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.025]">
@@ -148,7 +149,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
             <div className="px-3 py-2 border-t border-slate-200/75 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.025] text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
               <span>تعداد: {toPersianDigits(filtered.length)}</span>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

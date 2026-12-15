@@ -44,7 +44,7 @@ import {
 } from '../lib/accountingReportExport';
 import { ReportPrintPdfModal } from './ReportPrintPdfModal';
 import { MessengerShareActions } from './MessengerShareActions';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion';
 import { SmartSearchCombobox, SmartSearchOption } from './SmartSearchCombobox';
 import { ResourcePressureBanner } from './ResourcePressureBanner';
 import { useMemoryLeakGuard } from '../hooks/useMemoryLeakGuard';
@@ -892,13 +892,13 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           >
             <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
             <span>ابزارها و فیلترهای گزارش</span>
-            <motion.span
+            <m.span
               animate={{ rotate: showMobileReportTools ? 180 : 0 }}
               transition={prefersReducedMotion ? { duration: 0.01 } : SEARCH_DROPDOWN_SPRING}
-              className="inline-flex"
+              className="inline-flex will-change-transform"
             >
               <ChevronDown className="w-3.5 h-3.5" />
-            </motion.span>
+            </m.span>
           </button>
 
           <AnimatedFilterPanel
@@ -982,19 +982,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
       {/* Collapsible Month-over-Month Period Comparison */}
       <AnimatePresence initial={false}>
         {showPeriodComparison && (
-          <motion.div
+          <m.div
             key="period-comparison-panel"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="no-print"
+            className="no-print will-change-transform"
           >
             <PeriodComparisonCard
               fiscalYear={profile.fiscalYear}
               includeDrafts={includeDraftsInReports}
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -1325,7 +1325,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                         !trialVirtualList.isVirtualized &&
                         shouldAnimateTableLayout(visibleTrialRows.length, perfTier);
                       return visibleTrialRows.map((r) => (
-                        <motion.tr
+                        <m.tr
                           key={r.accountCode}
                           layout={animateTrialRows ? 'position' : false}
                           layoutId={animateTrialRows ? `trial-row-${r.accountCode}` : undefined}
@@ -1385,7 +1385,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
                           <td className="py-2.5 px-3 text-left font-code tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
                             {r.balanceCredit > 0 ? formatMoney(r.balanceCredit, unit, false) : '—'}
                           </td>
-                        </motion.tr>
+                        </m.tr>
                       ));
                     })()}
                   </AnimatePresence>
@@ -3324,13 +3324,11 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialIntent, clearIn
           onNavigate={onNavigate}
         />
       )}
-      {showAuditPrintPreview && (
-        <PrintPreviewModal
-          open={showAuditPrintPreview}
-          onClose={() => setShowAuditPrintPreview(false)}
-          initialMode="audit-pack"
-        />
-      )}
+      <PrintPreviewModal
+        open={showAuditPrintPreview}
+        onClose={() => setShowAuditPrintPreview(false)}
+        initialMode="audit-pack"
+      />
       <SplitCompareWorkspaceModal
         open={showSplitCompare}
         onClose={() => setShowSplitCompare(false)}

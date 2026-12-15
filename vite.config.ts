@@ -173,17 +173,6 @@ export default defineConfig(() => {
       warmup: {
         clientFiles: [
           './src/App.tsx',
-          './src/components/DashboardView.tsx',
-          './src/components/InvoicesView.tsx',
-          './src/components/VouchersView.tsx',
-          './src/components/TreasuryView.tsx',
-          './src/components/PartiesView.tsx',
-          './src/components/ReportsView.tsx',
-          './src/components/InventoryView.tsx',
-          './src/components/AccountsView.tsx',
-          './src/components/CorporateView.tsx',
-          './src/components/AuditView.tsx',
-          './src/components/SettingsView.tsx',
         ],
       },
     },

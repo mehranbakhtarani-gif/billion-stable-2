@@ -1,27 +1,18 @@
 import type { Transition } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from './smartMotion';
 
 /**
- * Shared spring physics presets for all dialogs, modals, and confirmation sheets.
- * Tuned for a crisp, tactile spring pop-in (~230ms settle) using compositor-only
- * transforms (`scale`, `y`) and `opacity`, honoring `prefers-reduced-motion` via
- * Framer Motion's `<MotionConfig reducedMotion="user">` in App.tsx.
+ * Shared spring physics presets for all dialogs, modals, bottom sheets, and drawers.
+ * Uses the unified global spring (stiffness: 350, damping: 30, mass: 0.8) with
+ * compositor-only transforms (`scale`, `x`, `y`) and `opacity`, honoring
+ * `prefers-reduced-motion` via `<MotionConfig>` in App.tsx.
  */
-export const MODAL_SPRING_TRANSITION: Transition = {
-  type: 'spring',
-  stiffness: 430,
-  damping: 29,
-  mass: 0.78,
-};
+export const MODAL_SPRING_TRANSITION: Transition = GLOBAL_SPRING_TRANSITION;
 
-export const MODAL_SHEET_SPRING_TRANSITION: Transition = {
-  type: 'spring',
-  stiffness: 400,
-  damping: 31,
-  mass: 0.82,
-};
+export const MODAL_SHEET_SPRING_TRANSITION: Transition = GLOBAL_SPRING_TRANSITION;
 
 export const MODAL_BACKDROP_TRANSITION: Transition = {
-  duration: 0.18,
+  duration: 0.2,
   ease: [0.16, 1, 0.3, 1],
 };
 

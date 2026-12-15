@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { LayoutGroup, motion } from 'framer-motion';
+import { LayoutGroup, m } from 'framer-motion';
 import {
   Activity,
   AlertTriangle,
@@ -338,11 +338,11 @@ export const AuditView: React.FC<{
                   }`}
                 >
                   {isActive && (
-                    <motion.span
+                    <m.span
                       layoutId="audit-active-tab-pill"
                       transition={FILTER_PILL_SPRING}
                       aria-hidden="true"
-                      className="apex-seg-lens absolute inset-0 rounded-xl"
+                      className="apex-seg-lens absolute inset-0 rounded-xl will-change-transform"
                     />
                   )}
                   <span className="apex-seg-label relative z-10">{t.label}</span>

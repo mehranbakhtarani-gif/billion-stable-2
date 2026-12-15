@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import {
   FILTER_CHIP_ANIMATE,
   FILTER_CHIP_EXIT,
@@ -56,10 +56,8 @@ interface AnimatedFilterPanelProps {
 }
 
 /**
- * Smooth Framer Motion expand/collapse container for table filter panels and inline search bars.
- * - Keeps overflow hidden ONLY while animating height, then restores overflow: visible once settled
- *   so nested popovers (column pickers, focus rings, dropdowns) are never clipped.
- * - Honors OS/user `prefers-reduced-motion`.
+ * Smooth GPU-composited expand/collapse container for table filter panels and inline search bars.
+ * Animates strictly `transform` (`y`, `scale`) and `opacity` + `layout="position"` for zero-jank mobile performance.
  */
 export const AnimatedFilterPanel: React.FC<AnimatedFilterPanelProps> = ({
   open,
@@ -71,15 +69,7 @@ export const AnimatedFilterPanel: React.FC<AnimatedFilterPanelProps> = ({
   const isAboveBreakpoint = useMatchesBreakpoint(alwaysOpenAbove);
   const prefersReducedMotion = useReducedMotion();
   const isVisible = isAboveBreakpoint || open;
-  const [allowOverflowVisible, setAllowOverflowVisible] = useState<boolean>(isVisible);
 
-  useEffect(() => {
-    if (!isVisible) {
-      setAllowOverflowVisible(false);
-    }
-  }, [isVisible]);
-
-  // On viewports above the breakpoint, render directly without height animation overhead
   if (isAboveBreakpoint) {
     return (
       <div className={className}>
@@ -91,34 +81,31 @@ export const AnimatedFilterPanel: React.FC<AnimatedFilterPanelProps> = ({
   return (
     <AnimatePresence initial={false}>
       {isVisible && (
-        <motion.div
+        <m.div
           key="animated-filter-panel"
-          initial={prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0, y: -6 }}
+          layout="position"
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.97 }}
           animate={{
-            height: 'auto',
             opacity: 1,
             y: 0,
+            scale: 1,
             transition: prefersReducedMotion ? { duration: 0.01 } : FILTER_PANEL_ENTER_TRANSITION,
           }}
           exit={
             prefersReducedMotion
               ? { opacity: 0, transition: { duration: 0.01 } }
               : {
-                  height: 0,
                   opacity: 0,
-                  y: -4,
+                  y: -6,
+                  scale: 0.97,
                   transition: FILTER_PANEL_EXIT_TRANSITION,
                 }
           }
-          onAnimationStart={() => setAllowOverflowVisible(false)}
-          onAnimationComplete={() => {
-            if (isVisible) setAllowOverflowVisible(true);
-          }}
-          style={{ overflow: allowOverflowVisible ? 'visible' : 'hidden' }}
-          className={`will-change-[height,opacity,transform] ${className}`}
+          style={{ transformOrigin: 'top center' }}
+          className={`will-change-transform ${className}`}
         >
           {innerClassName ? <div className={innerClassName}>{children}</div> : children}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
@@ -144,18 +131,19 @@ export const AnimatedFilterBadge: React.FC<AnimatedFilterBadgeProps> = ({
   return (
     <AnimatePresence mode="popLayout" initial={false}>
       {show && (
-        <motion.div
+        <m.div
           key="animated-filter-badge"
           layout={!prefersReducedMotion}
           initial={prefersReducedMotion ? { opacity: 1 } : FILTER_CHIP_INITIAL}
           animate={FILTER_CHIP_ANIMATE}
           exit={prefersReducedMotion ? { opacity: 0 } : FILTER_CHIP_EXIT}
           transition={prefersReducedMotion ? { duration: 0.01 } : FILTER_CHIP_TRANSITION}
-          className={`inline-flex items-center ${className}`}
+          className={`inline-flex items-center will-change-transform ${className}`}
         >
           {children}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );
 };
+

@@ -44,6 +44,8 @@ import {
 } from 'lucide-react';
 import { MobileQuickEntrySheet } from './MobileQuickEntrySheet';
 import { ConnectedStatusStepper, InlineActiveUserHint } from './ui/DesignLawsPrimitives';
+import { SwipeableActionRow } from './ui/SwipeableActionRow';
+import { triggerHaptic } from '../lib/haptics';
 import { useAccounting } from '../context/AccountingContext';
 import { useWorkspaceExtensions } from '../context/WorkspaceExtensionsContext';
 import { Invoice, InvoiceItem, InvoiceType } from '../types/accounting';
@@ -111,9 +113,9 @@ import {
 } from '../lib/invoiceSettings';
 import { SmartSearchCombobox, SmartSearchOption } from './SmartSearchCombobox';
 import { FuzzyTableOption, FuzzyTableSearch } from './FuzzyTableSearch';
-import { VoiceInputButton } from './VoiceInputButton';
+
 import { MoadianQrCode } from './MoadianQrCode';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion';
 import { MoneyInput } from './ui/MoneyInput';
 import { EmptyState } from './ui/EmptyState';
 import { MessengerShareActions } from './MessengerShareActions';
@@ -2380,15 +2382,6 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     placeholder="بگویید یا بنویسید: سفارش کارخانه بافندگی البرز، ۲۰ کارتن نخ DTY 150/48 کیلویی ۲۱۵ هزار تومان..."
                     className="flex-1 px-3 py-2 rounded-lg border border-teal-300 dark:border-teal-800 bg-white dark:bg-white/[0.035]"
                   />
-                  <VoiceInputButton
-                    compact
-                    label="ورود صوتی"
-                    onTranscript={(spoken) => {
-                      setAiInvoiceText((prev) => (prev ? `${prev} ${spoken}` : spoken));
-                      showToast('متن فارسی سفارش از صدای شما دریافت شد.');
-                    }}
-                    onError={(msg) => showToast(msg)}
-                  />
                   <button
                     type="button"
                     disabled={aiParsing}
@@ -3708,13 +3701,13 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
           </span>
           <span className="inline-flex items-center gap-1 text-[11px] font-code px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06]">
             <span>{showMobileAdvancedTools ? 'بستن' : 'نمایش'}</span>
-            <motion.span
+            <m.span
               animate={{ rotate: showMobileAdvancedTools ? 180 : 0 }}
               transition={prefersReducedMotion ? { duration: 0.01 } : SEARCH_DROPDOWN_SPRING}
-              className="inline-flex"
+              className="inline-flex will-change-transform"
             >
               <ChevronDown className="w-3.5 h-3.5" />
-            </motion.span>
+            </m.span>
           </span>
         </button>
       </div>
@@ -4008,14 +4001,14 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                   const active = isPresetActive(preset);
                   const isAttentionPreset = preset.id === 'preset-needs-action';
                   return (
-                    <motion.div
+                    <m.div
                       key={preset.id}
                       layout={!prefersReducedMotion}
                       initial={prefersReducedMotion ? { opacity: 1 } : FILTER_CHIP_INITIAL}
                       animate={FILTER_CHIP_ANIMATE}
                       exit={prefersReducedMotion ? { opacity: 0 } : FILTER_CHIP_EXIT}
                       transition={prefersReducedMotion ? { duration: 0.01 } : FILTER_CHIP_TRANSITION}
-                      className="inline-flex items-center min-w-0"
+                      className="inline-flex items-center min-w-0 will-change-transform"
                     >
                       <button
                         type="button"
@@ -4048,7 +4041,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           <X className="w-3 h-3" />
                         </button>
                       )}
-                    </motion.div>
+                    </m.div>
                   );
                 })}
               </AnimatePresence>
@@ -4057,13 +4050,13 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
             <div className="flex items-center gap-1.5 min-w-0">
               <AnimatePresence mode="wait" initial={false}>
                 {showSavePresetInput ? (
-                  <motion.div
+                  <m.div
                     key="save-preset-form"
                     initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -6 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -4 }}
                     transition={prefersReducedMotion ? { duration: 0.01 } : FILTER_CHIP_TRANSITION}
-                    className="flex items-center gap-1 min-w-0"
+                    className="flex items-center gap-1 min-w-0 will-change-transform"
                   >
                     <input
                       value={newPresetLabel}
@@ -4094,9 +4087,9 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
-                  </motion.div>
+                  </m.div>
                 ) : (
-                  <motion.button
+                  <m.button
                     key="save-preset-trigger"
                     type="button"
                     initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
@@ -4104,11 +4097,11 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
                     transition={{ duration: 0.14 }}
                     onClick={() => setShowSavePresetInput(true)}
-                    className="min-w-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-teal-800 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40 whitespace-nowrap cursor-pointer"
+                    className="min-w-0 inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-teal-800 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40 whitespace-nowrap cursor-pointer will-change-transform"
                   >
                     <BookmarkPlus className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">ذخیره فیلتر فعلی</span>
-                  </motion.button>
+                  </m.button>
                 )}
               </AnimatePresence>
             </div>
@@ -4332,7 +4325,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                 return (
                   <AnimatePresence mode="wait" initial={false}>
                     {isTableTransitioning ? (
-                      <motion.tbody
+                      <m.tbody
                         key="invoices-table-skeleton"
                         variants={SKELETON_TBODY_VARIANTS}
                         initial="hidden"
@@ -4349,7 +4342,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                             '--apex-shimmer-delay': getSkeletonRowShimmerDelayMs(skeletonIdx),
                           } as React.CSSProperties;
                           return (
-                            <motion.tr
+                            <m.tr
                               key={`inv-skeleton-${skeletonIdx}`}
                               custom={skeletonIdx}
                               variants={SKELETON_ROW_VARIANTS}
@@ -4410,12 +4403,12 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                   <div className="h-3.5 w-10 rounded-md apex-shimmer opacity-70" />
                                 </div>
                               </td>
-                            </motion.tr>
+                            </m.tr>
                           );
                         })}
-                      </motion.tbody>
+                      </m.tbody>
                     ) : (
-                  <motion.tbody
+                  <m.tbody
                     key={invoiceTableAnimKey}
                     variants={STAGGERED_TBODY_VARIANTS}
                     initial={prefersReducedMotion ? false : 'hidden'}
@@ -4435,7 +4428,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                     )}
                     <AnimatePresence initial={!prefersReducedMotion}>
                       {filteredInvoices.length === 0 ? (
-                        <motion.tr
+                        <m.tr
                           key="invoices-empty"
                           initial={prefersReducedMotion ? false : TABLE_ROW_INITIAL}
                           animate={TABLE_ROW_ANIMATE}
@@ -4455,7 +4448,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                               compact
                             />
                           </td>
-                        </motion.tr>
+                        </m.tr>
                       ) : (
                         visibleInvoicesSlice.map((inv, rowIndex) => {
                           const absIdx = invoiceVirtualList.visibleStart + rowIndex;
@@ -4516,7 +4509,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                   : 'border-r-[3px] border-r-rose-400';
 
                           return (
-                            <motion.tr
+                            <m.tr
                               key={inv.id}
                               custom={invoiceVirtualList.isScrolling ? 0 : rowIndex}
                               variants={STAGGERED_ROW_VARIANTS}
@@ -4543,6 +4536,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 const dx = t.clientX - start.x;
                                 const dy = t.clientY - start.y;
                                 if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+                                  triggerHaptic('light');
                                   setSwipedInvoiceId((prev) => (prev === inv.id ? null : inv.id));
                                 }
                               }}
@@ -4855,7 +4849,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                                 </div>
                               )}
                             </td>
-                          </motion.tr>
+                          </m.tr>
                         );
                       })
                       )}
@@ -4868,7 +4862,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         />
                       </tr>
                     )}
-                  </motion.tbody>
+                  </m.tbody>
                     )}
                   </AnimatePresence>
                 );
@@ -4924,8 +4918,39 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                           : 'border-r-[3px] border-r-rose-400';
 
                   return (
-                    <div
+                    <SwipeableActionRow
                       key={inv.id}
+                      leftSwipeAction={
+                        canQuickSettle
+                          ? {
+                              label: 'تسویه سریع',
+                              icon: <Wallet className="w-4 h-4" />,
+                              toneClass: 'bg-emerald-600 text-white',
+                              onTrigger: () => {
+                                setInspectorAutoSettle(true);
+                                setInspectedInvoiceId(inv.id);
+                              },
+                            }
+                          : {
+                              label: 'چاپ فاکتور',
+                              icon: <Printer className="w-4 h-4" />,
+                              toneClass: 'bg-teal-600 text-white',
+                              onTrigger: () => setPrintInvoice(inv),
+                            }
+                      }
+                      rightSwipeAction={{
+                        label: 'اشتراک در پیام‌رسان',
+                        icon: <MessageSquare className="w-4 h-4" />,
+                        toneClass: 'bg-cyan-600 text-white',
+                        onTrigger: () => {
+                          if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                            void navigator.clipboard.writeText(quickShare.text).catch(() => {});
+                          }
+                          showToast('خلاصه فاکتور کپی و آماده ارسال شد.');
+                        },
+                      }}
+                    >
+                    <div
                       onContextMenu={() => setContextMenuInvoice(inv)}
                       onClick={(e) => {
                         const el = e.target as HTMLElement;
@@ -5143,6 +5168,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
                         />
                       </div>
                     </div>
+                    </SwipeableActionRow>
                   );
                 })}
               </div>
@@ -6210,13 +6236,13 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
       {/* Floating Bulk Selection Action Bar */}
       <AnimatePresence>
         {selectedBulkSummary.count > 0 && (
-          <motion.div
+          <m.div
             key="invoices-bulk-bar"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-            className="apex-glass-popover fixed bottom-[calc(env(safe-area-inset-bottom,0px)+130px)] md:bottom-4 left-1/2 -translate-x-1/2 z-[52] w-[min(calc(100vw-2rem),780px)] rounded-2xl border border-slate-700/70 dark:border-white/[0.12] bg-slate-900/90 text-white shadow-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print"
+            className="apex-glass-popover fixed bottom-[calc(env(safe-area-inset-bottom,0px)+130px)] md:bottom-4 left-1/2 -translate-x-1/2 z-[52] w-[min(calc(100vw-2rem),780px)] rounded-2xl border border-slate-700/70 dark:border-white/[0.12] bg-slate-900/90 text-white shadow-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 no-print will-change-transform"
           >
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-400">
@@ -6278,7 +6304,7 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
               entityLabel="فاکتور"
               variant="embedded-dark"
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <SplitCompareModal
@@ -6288,32 +6314,28 @@ export const InvoicesView: React.FC<{ initialIntent?: string; clearIntent?: () =
         initialRightId={selectedInvoicesList[1]?.id}
         onClose={() => setShowCompareModal(false)}
       />
-      {showPrintPreviewModal && (
-        <PrintPreviewModal
-          open={showPrintPreviewModal}
-          onClose={() => setShowPrintPreviewModal(false)}
-          initialMode="invoices"
-          initialInvoiceIds={
-            selectedInvoicesList.length > 0
-              ? selectedInvoicesList.map((i) => i.id)
-              : filteredInvoices[0]
-                ? [filteredInvoices[0].id]
-                : undefined
-          }
-        />
-      )}
-      {showConsolidatedModal && (
-        <ConsolidatedStatementModal
-          open={showConsolidatedModal}
-          onClose={() => setShowConsolidatedModal(false)}
-          initialPartyId={selectedInvoicesList[0]?.partyId}
-          initialInvoiceIds={
-            selectedInvoicesList.length > 0
-              ? selectedInvoicesList.map((i) => i.id)
+      <PrintPreviewModal
+        open={showPrintPreviewModal}
+        onClose={() => setShowPrintPreviewModal(false)}
+        initialMode="invoices"
+        initialInvoiceIds={
+          selectedInvoicesList.length > 0
+            ? selectedInvoicesList.map((i) => i.id)
+            : filteredInvoices[0]
+              ? [filteredInvoices[0].id]
               : undefined
-          }
-        />
-      )}
+        }
+      />
+      <ConsolidatedStatementModal
+        open={showConsolidatedModal}
+        onClose={() => setShowConsolidatedModal(false)}
+        initialPartyId={selectedInvoicesList[0]?.partyId}
+        initialInvoiceIds={
+          selectedInvoicesList.length > 0
+            ? selectedInvoicesList.map((i) => i.id)
+            : undefined
+        }
+      />
       <MobileQuickEntrySheet
         isOpen={quickEntrySheetOpen}
         onClose={() => setQuickEntrySheetOpen(false)}

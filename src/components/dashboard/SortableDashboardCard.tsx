@@ -1,4 +1,5 @@
 import React from 'react';
+import { m, type Variants } from 'framer-motion';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import {
@@ -16,6 +17,7 @@ interface SortableDashboardCardProps {
   colSpanClass: string;
   isCustomizing: boolean;
   isAnyDragging?: boolean;
+  itemVariants?: Variants;
   canHide: boolean;
   canMoveUp?: boolean;
   canMoveDown?: boolean;
@@ -34,6 +36,7 @@ export const SortableDashboardCard = React.forwardRef<HTMLDivElement, SortableDa
       colSpanClass,
       isCustomizing,
       isAnyDragging = false,
+      itemVariants,
       canHide,
       canMoveUp = false,
       canMoveDown = false,
@@ -201,8 +204,10 @@ export const SortableDashboardCard = React.forwardRef<HTMLDivElement, SortableDa
           isDragging ? 'z-30 opacity-40' : 'z-0 hover:z-20 focus-within:z-20'
         }`}
       >
-        <div
-          className={`apex-bento-motion-item flex-1 flex flex-col min-w-0 rounded-2xl transition-shadow ${
+        <m.div
+          variants={itemVariants}
+          layout={!isDragging && !isAnyDragging ? 'position' : false}
+          className={`apex-bento-motion-item flex-1 flex flex-col min-w-0 rounded-2xl transition-shadow will-change-transform ${
             isDragging
               ? 'ring-2 ring-dashed ring-cyan-400/80'
               : isCustomizing
@@ -211,7 +216,7 @@ export const SortableDashboardCard = React.forwardRef<HTMLDivElement, SortableDa
           }`}
         >
           {children(dragControls)}
-        </div>
+        </m.div>
       </div>
     );
   }

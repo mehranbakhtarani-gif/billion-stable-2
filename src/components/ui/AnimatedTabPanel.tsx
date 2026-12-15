@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 
 interface AnimatedTabPanelProps {
   tabKey: string;
@@ -10,7 +11,7 @@ interface AnimatedTabPanelProps {
 }
 
 /**
- * Ultra-smooth, non-blocking 120fps GPU-composited tab panel transition using Framer Motion.
+ * Ultra-smooth, non-blocking 60fps/120fps GPU-composited tab panel transition using LazyMotion.
  * Automatically computes RTL directional slide (forward/backward) from `tabOrder`.
  */
 export const AnimatedTabPanel: React.FC<AnimatedTabPanelProps> = ({
@@ -41,21 +42,22 @@ export const AnimatedTabPanel: React.FC<AnimatedTabPanelProps> = ({
 
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <motion.div
+      <m.div
         key={tabKey}
-        initial={{ opacity: 0, x: slideX, scale: 0.995 }}
+        initial={{ opacity: 0, x: slideX, scale: 0.99 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
-        exit={{ opacity: 0, x: -slideX, scale: 0.995 }}
-        transition={{
-          type: 'spring',
-          stiffness: 400,
-          damping: 34,
-          mass: 0.8,
+        exit={{
+          opacity: 0,
+          x: -slideX,
+          scale: 0.99,
+          transition: { duration: 0.12, ease: [0.4, 0, 1, 1] },
         }}
+        transition={GLOBAL_SPRING_TRANSITION}
         className={`will-change-transform ${className}`}
       >
         {children}
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };
+

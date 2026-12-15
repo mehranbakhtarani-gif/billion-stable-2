@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Button as GlisseButton } from 'glisse';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { CheckCircle2, History, RotateCcw, X } from 'lucide-react';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import {
   dismissUndoToast,
   executeUndoEntry,
@@ -63,12 +64,12 @@ export const UndoHistoryToast: React.FC<{ onAfterUndo?: (msg: string) => void }>
       {/* Collapsible Recent Session History Panel */}
       <AnimatePresence>
         {historyOpen && entries.length > 0 && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.15 }}
-            className="w-80 rounded-2xl glisse-panel overflow-hidden text-xs"
+            transition={GLOBAL_SPRING_TRANSITION}
+            className="w-80 rounded-2xl glisse-panel will-change-transform overflow-hidden text-xs"
           >
             <div className="px-3.5 py-2.5 bg-white/55 dark:bg-white/[0.06] border-b border-white/40 dark:border-white/[0.08] flex items-center justify-between">
               <span className="font-bold text-slate-900 dark:text-white inline-flex items-center gap-1.5">
@@ -124,21 +125,21 @@ export const UndoHistoryToast: React.FC<{ onAfterUndo?: (msg: string) => void }>
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Active Undo Toast Banner (Video 00:19 -> 00:21 dark floating undo pill) */}
       <AnimatePresence>
         {activeEntry && (
-          <motion.div
+          <m.div
             key={activeEntry.id}
             initial={{ opacity: 0, y: 20, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.72 }}
+            transition={GLOBAL_SPRING_TRANSITION}
             role="status"
-            className="w-80 sm:w-96"
+            className="w-80 sm:w-96 will-change-transform"
           >
             <div className="px-4 py-2.5 rounded-2xl bg-[#0B1224] dark:bg-[#131F3C] border border-white/15 flex items-center justify-between gap-3 text-xs text-white shadow-2xl">
               <div className="min-w-0">
@@ -169,7 +170,7 @@ export const UndoHistoryToast: React.FC<{ onAfterUndo?: (msg: string) => void }>
                 </button>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

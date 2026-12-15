@@ -1,18 +1,12 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { LayoutGroup, m } from 'framer-motion';
 import { FolderKanban, LayoutGrid, Star, Zap } from 'lucide-react';
 import type { ActiveModule } from '../../types/accounting';
 import type { DashboardViewMode } from '../../lib/smartIntelligence';
+import { GLOBAL_SPRING_TRANSITION } from '../../lib/smartMotion';
 import { toPersianDigits } from '../../shared/format';
 import { DashboardActionSearch } from '../DashboardActionSearch';
 import { DashboardChequeAlerts } from '../DashboardChequeAlerts';
-
-const snappySpring = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 32,
-  mass: 0.8,
-};
 
 const VIEW_MODE_TABS: {
   id: DashboardViewMode;
@@ -72,43 +66,45 @@ export const HolooOperationsPanel: React.FC<HolooOperationsPanelProps> = ({
     <div className="space-y-5">
       {/* Sub-mode Switcher (Integrated / Fast Mod / Classic 9.6 / Favorites) */}
       <div className="apex-bento-glass rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
-        <div
-          className="flex flex-wrap items-center gap-1"
-          role="tablist"
-          aria-label="نماهای عملیاتی سریع"
-        >
-          {VIEW_MODE_TABS.map((tab) => {
-            const Icon = tab.icon;
-            const active = viewMode === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => onChangeViewMode(tab.id)}
-                className={`apex-seg-tab relative inline-flex items-center gap-2 px-3.5 min-h-[42px] sm:min-h-[38px] rounded-xl text-xs whitespace-nowrap cursor-pointer ${
-                  active ? 'apex-seg-tab--active' : ''
-                }`}
-              >
-                {active && (
-                  <motion.div
-                    layoutId="holooOpsSubTab"
-                    transition={snappySpring}
-                    className="apex-seg-lens absolute inset-0 rounded-xl"
-                  />
-                )}
-                <span className="apex-seg-label relative z-10 gap-2">
-                  <Icon className="w-3.5 h-3.5 shrink-0" />
-                  <span>{tab.label}</span>
-                  <span className="hidden md:inline text-[10.5px] opacity-75">
-                    · {tab.sublabel}
+        <LayoutGroup id="holoo-ops-subtabs">
+          <div
+            className="flex flex-wrap items-center gap-1"
+            role="tablist"
+            aria-label="نماهای عملیاتی سریع"
+          >
+            {VIEW_MODE_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const active = viewMode === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => onChangeViewMode(tab.id)}
+                  className={`apex-seg-tab relative inline-flex items-center gap-2 px-3.5 min-h-[42px] sm:min-h-[38px] rounded-xl text-xs whitespace-nowrap cursor-pointer ${
+                    active ? 'apex-seg-tab--active' : ''
+                  }`}
+                >
+                  {active && (
+                    <m.div
+                      layoutId="holooOpsSubTab"
+                      transition={GLOBAL_SPRING_TRANSITION}
+                      className="apex-seg-lens absolute inset-0 rounded-xl will-change-transform"
+                    />
+                  )}
+                  <span className="apex-seg-label relative z-10 gap-2">
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{tab.label}</span>
+                    <span className="hidden md:inline text-[10.5px] opacity-75">
+                      · {tab.sublabel}
+                    </span>
                   </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                </button>
+              );
+            })}
+          </div>
+        </LayoutGroup>
 
         <div className="flex items-center gap-3 px-2 text-[11px] text-slate-500 dark:text-slate-400">
           <span className="hidden sm:inline">

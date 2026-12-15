@@ -1,5 +1,5 @@
 import React from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { Clock, RotateCcw } from 'lucide-react';
 import { CurrencyUnit } from '../types/accounting';
 import { formatCompactMoney, toPersianDigits } from '../shared/format';
@@ -102,7 +102,7 @@ export const AgingDrilldownBar: React.FC<AgingDrilldownBarProps> = ({
           </span>
           <AnimatePresence initial={false}>
             {activeBucket !== 'all' && (
-              <motion.button
+              <m.button
                 key="aging-reset-btn"
                 type="button"
                 initial={prefersReducedMotion ? { opacity: 1 } : FILTER_CHIP_INITIAL}
@@ -114,7 +114,7 @@ export const AgingDrilldownBar: React.FC<AgingDrilldownBarProps> = ({
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>نمایش همه بازه‌ها</span>
-              </motion.button>
+              </m.button>
             )}
           </AnimatePresence>
         </div>

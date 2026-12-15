@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -200,7 +200,7 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           key="split-compare-backdrop"
           dir="rtl"
           role="dialog"
@@ -211,16 +211,16 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
           exit={{ opacity: 0 }}
           transition={MODAL_BACKDROP_TRANSITION}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 no-print"
+          className="fixed inset-0 z-[80] bg-[#060911]/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 no-print"
         >
-          <motion.div
+          <m.div
             key="split-compare-panel"
             initial={MODAL_DIALOG_INITIAL}
             animate={MODAL_DIALOG_ANIMATE}
             exit={MODAL_DIALOG_EXIT}
             transition={MODAL_SPRING_TRANSITION}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl max-h-[90dvh] apex-bento-glass rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="w-full max-w-5xl max-h-[90dvh] apex-bento-glass will-change-transform rounded-2xl shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.03] flex items-center justify-between gap-3">
@@ -599,8 +599,8 @@ export const SplitCompareModal: React.FC<SplitCompareModalProps> = ({
                 </div>
               )}
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

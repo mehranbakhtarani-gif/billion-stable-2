@@ -698,7 +698,7 @@ html[data-theme="dark"] .apex-glass-bar[data-bar-glass="frosted"] {
   background: rgba(12, 19, 34, 0.68);
 }
 
-/* Mobile Reference Layout: Frameless header & standalone search bar floating directly on obsidian canvas */
+/* Mobile Reference Layout: Identical frameless header directly on canvas across Light, Dark, and Aura */
 @media (max-width: 767px) {
   .apex-top-chrome.apex-glass-bar,
   html.dark:not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar,
@@ -706,27 +706,25 @@ html[data-theme="dark"] .apex-glass-bar[data-bar-glass="frosted"] {
   html.dark:not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar[data-bar-glass="frosted"],
   html[data-theme="dark"] .apex-top-chrome.apex-glass-bar[data-bar-glass="frosted"],
   html.dark:not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar[data-bar-glass="classic"],
-  html[data-theme="dark"] .apex-top-chrome.apex-glass-bar[data-bar-glass="classic"] {
-    background: linear-gradient(180deg, rgba(5, 10, 16, 0.92) 0%, rgba(5, 10, 16, 0.76) 78%, transparent 100%);
-    border: none;
-    box-shadow: none;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
-
+  html[data-theme="dark"] .apex-top-chrome.apex-glass-bar[data-bar-glass="classic"],
   html:not(.dark):not([data-theme="dark"]):not([data-theme="aura"]) .apex-top-chrome.apex-glass-bar,
-  html[data-theme="light"] .apex-top-chrome.apex-glass-bar {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  html[data-theme="light"] .apex-top-chrome.apex-glass-bar,
+  html[data-theme="aura"] .apex-top-chrome.apex-glass-bar,
+  [data-theme="aura"] .apex-top-chrome.apex-glass-bar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
+}
 
-  html[data-theme="aura"] .apex-top-chrome.apex-glass-bar {
-    background: linear-gradient(180deg, rgba(20, 21, 23, 0.94) 0%, rgba(20, 21, 23, 0.78) 80%, transparent 100%);
-    border: none;
-    box-shadow: none;
+/* Desktop Top Command Bar: Identical bottom-only 1px border geometry across all 3 themes */
+@media (min-width: 768px) {
+  .apex-top-chrome.apex-glass-bar {
+    border-top: none;
+    border-inline: none;
+    border-bottom: 1px solid var(--border-subtle);
   }
 }
 

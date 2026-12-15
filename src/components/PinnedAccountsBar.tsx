@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Pin, Plus, Search, X } from 'lucide-react';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import { Account } from '../types/accounting';
 import { toPersianDigits } from '../shared/format';
 
@@ -128,12 +129,12 @@ export const PinnedAccountsBar: React.FC<PinnedAccountsBarProps> = ({
 
         <AnimatePresence>
           {pickerOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: 4, scale: 0.98 }}
+            <m.div
+              initial={{ opacity: 0, y: 4, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 4, scale: 0.98 }}
-              transition={{ duration: 0.13 }}
-              className="apex-glass-popover absolute right-0 top-full mt-1.5 z-[70] w-72 rounded-xl p-2.5 space-y-2"
+              exit={{ opacity: 0, y: 4, scale: 0.97 }}
+              transition={GLOBAL_SPRING_TRANSITION}
+              className="apex-glass-popover will-change-transform absolute right-0 top-full mt-1.5 z-[70] w-72 rounded-xl p-2.5 space-y-2"
             >
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2" />
@@ -168,7 +169,7 @@ export const PinnedAccountsBar: React.FC<PinnedAccountsBarProps> = ({
                   ))
                 )}
               </div>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

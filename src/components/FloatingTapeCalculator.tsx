@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, m } from 'framer-motion';
 import { Button as GlisseButton, Glass } from 'glisse';
 import {
   ArrowDownToLine,
@@ -12,6 +13,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { GLOBAL_SPRING_TRANSITION } from '../lib/smartMotion';
 import { toPersianDigits } from '../shared/format';
 import { Z_LAYER } from '../lib/zIndex';
 
@@ -286,8 +288,6 @@ export const FloatingTapeCalculator: React.FC<FloatingTapeCalculatorProps> = ({
     }
   };
 
-  if (!open) return null;
-
   const keys = ['7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', '0', '000', '.', '+'];
   const numericResult = Number(result);
   const formattedDisplay = Number.isFinite(numericResult)
@@ -295,12 +295,24 @@ export const FloatingTapeCalculator: React.FC<FloatingTapeCalculatorProps> = ({
     : result;
 
   return (
-    <div
-      ref={containerRef}
-      dir="rtl"
-      style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
-      className={`fixed ${Z_LAYER.floatingTool} w-[min(21rem,calc(100vw-1.5rem))] no-print`}
-    >
+    <AnimatePresence>
+      {open && (
+        <m.div
+          key="floating-tape-calculator"
+          ref={containerRef}
+          dir="rtl"
+          initial={{ opacity: 0, scale: 0.92, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{
+            opacity: 0,
+            scale: 0.94,
+            y: 12,
+            transition: { duration: 0.14, ease: [0.4, 0, 1, 1] },
+          }}
+          transition={GLOBAL_SPRING_TRANSITION}
+          style={{ left: `${pos.x}px`, top: `${pos.y}px` }}
+          className={`fixed ${Z_LAYER.floatingTool} w-[min(21rem,calc(100vw-1.5rem))] no-print will-change-transform`}
+        >
       <Glass
         variant="regular"
         style={{ borderRadius: 24 }}
@@ -526,6 +538,8 @@ export const FloatingTapeCalculator: React.FC<FloatingTapeCalculatorProps> = ({
         </div>
       </div>
       </Glass>
-    </div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 };

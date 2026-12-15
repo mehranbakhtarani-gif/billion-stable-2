@@ -22,7 +22,7 @@ import {
   toPersianDigits,
 } from '../shared/format';
 import { MoneyInput } from './ui/MoneyInput';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import {
   MODAL_BACKDROP_TRANSITION,
   MODAL_DIALOG_ANIMATE,
@@ -598,22 +598,22 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
       {/* One-Click Commission Settlement Modal */}
       <AnimatePresence>
         {settlingBroker && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={MODAL_BACKDROP_TRANSITION}
-            className="fixed inset-0 z-[85] bg-[#060911]/75 backdrop-blur-xs flex items-center justify-center p-4 no-print"
+            className="fixed inset-0 z-[85] bg-[#060911]/75 backdrop-blur-md flex items-center justify-center p-4 no-print"
             onClick={() => setSettlingBroker(null)}
           >
-            <motion.form
+            <m.form
               initial={MODAL_DIALOG_INITIAL}
               animate={MODAL_DIALOG_ANIMATE}
               exit={MODAL_DIALOG_EXIT}
               transition={MODAL_SPRING_TRANSITION}
               onSubmit={handleConfirmSettlement}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg apex-bento-glass rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-lg apex-bento-glass rounded-2xl shadow-2xl overflow-hidden will-change-transform"
             >
             <div className="px-5 py-4 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
               <div>
@@ -744,8 +744,8 @@ export const BrokerCommissionSettlementPanel: React.FC<BrokerCommissionSettlemen
                 {isPosting ? 'در حال ثبت سند...' : 'تأیید و صدور سند تسویه'}
               </button>
             </div>
-            </motion.form>
-          </motion.div>
+            </m.form>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
