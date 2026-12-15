@@ -671,8 +671,8 @@ testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compac
 
   const dashSrc = readRel('src/components/DashboardView.tsx');
   assert.ok(dashSrc.includes('<span className="sm:hidden">داشبورد مالی</span>'), 'Dashboard title must render concise mobile label');
-  assert.ok(dashSrc.includes('order-1 xl:order-1 xl:col-span-8'), 'Hero cashflow chart must render immediately after KPI cards on mobile/tablet');
-  assert.ok(dashSrc.includes('order-2 xl:order-2 xl:col-span-4'), 'Cheque calendar must render after hero cashflow chart on mobile/tablet');
+  assert.ok(dashSrc.includes('order-1 lg:order-2 lg:col-span-8'), 'Hero cashflow chart must render immediately after KPI cards on mobile/tablet');
+  assert.ok(dashSrc.includes('order-2 lg:order-1 lg:col-span-4'), 'Cheque calendar must render after hero cashflow chart on mobile/tablet');
   assert.ok(dashSrc.includes('showMobileDisplayTools'), 'Dashboard display toggles must tuck cleanly behind compact mobile toggle');
 
   const invSrc = readRel('src/components/InvoicesView.tsx');
