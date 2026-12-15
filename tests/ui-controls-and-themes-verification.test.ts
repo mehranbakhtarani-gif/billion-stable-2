@@ -665,7 +665,7 @@ testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compac
   const shellSrc = `${readRel('src/App.tsx')}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
   assert.ok(shellSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
   assert.ok(
-    shellSrc.includes('md:hidden fixed bottom-3 inset-x-3') || shellSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)]'),
+    shellSrc.includes('md:hidden fixed bottom-[max(0.5rem,env(safe-area-inset-bottom,0px))] inset-x-3'),
     'Mobile dock must only appear below md so tablet/desktop use sidebar cleanly'
   );
 
