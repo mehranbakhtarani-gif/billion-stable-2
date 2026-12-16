@@ -420,7 +420,7 @@ async function runPartB_LiveRenderAll16Modules() {
     { name: 'PartiesView', el: React.createElement(PartiesView), usesPortal: true },
     { name: 'InventoryView', el: React.createElement(InventoryView) },
     { name: 'TreasuryView', el: React.createElement(TreasuryView) },
-    { name: 'ReportsView', el: React.createElement(ReportsView, { onNavigate: noop }) },
+    { name: 'ReportsView', el: React.createElement(ReportsView, { onNavigate: noop }), usesPortal: true },
     { name: 'CorporateView', el: React.createElement(CorporateView) },
     { name: 'CurrenciesView', el: React.createElement(CurrenciesView) },
     { name: 'ImportAndSubcontractView', el: React.createElement(ImportAndSubcontractView) },
