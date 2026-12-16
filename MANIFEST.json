@@ -3,7 +3,7 @@
   "repository": "https://github.com/mehranbakhtarani-gif/Billion-app",
   "repositoryIdentity": "mehranbakhtarani-gif/Billion-app",
   "baseCommit": "db4a3c3246f097438c398e015b3d4e9ea2e06c6c",
-  "generatedAt": "2026-12-16T00:07:19.055Z",
+  "generatedAt": "2026-12-16T00:08:22.298Z",
   "gitDirectoryPresent": false,
   "engineeringVerdict": "NOT PRODUCTION READY",
   "verificationRuntime": {
@@ -11,7 +11,7 @@
     "ciNode": "v24.12.0"
   },
   "verificationScript": "scripts/verify-delivery-manifest.mjs",
-  "fileCount": 318,
+  "fileCount": 319,
   "files": [
     {
       "path": ".env.example",
@@ -37,6 +37,11 @@
       "path": ".gitignore",
       "bytes": 104,
       "sha256": "c798f0b77d099e4db62b35182779c86e6b7fe62334ca68f387f1506a3259dba7"
+    },
+    {
+      "path": "PWA_PREVIEW.md",
+      "bytes": 738,
+      "sha256": "3738484eb3d227047b840850d804bc18c1fceb869426c3417ad993a37fa5da94"
     },
     {
       "path": "README.md",
