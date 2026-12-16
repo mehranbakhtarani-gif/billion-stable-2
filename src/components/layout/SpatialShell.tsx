@@ -404,7 +404,7 @@ export const SpatialDesktopSidebar: React.FC<SpatialDesktopSidebarProps> = ({
                           }}
                           transition={GLOBAL_SPRING_TRANSITION}
                           style={{ transformOrigin: 'top center' }}
-                          className="ps-3 pe-1 space-y-0.5 pt-0.5 pb-1 will-change-transform"
+                          className="ps-3 pe-1 space-y-0.5 pt-0.5 pb-1 overflow-visible will-change-transform"
                         >
                           {group.items.map((item) => {
                             const Icon = item.icon;

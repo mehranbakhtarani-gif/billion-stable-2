@@ -354,7 +354,7 @@ const vouchersViewSrc = fs.readFileSync(path.join(process.cwd(), 'src/components
 assert.ok(vouchersViewSrc.includes('vouchers-bulk-action-toolbar'), 'VouchersView must render Bulk Action toolbar');
 assert.ok(vouchersViewSrc.includes('selectAllCheckboxRef') && vouchersViewSrc.includes('.indeterminate = someVisibleSelected'), 'Select-All checkbox must handle indeterminate state');
 assert.ok(vouchersViewSrc.includes('bulk-delete-vouchers-title') && vouchersViewSrc.includes('تأیید حذف گروهی اسناد حسابداری'), 'Bulk Delete confirmation dialog must state selected count');
-assert.ok(vouchersViewSrc.includes('motion.tr') && vouchersViewSrc.includes('voucherFilterAnimKey'), 'VouchersView table rows must animate smoothly with framer-motion on load & filter');
+assert.ok(vouchersViewSrc.includes('voucherFilterAnimKey') && vouchersViewSrc.includes('<m.div') && vouchersViewSrc.includes('layoutId={animateVoucherRows ? `voucher-item-${v.id}` : undefined}') && vouchersViewSrc.includes('animate={TABLE_ROW_ANIMATE}'), 'VouchersView virtualized rows must animate with framer-motion and re-key on filter changes');
 
 const viteCfgSrc = fs.readFileSync(path.join(process.cwd(), 'vite.config.ts'), 'utf8');
 assert.ok(viteCfgSrc.includes('woff2'), 'VitePWA workbox must precache offline bundled Vazirmatn woff2 fonts');

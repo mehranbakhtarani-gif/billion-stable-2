@@ -402,7 +402,7 @@ export default function Dashboard({ onNavigate, onQuickInvoice }: DashboardProps
                 <h2 className="hidden lg:block text-xs font-semibold text-white">
                   Billion.co <span className="text-gray-500 font-normal">(Holoo Apex Corporate ERP)</span>
                 </h2>
-                <button type="button" className="relative p-2 text-gray-400 hover:text-white hover:bg-[#1e232b] rounded-lg transition-all cursor-pointer">
+                <button type="button" disabled aria-label="اعلان‌ها در این پیش‌نمایش غیرفعال است" className="relative p-2 text-gray-400 hover:text-white hover:bg-[#1e232b] rounded-lg transition-all cursor-not-allowed opacity-60">
                   <Bell className="w-4 h-4" />
                   <span className="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full" />
                 </button>
@@ -527,8 +527,8 @@ export default function Dashboard({ onNavigate, onQuickInvoice }: DashboardProps
                   <div className="flex justify-between items-center mb-3">
                     <h3 className="text-xs font-semibold text-white">سررسید چک‌های صیادی (۳۰ روزه)</h3>
                     <div className="flex items-center gap-1.5">
-                      <button type="button" className="p-1 hover:bg-[#1e232b] rounded text-gray-400 cursor-pointer"><ChevronRight className="w-3.5 h-3.5" /></button>
-                      <button type="button" className="p-1 hover:bg-[#1e232b] rounded text-gray-400 cursor-pointer"><ChevronLeft className="w-3.5 h-3.5" /></button>
+                      <button type="button" disabled aria-label="ماه قبل در پیش‌نمایش غیرفعال است" className="p-1 rounded text-gray-500 cursor-not-allowed opacity-50"><ChevronRight className="w-3.5 h-3.5" /></button>
+                      <button type="button" disabled aria-label="ماه بعد در پیش‌نمایش غیرفعال است" className="p-1 rounded text-gray-500 cursor-not-allowed opacity-50"><ChevronLeft className="w-3.5 h-3.5" /></button>
                     </div>
                   </div>
 

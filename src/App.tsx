@@ -2089,7 +2089,7 @@ export default function App() {
         />
 
         {/* Main Content Viewport */}
-        <div className="flex-1 min-w-0 h-full overflow-y-auto overflow-x-hidden relative flex flex-col">
+        <div className="flex-1 min-w-0 min-h-0 h-full overflow-hidden relative flex flex-col">
         {/* Active Module Viewport — instant non-blocking switch (no exit waterfall delay) */}
         <main
           id="main-accounting-viewport"
@@ -2098,7 +2098,7 @@ export default function App() {
           onScroll={() => {
             if (hoveredSlimTip) setHoveredSlimTip(null);
           }}
-          className={`apex-autohide-scroll flex-1 min-w-0 overflow-x-hidden px-3 sm:px-4 lg:px-5 pt-2 sm:pt-3 scroll-pt-4 pb-32 md:pb-16 ${
+          className={`apex-autohide-scroll flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden px-3 sm:px-4 lg:px-5 pt-2 sm:pt-3 scroll-pt-4 pb-32 md:pb-16 ${
             zenTableMode ? 'max-w-none' : 'max-w-[1440px]'
           } w-full mx-auto focus:outline-none`}
         >

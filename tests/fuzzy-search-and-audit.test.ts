@@ -553,7 +553,8 @@ test('all literal App navigation subkeys exist in the shared menu tree and key s
   assert.ok(appSource.includes("navigate('settings', 'local-folder-mesh', 'tool-settings')"), 'Sync shortcuts must target the registered local-folder-mesh settings entry');
   assert.ok(!appSource.includes("setActiveModule('settings')"), 'Settings shortcuts must not bypass navigation state/history');
   assert.ok(appSource.includes('keyTarget.isContentEditable'), 'Global function shortcuts must not hijack editable content');
-  assert.ok(appSource.includes('aria-expanded={isOpen}') && appSource.includes('aria-controls={isOpen ? `menu-group-${group.id}` : undefined}'), 'Expandable sidebar groups must expose their expanded state');
+  const spatialShellSource = fs.readFileSync(path.join(process.cwd(), 'src/components/layout/SpatialShell.tsx'), 'utf8');
+  assert.ok(spatialShellSource.includes('aria-expanded={isOpen}') && spatialShellSource.includes('aria-controls={isOpen ? `menu-group-${group.id}` : undefined}'), 'Expandable sidebar groups must expose their expanded state');
   const smartSearchSource = fs.readFileSync(path.join(process.cwd(), 'src/components/SmartGlobalSearch.tsx'), 'utf8');
   assert.ok(smartSearchSource.includes('role="listbox"') && smartSearchSource.includes('role="option"') && smartSearchSource.includes('aria-activedescendant') && smartSearchSource.includes('role="combobox"'), 'Keyboard search results must expose listbox/option semantics');
   assert.ok(!appSource.includes("'tool-backup'"), 'No stale cloud backup navigation key may remain');

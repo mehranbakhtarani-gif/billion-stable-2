@@ -370,13 +370,14 @@ testCase('4. Sidebar & Menu Tree cover all 16 ActiveModules with zero duplicate 
   const sidebarBlock = sidebarMatch[1];
 
   const sectionIds = [...sidebarBlock.matchAll(/\{\s*id:\s*'([^']+)',\s*title:/g)].map((m) => m[1]);
-  assert.deepEqual(sectionIds, ['analytics', 'finance', 'commerce', 'workspace']);
+  assert.deepEqual(sectionIds, ['analytics', 'finance', 'sales', 'inventory', 'workspace']);
 
+  const desktopGroupsMatch = appSrc.match(/const \[openSectionGroups,\s*setOpenSectionGroups\] = useState<Record<string, boolean>>\(\{([\s\S]*?)\}\);/);
+  const mobileGroupsMatch = appSrc.match(/const \[mobileOpenSectionGroups,\s*setMobileOpenSectionGroups\] = useState<Record<string, boolean>>\(\{([\s\S]*?)\}\);/);
+  assert.ok(desktopGroupsMatch && mobileGroupsMatch, 'Desktop and mobile sidebar group defaults must be explicit');
   for (const secId of sectionIds) {
-    assert.ok(
-      appSrc.includes(`${secId}: true`),
-      `openSectionGroups in App.tsx should include '${secId}: true'`
-    );
+    assert.match(desktopGroupsMatch[1], new RegExp(`${secId}: false`), `Desktop sidebar group '${secId}' should start collapsed`);
+    assert.match(mobileGroupsMatch[1], new RegExp(`${secId}: false`), `Mobile sidebar group '${secId}' should start collapsed`);
   }
 
   const sidebarItemIds = [...sidebarBlock.matchAll(/\{\s*id:\s*'([^']+)',\s*label:/g)].map((m) => m[1]);
@@ -664,14 +665,14 @@ testCase('9. Mobile navigation unification, KPI-first dashboard ordering, compac
   const shellSrc = `${readRel('src/App.tsx')}\n${readRel('src/components/layout/SpatialShell.tsx')}`;
   assert.ok(shellSrc.includes("zenTableMode ? 'hidden' : 'hidden md:flex flex-col'"), 'Sidebar must stay hidden below md where mobile dock & drawer operate');
   assert.ok(
-    shellSrc.includes('md:hidden fixed bottom-3 inset-x-3') || shellSrc.includes('md:hidden fixed bottom-[calc(env(safe-area-inset-bottom,0px)+18px)]'),
+    shellSrc.includes('md:hidden fixed bottom-[max(0.5rem,env(safe-area-inset-bottom,0px))] inset-x-3'),
     'Mobile dock must only appear below md so tablet/desktop use sidebar cleanly'
   );
 
   const dashSrc = readRel('src/components/DashboardView.tsx');
   assert.ok(dashSrc.includes('<span className="sm:hidden">داشبورد مالی</span>'), 'Dashboard title must render concise mobile label');
-  assert.ok(dashSrc.includes('order-1 xl:order-1 xl:col-span-8'), 'Hero cashflow chart must render immediately after KPI cards on mobile/tablet');
-  assert.ok(dashSrc.includes('order-2 xl:order-2 xl:col-span-4'), 'Cheque calendar must render after hero cashflow chart on mobile/tablet');
+  assert.ok(dashSrc.includes('order-1 lg:order-2 lg:col-span-8'), 'Hero cashflow chart must render immediately after KPI cards on mobile/tablet');
+  assert.ok(dashSrc.includes('order-2 lg:order-1 lg:col-span-4'), 'Cheque calendar must render after hero cashflow chart on mobile/tablet');
   assert.ok(dashSrc.includes('showMobileDisplayTools'), 'Dashboard display toggles must tuck cleanly behind compact mobile toggle');
 
   const invSrc = readRel('src/components/InvoicesView.tsx');
@@ -719,9 +720,11 @@ testCase('10. Zero-blur instant card rendering, 15-second MobileQuickEntrySheet,
 testCase('11. Unclipped Dashboard-to-button transition animations across ScrollableSegmentedStrip, Mobile Dock, and Sidebar hold', () => {
   const stripSrc = readRel('src/components/ui/ScrollableSegmentedStrip.tsx');
   assert.ok(
-    stripSrc.includes('if (!hasMeasuredPillRef.current)') &&
+    stripSrc.includes('<m.span') &&
+      stripSrc.includes('layoutId={`seg-pill-${stripId}`}') &&
+      stripSrc.includes('transition={GLOBAL_SPRING_TRANSITION}') &&
       !stripSrc.includes('[items.length, rtlReversed, measureOverflow, updatePillPosition, value]'),
-    'ScrollableSegmentedStrip must not cancel active pill CSS transitions on value change'
+    'ScrollableSegmentedStrip must preserve the shared animated pill transition when the selected value changes'
   );
 
   const indexCss = readRel('src/index.css');
@@ -738,7 +741,10 @@ testCase('11. Unclipped Dashboard-to-button transition animations across Scrolla
     shellSrc.includes('<LayoutGroup id="sidebar-nav-desktop">') || shellSrc.includes('<LayoutGroup id={`sidebar-nav-${layoutPrefix}`}>'),
     'Sidebar navigation must be wrapped in LayoutGroup for cross-group pill gliding'
   );
-  assert.ok(shellSrc.includes('className="overflow-visible space-y-0.5"'), 'Sidebar section bodies must use overflow-visible so active pill glides across sections unclipped');
+  assert.ok(
+    /className="[^"]*space-y-0\.5[^\"]*overflow-visible/.test(shellSrc),
+    'Sidebar section bodies must retain space-y-0.5 and overflow-visible so active pill glides across sections unclipped'
+  );
   assert.ok(shellSrc.includes('<LayoutGroup id="sidebar-slim-rail">'), 'Slim icon rail must be wrapped in LayoutGroup');
   assert.ok(shellSrc.includes('<LayoutGroup id="mobile-bottom-dock">'), 'Mobile bottom dock must be wrapped in LayoutGroup');
   assert.ok(!appSrc.includes('startModuleTransition(() => {'), 'navigate() must commit activeModule synchronously so Framer Motion FLIP layoutId animations trigger on click');
