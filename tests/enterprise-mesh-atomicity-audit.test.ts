@@ -717,7 +717,7 @@ runTest('7. Standalone Android/PWA assets, manifest config, IDB v2 schema & Fire
   assert.ok(viteCfg.includes("display: 'standalone'"));
   // GitHub Pages serves this app from a repository subpath; relative PWA URLs
   // keep the installed app and its navigation scoped to that deployment path.
-  assert.ok(viteCfg.includes("base: '/billion-stable-2/'"));
+  assert.ok(viteCfg.includes("base: process.env.VITE_BASE_PATH || '/billion-stable-2/'"));
   assert.ok(viteCfg.includes("start_url: './'"));
   assert.ok(viteCfg.includes("scope: './'"));
   assert.ok(viteCfg.includes('pwa-maskable-512x512.png'));
